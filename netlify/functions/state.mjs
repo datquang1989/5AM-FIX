@@ -54,7 +54,7 @@ export default async (req) => {
         const out = [];
         for (const x of curL) {
           if (x.own !== hid) { out.push(x); continue; }
-          if (dset.has(String(x.id))) continue;
+          if (dset.has(String(x.id)) && !x.lock) continue; // kèo đã chốt (lock) không cho Chủ kèo xoá
           const n = byId.get(String(x.id));
           out.push(n && ok(n, x) ? { ...n, id: x.id, own: hid } : x);
         }
@@ -64,7 +64,7 @@ export default async (req) => {
         return out;
       };
       const evOk = (n, old) => (n.kind === "mini" || n.kind === "giai") && (!old || old.kind === n.kind);
-      const next = { ...cur, events: merge(cur.events, b.events, del.e, evOk), bets: merge(cur.bets, b.bets, del.b, () => true), _rev: ((cur && cur._rev) || 0) + 1 };
+      const next = { ...cur, events: merge(cur.events, b.events, del.e, evOk), bets: merge(cur.bets, b.bets, del.b, (n, old) => !(old && old.lock)), _rev: ((cur && cur._rev) || 0) + 1 };
       if (JSON.stringify(next).length > 4_000_000) return new Response("too large", { status: 413 });
       await store.setJSON("state", next);
       return Response.json({ ok: true, rev: next._rev });
