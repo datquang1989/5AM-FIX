@@ -34,7 +34,7 @@ export default async (req) => {
     for (const t of b.tx) {
       if (!t || !/^\d{4}-\d{2}-\d{2}$/.test(t.date || "") || (t.type !== "thu" && t.type !== "chi") || !Number.isFinite(t.amt) || t.amt < 0)
         return new Response("bad request", { status: 400 });
-      tx.push({ id: str(t.id, 40), date: t.date, type: t.type, cat: str(t.cat, 20), amt: Math.round(t.amt), note: str(t.note, 200), who: str(t.who, 80), ts: Number(t.ts) || 0, upd: Number(t.upd) || 0 });
+      tx.push({ id: str(t.id, 40), date: t.date, type: t.type, cat: str(t.cat, 20), amt: Math.round(t.amt), note: str(t.note, 200), who: str(t.who, 400), ...(Array.isArray(t.whos) && t.whos.length > 1 ? { whos: t.whos.slice(0, 40).map((x) => str(x, 60)) } : {}), ts: Number(t.ts) || 0, upd: Number(t.upd) || 0 });
     }
     // Nhật ký bóng pickleball (v37). Máy khách cũ không gửi balls thì giữ nguyên bản đang lưu.
     let balls = (cur && Array.isArray(cur.balls)) ? cur.balls : [];
@@ -47,7 +47,13 @@ export default async (req) => {
         balls.push({ id: str(x.id, 40), date: x.date, type: x.type, qty: x.qty, note: str(x.note, 200), who: str(x.who, 80), ts: Number(x.ts) || 0 });
       }
     }
-    const out = { open: b.open ? { ym: b.open.ym, amt: Math.round(b.open.amt) } : null, tx, balls, rev: curRev + 1, upd: Date.now() };
+    // Danh sách sân đấu (v75). Máy khách cũ không gửi courts thì giữ nguyên bản đang lưu.
+    let courts = (cur && Array.isArray(cur.courts)) ? cur.courts : null;
+    if (b.courts != null) {
+      if (!Array.isArray(b.courts) || b.courts.length > 60) return new Response("bad request", { status: 400 });
+      courts = [...new Set(b.courts.map((x) => str(x, 40).trim()).filter(Boolean))];
+    }
+    const out = { ...(courts ? { courts } : {}), open: b.open ? { ym: b.open.ym, amt: Math.round(b.open.amt) } : null, tx, balls, rev: curRev + 1, upd: Date.now() };
     await store.setJSON("fund", out);
     return Response.json({ ok: true, rev: out.rev });
   }

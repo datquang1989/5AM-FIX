@@ -9,7 +9,7 @@ const dec = (s) => { try { return decodeURIComponent(s || ""); } catch { return 
 const NS = { "cache-control": "no-store" };
 
 export default async (req) => {
-  const store = getStore("p5am");
+  const store = getStore({ name: "p5am", consistency: "strong" });
   const pw = (Netlify.env.get("ADMIN_PASSWORD") || "").trim();
   const given = dec(req.headers.get("x-admin")).trim();
   const configured = pw.length > 0;
@@ -63,7 +63,7 @@ export default async (req) => {
         }
         return out;
       };
-      const evOk = (n, old) => (n.kind === "mini" || n.kind === "giai") && (!old || old.kind === n.kind);
+      const evOk = (n, old) => (n.kind === "mini" || n.kind === "giai") && (!old || (old.kind === n.kind && !old.lock)); // sự kiện đã chốt (lock) Chủ kèo không sửa được
       const next = { ...cur, events: merge(cur.events, b.events, del.e, evOk), bets: merge(cur.bets, b.bets, del.b, (n, old) => !(old && old.lock)), _rev: ((cur && cur._rev) || 0) + 1 };
       if (JSON.stringify(next).length > 4_000_000) return new Response("too large", { status: 413 });
       await store.setJSON("state", next);
