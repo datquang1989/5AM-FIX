@@ -297,3 +297,218 @@ test('1 chấp 2 validates chosen signup role; manual MLP keeps old 2 nam 2 nữ
  v=await chList24();assert.equal((await challengeCall24('match',chMatchBody24(v,['req2','req1','req0','req3'],['req4','req5','req6','req7']))).status,400);
  assert.equal((await challengeCall24('match',chMatchBody24(v,['req0','req1','req2','req3'],['req4','req5','req6','req7']))).status,200);const m=get('state').bets[0];assert.equal(m.type,'mlp');assert.equal(m.sa,null);assert.equal(m.g.length,4);assert.ok(m.g.every(g=>g.every(v=>v==='')))
 });
+
+// v2.24.1 – Execute the actual frontend event handlers against the member function,
+// with an in-memory cookie jar, synthetic profiles and the Netlify Blobs test double.
+import {readFileSync} from 'node:fs';
+import vm from 'node:vm';
+function memberScreen241(){
+ const html=readFileSync(new URL('../public/index.html',import.meta.url),'utf8');
+ const scripts=[...html.matchAll(/<script>([\s\S]*?)<\/script>/g)].map(m=>m[1]);
+ let cookie='',nodes={},calls=[],modalHTML='';
+ const modal={set innerHTML(s){modalHTML=s;nodes={};for(const m of s.matchAll(/\bid="([^"]+)"/g))nodes[m[1]]={value:'',type:'password',querySelector:()=>null};},get innerHTML(){return modalHTML}};
+ const box={querySelectorAll:()=>[]};
+ const backdrop={innerHTML:''};const document={querySelector:s=>s==='#modal'?backdrop:s==='#app'?modal:s==='.acc22'||s==='.portal25'?box:nodes[s.slice(1)]||null,querySelectorAll:()=>[],addEventListener(){},getElementById:id=>nodes[id]||null};
+ const ls={getItem(){return null},setItem(){},removeItem(){}};
+ const c=vm.createContext({document,localStorage:ls,sessionStorage:ls,window:{addEventListener(){}},navigator:{},location:{protocol:'https:',hash:'',pathname:'/',search:''},history:{replaceState(_s,_t,url){c.location.hash=url.includes('#')?url.slice(url.indexOf('#')):''}},console,setTimeout,clearTimeout,setInterval,Blob,URL,Intl,TextEncoder,scrollTo(){},fetch:async(url,o)=>{
+   assert.equal(url,'/api/member');const {action,...body}=JSON.parse(o.body);calls.push(action);
+   const r=await memberCall(action,body,'',cookie);
+   if(r.headers.has('set-cookie'))cookie=getCookie(r);
+   return r;
+ }});
+ const run=s=>vm.runInContext(s,c);
+ run(scripts[0]);run(scripts[1].split('save();render();if(parseRegLink21')[0]);
+ const submit=id=>nodes[id].onsubmit({preventDefault(){},target:nodes[id]});
+ return {run,calls,html:()=>modalHTML,overlay:()=>backdrop.innerHTML,el:id=>nodes[id],
+ async login(user,password){run('memberLogin22()');nodes.memUser22.value=user;nodes.memPass22.value=password;await submit('memLogin22')},
+ async change(password,confirm=password){nodes.memNew22.value=password;nodes.memConfirm22.value=confirm;await submit('memChange22')}};
+}
+test('first login uses two new-password fields, confirms success, logout and fresh login with the new password',async()=>{
+ regFixture();const a=await issue22('a'),screen=memberScreen241();
+ await screen.login(a.account.username,a.temporaryPassword);
+ assert.match(screen.html(),/Đã xác minh mật khẩu tạm/);assert.ok(!screen.el('memCurrent22'));
+ assert.ok(!screen.html().includes(a.temporaryPassword));
+ screen.el('memShow22').onchange({target:{checked:true}});assert.equal(screen.el('memNew22').type,'text');
+ await screen.change(realPass,'different');assert.match(screen.el('accMsg22').textContent,/chưa trùng/);
+ await screen.change('short');assert.match(screen.el('accMsg22').textContent,/12–128/);
+ await screen.change(a.temporaryPassword);assert.deepEqual(screen.calls,['login']);
+ await screen.change(realPass);assert.match(screen.html(),/Đổi mật khẩu thành công/);assert.match(screen.html(),/data-act="my26"/);
+ assert.deepEqual(screen.calls,['login','change','home']);
+ await screen.run('memberLogout22()');await screen.login(a.account.username,realPass);
+ assert.match(screen.html(),/data-act="my26"/);assert.ok(!screen.el('memChange22'));
+ await screen.run("personal26('profile')");screen.el('memChangeBtn22').onclick();assert.ok(screen.el('memCurrent22'));
+});
+test('reopened first-change screen asks for the temporary password and allows correction after wrong input',async()=>{
+ regFixture();const a=await issue22('a'),screen=memberScreen241();
+ await screen.login(a.account.username,a.temporaryPassword);await screen.run('memberHome22()');
+ assert.match(screen.html(),/Mật khẩu tạm gần nhất/);screen.el('memCurrent22').value='incorrect test data';
+ await screen.change(realPass);assert.match(screen.el('accMsg22').textContent,/mật khẩu tạm do Admin cấp/);
+ screen.el('memCurrent22').value=a.temporaryPassword;await screen.change(realPass);
+ assert.match(screen.html(),/Đổi mật khẩu thành công/);
+});
+test('reissuing while the first-change screen is open requires a fresh login',async()=>{
+ regFixture();const a=await issue22('a'),screen=memberScreen241();
+ await screen.login(a.account.username,a.temporaryPassword);const replacement=await issue22('a');
+ await screen.change(realPass);assert.ok(screen.el('memLogin22'));assert.match(screen.el('accMsg22').textContent,/Đăng nhập lại/);
+ await screen.login(replacement.account.username,replacement.temporaryPassword);await screen.change(realPass);
+ assert.match(screen.html(),/Đổi mật khẩu thành công/);
+});
+
+async function portalFixture25(team=false){
+ regFixture();const s=get('state');s.members.forEach(m=>m.g='M');s.events.forEach(e=>e.type=e.type||'psgl');
+ s.events.push({...ev(4),kind:'giai',status:'upcoming',date:'2099-12-31'});
+ s.events.push({...ev(5),kind:'tap',name:'Old practice',status:'done',date:'2025-06-01',players:['a'],att:['a']});
+ s.events.push({...ev(6),kind:'tap',name:'Only member B',status:'done',date:'2025-06-01',players:['b'],att:['b']});
+ put('state',s);await common22(3,1);
+ const {issued}=await activate22('a'),screen=memberScreen241();
+ await screen.login(issued.account.username,realPass);if(!team)await screen.run("personal26('home')");return screen
+}
+test('personal dashboard is available via the account menu and the staff render loop cannot overwrite it',async()=>{
+ const screen=await portalFixture25();
+ assert.equal(screen.overlay(),'');assert.match(screen.html(),/class="portal25"/);assert.match(screen.html(),/Xin chào, A/);
+ assert.doesNotMatch(screen.html(),/class="mdl"|acc22-gate|test private|Only member B|Quản lý thành viên/);
+ assert.match(screen.html(),/Old practice/);assert.equal(screen.run('location.hash'),'#member22/home');
+ const page=screen.html();screen.run('render()');assert.equal(screen.html(),page);
+ await screen.el('mNav25_past').onclick();assert.match(screen.html(),/1 lần được điểm danh/);assert.doesNotMatch(screen.html(),/Only member B/);
+ await screen.el('mNav25_profile').onclick();assert.ok(screen.el('memChangeBtn22'));assert.match(screen.html(),/Mã đăng nhập/);
+ screen.el('memChangeBtn22').onclick();await screen.el('accClose22').onclick();assert.ok(screen.el('memChangeBtn22'));
+ await screen.el('memLogout22').onclick();assert.ok(screen.el('memLogin22'));assert.doesNotMatch(screen.html(),/Old practice|Xin chào, A/);
+});
+test('member calendar filters, RSVP, cancellation and link-to-dashboard return preserve correct identity',async()=>{
+ const screen=await portalFixture25();
+ await screen.run("location.hash='#join22=3';routeMember22()");
+ assert.match(screen.html(),/Đăng ký của A/);assert.match(screen.html(),/Event 3/);assert.doesNotMatch(screen.html(),/Event 1/);
+ const respond=choice=>screen.el('memberCards22').onclick({target:{closest:()=>({dataset:{id:'3',ac22:choice}})}});
+ await screen.run("respond26({dataset:{id:'3',ac22:'yes'}})");assert.match(screen.html(),/Hủy đăng ký/);
+ await screen.run("personal26('home')");
+ await screen.el('memAll22').onclick();assert.equal(screen.run('location.hash'),'#member22/calendar');
+ screen.el('mFilter25_mini').onclick();assert.match(screen.html(),/Event 1/);assert.doesNotMatch(screen.html(),/Event 3/);
+ screen.el('mFilter25_giai').onclick();assert.match(screen.html(),/Event 4/);assert.doesNotMatch(screen.html(),/Event 3/);
+ screen.el('mFilter25_tap').onclick();assert.match(screen.html(),/Event 3/);assert.doesNotMatch(screen.html(),/Event 4/);
+ await screen.el('mNav25_home').onclick();assert.match(screen.html(),/<strong>1<\/strong>Có chỗ/);
+ await screen.el('mCount25_mine').onclick();assert.match(screen.html(),/Event 3/);assert.doesNotMatch(screen.html(),/Event 2/);
+ await respond('no');assert.match(screen.html(),/Không có hoạt động sắp tới/);
+ assert.equal(get('state').rsvp21[0].entries.find(x=>x.memberId==='a').choice,'no');
+ await screen.run("location.hash='#join22=555';routeMember22()");assert.match(screen.html(),/Không tìm thấy hoạt động/);
+ await screen.run("personal26('home')");assert.equal(screen.run('location.hash'),'#member22/home');
+});
+test('challenge form, reload and navigation stay in the member portal',async()=>{
+ const screen=await portalFixture25();await screen.el('chMember24').onclick();
+ assert.ok(screen.el('chMemberForm24'));assert.equal(screen.overlay(),'');
+ assert.equal(screen.run('location.hash'),'#member22/challenge');
+ screen.el('chType24').value='doi';screen.el('chSession24').value='sang';screen.el('chDate24').value='2099-12-30';
+ await screen.el('chMemberForm24').onsubmit({preventDefault(){}});
+ assert.match(screen.html(),/Hủy đăng ký/);await screen.run('routeMember22()');assert.ok(screen.el('chMemberForm24'));
+ await screen.el('mNav25_home').onclick();assert.ok(screen.el('mCount25_all'));
+});
+test('member counts respect final roster and waitlist position',async()=>{
+ const screen=await portalFixture25();
+ screen.run(`memberMarkup22({teamName:'Club',member:{name:'Member',username:'TV-M1'},history:[],upcoming:[
+ {id:'1',date:'2099-01-01',kind:'mini',name:'Not selected',registration:{status:'confirmed',finalRoster:'excluded'}},
+ {id:'2',date:'2099-01-02',kind:'mini',name:'Selected',registration:{status:'waiting',finalRoster:'included'}},
+ {id:'3',date:'2099-01-03',kind:'tap',name:'Wait',registration:{status:'waiting',position:2,open:true}}]})`);
+ assert.match(screen.html(),/<strong>1<\/strong>Có chỗ/);assert.match(screen.html(),/<strong>1<\/strong>Đang chờ/);
+ assert.match(screen.html(),/Danh sách chờ #2/);assert.match(screen.html(),/Không có tên trong đội hình/);
+});
+test('team view: ordinary sign-in renders the original ten tabs and keeps account pages optional',async()=>{
+ const screen=await portalFixture25(true);
+ assert.equal(screen.run('ui.role'),'member');assert.equal(screen.run('RO()'),true);
+ assert.equal((screen.html().match(/data-act=tab /g)||[]).length,10);
+ for(const tab of ['tong','tb','mini','giai','tap','do','pt','tv','fund','qa']){
+  screen.run("ui.tab='"+tab+"';render()");assert.match(screen.html(),/data-act="my26"/);
+  assert.doesNotMatch(screen.html(),/data-act=(?:accadmin22|new |bcreate|memsave|backupfull)/)
+ }
+ await screen.run("personal26('home')");await screen.el('returnTeam26').onclick();
+ assert.equal(screen.run('location.hash'),'#member22');assert.equal(screen.run('ui.role'),'member');
+ await screen.run('memberLogout22()');assert.ok(screen.el('memLogin22'));assert.equal(screen.run('S.members.length'),0);
+});
+test('team view: withTeam requires activation, excludes health, credentials, private queues and preserves read-only ledger',async()=>{
+ regFixture();const s=get('state');Object.assign(s.members[0],{hl:1,hn:'private health',hd:'date',phone:'secret phone'});
+ s.news=[{id:1,title:'Member announcement',body:'Team only'}];s.challenge24={rev:2,entries:[{memberId:'b',note:'private request'}]};put('state',s);
+ put('fund',{rev:1,tx:[tx('paid')]});const a=await issue22('a'),c=await signIn22(a);
+ const reqHome=async c=>(await memberCall('home',{withTeam:true},'',c)).json();
+ assert.equal((await reqHome(c)).teamView,undefined);assert.equal((await reqHome('')).teamView,undefined);
+ const fresh=getCookie(await memberCall('change',{current:a.temporaryPassword,password:realPass},'',c));
+ await common22(3);const j=await reqHome(fresh);
+ assert.equal(j.teamView.state.members.length,4);assert.equal(j.teamView.state.news[0].body,'Team only');
+ assert.equal(j.teamView.fund.tx.length,1);assert.equal(j.teamView.registrations[0].registration.open,true);
+ assert.doesNotMatch(JSON.stringify(j),/private health|secret phone|private request|tokenHash|passwordHash|rsvp21|challenge24/);
+});
+test('public feed: only schedule, results and standings are returned, identical ratings to browser',async()=>{
+ const handler=(await import(pathToFileURL(join(temp,'netlify/functions/public-team.mjs')).href)).default;
+ regFixture();const s=get('state');s.members.forEach(m=>{m.g='M';m.hn='never public';m.phone='phone_private'});
+ s.events[0].place='Court 1';s.events[0].players=['a','b'];s.events[0].att=['a'];
+ s.events[1].status='done';s.events[1].scoreV=2;s.events[1].rounds=[{matches:[{pairA:['a'],pairB:['b'],sa:11,sb:7},{pairA:['a'],pairB:['b'],sa:1,sb:0}]}];
+ s.bets=[{id:4,a:['a'],b:['c'],sa:11,sb:4,type:'don',note:'never public',per:4,date:'2025-11-03'}];s.news=[{title:'never public'}];put('state',s);
+ const r=await handler(req('public-team'));assert.equal(r.status,200);const j=await r.json();assert.equal(j.standings.length,3);
+ assert.equal(j.entries.find(e=>e.kind==='mini'&&e.status==='done').results.length,1);
+ assert.doesNotMatch(JSON.stringify(j),/never public|phone_private|"att"|"players"|"init"|"members"|"id"|"fund"|"per"|"own"|"rev"/);
+ const screen=memberScreen241();screen.run('S='+JSON.stringify(s));assert.equal(screen.run('calc().a.s'),j.standings[0].s);
+ screen.run("ui.api=true; publicData26="+JSON.stringify(j)+";loginGate22()");assert.match(screen.html(),/Court 1/);assert.match(screen.html(),/11 – 7/);assert.match(screen.html(),/BXH TRÌNH/);
+ assert.equal((await handler(req('public-team','',{}))).status,405);
+});
+
+test('v2.27 host may add guests to own event after closing, existing queue keeps priority, no login required',async()=>{
+ regFixture();
+ const a=await activate22('a'),b=await activate22('b');
+ const pw='h-password',id='78923';
+ assert.equal((await rsvp(req('rsvp',pw,draftMiniBody(78923,1,{capacity:1,type:'psgl'})))).status,200);
+ const call=(action,data={},actor=pw)=>rsvp(rr(id,action,{rev:get('state').rsvp21[0].rev,...data},actor));
+ for(const user of [a,b])assert.equal((await memberCall('respond',{eventId:id,choice:'yes'},'',user.cookie)).status,200);
+ assert.equal((await call('config',{capacity:1,open:false,common:true})).status,200);
+ assert.equal((await memberCall('respond',{eventId:id,choice:'no'},'',a.cookie)).status,409);
+ const guest={name:'Khách Mai',team:'CLB A',g:'F',tier:'B+',id:'a',inactive:1};
+ for(const actor of ['h2-password','t-password'])assert.equal((await call('guest27',{guest},actor)).status,403);
+ assert.equal((await call('guest27',{guest,rev:0})).status,409);
+ for(const data of [{name:' a '},{g:''},{tier:'X'},{name:''}])assert.equal((await call('guest27',{guest:{...guest,...data}})).status,400);
+ assert.equal(get('state').members.length,4);
+ const resp=await call('guest27',{guest});assert.equal(resp.status,200);
+ const {record,addedGuest:g}=await resp.json();
+ assert.equal(g.guest,1);assert.equal(g.init,2.212);assert.notEqual(g.id,'a');assert.equal(g.inactive,undefined);
+ assert.equal(record.entries.at(-1).position,2);
+ assert.equal((await call('guest27',{guest:{...guest,name:'  KHÁCH   MAI '}})).status,400);
+ assert.equal((await call('manual',{memberId:'a',choice:'no'})).status,200);
+ const after=await (await call('manual',{memberId:'c',choice:'yes'},'a-password')).json();
+ assert.equal(after.record.entries.find(x=>x.memberId==='b').status,'confirmed');
+ assert.equal(after.record.entries.find(x=>x.memberId===g.id).position,1);
+ assert.equal(after.record.entries.find(x=>x.memberId==='c').position,2);
+ assert.equal(after.record.open,false);
+ assert.equal((await call('config',{capacity:2,open:false,common:true})).status,200);
+ const current=await(await state(req('state',pw))).json(),e=current.events.find(x=>x.id===78923);
+ delete e.signupDraft23;e.signupFinalized23=true;e.players=['b',g.id];
+ assert.equal((await state(req('state',pw,current))).status,200);
+ assert.equal((await call('guest27',{guest:{...guest,name:'Another'}})).status,409);
+ assert.equal((await call('manual',{memberId:'a',choice:'yes'})).status,409);
+ assert.equal(get('state').members.length,5);
+ assert.deepEqual(get('state').events.find(e=>e.id===78923).players,['b',g.id]);
+});
+test('v2.27 admin adds a new guest atomically and reuses their profile later',async()=>{
+ regFixture();await openReg(1,3);await openReg(3,3);
+ const guest={name:'Khách Nam',tier:'A',g:'M'};
+ const result=await rsvp(rr(1,'guest27',{rev:1,guest}));assert.equal(result.status,200);
+ const {addedGuest:g}=await result.json();assert.equal(g.init,2.595);
+ assert.equal((await rsvp(rr(3,'manual',{rev:1,memberId:g.id,choice:'yes'}))).status,200);
+ assert.equal(get('state').members.length,5);
+ assert.equal(get('state').rsvp21[1].entries[0].memberId,g.id);
+ assert.equal((await rsvp(rr(3,'guest27',{rev:2,guest:{...guest,name:'Khách 2'}},'h-password'))).status,403);
+});
+test('v2.28 simultaneous eight registrations, two doubles, leftovers, member views and cancellation',async()=>{
+ reset();const s=fixture();s.members=Array.from({length:9},(_,i)=>({id:'p'+i,name:'T'+i,init:2.4,g:i%2?'F':'M'}));put('state',s);
+ const users=Object.values(await chActivate24(s.members.map(m=>m.id)));
+ assert.equal((await chSignup24(users[0].cookie,'doi')).status,200);
+ const single=await chList24();assert.equal(single.entries.length,1);assert.equal(single.linked.length,0);
+ const many=await Promise.all(users.slice(1).map(x=>chSignup24(x.cookie,'doi')));
+ const queue=await chList24();assert.equal(queue.entries.length,9);assert.ok(many.every(r=>r.status===200));
+ const privateList=(await(await memberCall('challengeHome',{},'',users[0].cookie)).json()).requests;assert.equal(privateList.length,1);assert.equal(privateList[0].progress.count,2);assert.equal(privateList[0].progress.n,9);assert.deepEqual(Object.keys(privateList[0].progress).sort(),["count","detail","missing","n","need"]);
+ const ids=queue.entries.map(e=>e.id);
+ for(let i=0;i<8;i+=4){
+  const v=await chList24(),payload=chMatchBody24(v,ids.slice(i,i+2),ids.slice(i+2,i+4));
+  assert.equal((await challengeCall24('match',payload)).status,200);
+  assert.equal((await challengeCall24('match',payload)).status,409);
+ }
+ const all=await chList24();assert.equal(all.linked.length,2);assert.equal(all.entries.filter(e=>e.status==='waiting').length,1);
+ const own=await(await memberCall('challengeHome',{},'',users[0].cookie)).json();
+ assert.equal(own.requests.length,1);assert.equal(own.requests[0].match.a.length,2);assert.equal(own.requests[0].match.b.length,2);
+ assert.equal((await challengeCall24('cancelMatch',{matchId:all.linked[0].id,rev:all.rev,stateRev:all.stateRev})).status,200);
+ assert.equal((await chList24()).entries.filter(e=>e.status==='waiting').length,5);
+});

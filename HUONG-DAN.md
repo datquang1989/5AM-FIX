@@ -1,3 +1,20 @@
+# v2.28 — 29/12/2026
+
+Thách đấu hỗ trợ gửi đồng thời với các lần thử lại cách nhau khi xung đột. Thành viên thấy số người và vị trí còn thiếu. Chủ kèo xem số người theo nhóm và tiếp tục ráp nếu còn đủ người. Đọc HUONG-DAN-NANG-CAP-v2.28.md trước khi triển khai.
+
+# v2.27 — 29/12/2026
+
+Đăng ký từ Tổng quan. Người tổ chức có thể đóng đăng ký cho thành viên, bổ sung người có hồ sơ hoặc lưu khách mời mới trước khi chốt. Giữ thứ tự chờ và quyền quản lý theo sự kiện. Xem HUONG-DAN-NANG-CAP-v2.27.md trước khi cập nhật cả giao diện và Netlify Functions.
+
+# Bổ sung v2.26
+Đọc HUONG-DAN-NANG-CAP-v2.26.md trước khi triển khai để kiểm tra dữ liệu công khai và quyền xem của thành viên.
+
+# Bổ sung v2.25
+Xem HUONG-DAN-NANG-CAP-v2.25.md để sử dụng trang thành viên và cập nhật từ v2.24.1.
+
+# Bổ sung v2.24.1
+Xem HUONG-DAN-NANG-CAP-v2.24.1.md để cập nhật và thử quy trình đổi mật khẩu thành viên lần đầu.
+
 # Bổ sung v2.24
 Xem HUONG-DAN-NANG-CAP-v2.24.md về hai phần của tab Thách đấu, đăng ký cá nhân, gợi ý ghép cặp và nâng cấp an toàn. Các hướng dẫn cũ tiếp tục áp dụng trừ nội dung đã được bản nâng cấp thay thế.
 

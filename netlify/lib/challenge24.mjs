@@ -1,4 +1,5 @@
 import {randomUUID,randomInt} from 'node:crypto';
+import {progress28} from './progress28.mjs';
 import {dateVN} from './rsvp.mjs';
 export const CH24='challenge24';
 export const TYPES24=['don','doi','c12','mlp'], SESSIONS24=['sang','chieu','toi'];
@@ -20,9 +21,17 @@ const getMatch=(s,id)=>(s.bets||[]).find(b=>sid(b.id)===sid(id));
 const matchedExists=(s,e)=>e.status==='matched'&&!!getMatch(s,e.matchId);
 const waitingLive=e=>e.status==='waiting'&&e.date>=dateVN();
 export function ownChallenge24(s,memberId){
- const id=sid(memberId);return queue24(s).entries.filter(x=>x.memberId===id).sort((a,b)=>b.at-a.at).slice(0,60).map(x=>{
+ const id=sid(memberId),day=dateVN(),all=queue24(s).entries,groups=new Map(),members=Object.fromEntries(s.members.map(m=>[String(m.id),m]));
+ for(const row of all){
+  if(row.status!=='waiting'||row.date<day||!active(members[row.memberId]))continue;
+  const key=slot24(row);
+  if(!groups.has(key))groups.set(key,[]);
+  groups.get(key).push(row)
+ }
+ const live=x=>x.date>=day&&['matched','waiting'].includes(x.status);
+ return all.filter(x=>x.memberId===id).sort((a,b)=>Number(live(b))-Number(live(a))||b.at-a.at).slice(0,60).map(x=>{
   const b=x.status==='matched'&&getMatch(s,x.matchId),names=ids=>(ids||[]).map(i=>find(s,i)?.name||'Thành viên');
-  return {...x,status:x.status==='waiting'&&x.date<dateVN()?'expired':x.status==='matched'&&!b?'cancelled':x.status,...(b?{match:{id:sid(b.id),a:names(b.a),b:names(b.b),date:b.date,session:b.challengeSession24,type:b.type,per:b.per,note:b.note||'',hasResult:b.sa!=null&&b.sb!=null}}:{})}
+  return {...x,...(x.status==='waiting'&&x.date>=day?{progress:progress28(x.type,groups.get(slot24(x))||[],members)}:{}),status:x.status==='waiting'&&x.date<day?'expired':x.status==='matched'&&!b?'cancelled':x.status,...(b?{match:{id:sid(b.id),a:names(b.a),b:names(b.b),date:b.date,session:b.challengeSession24,type:b.type,per:b.per,note:b.note||'',hasResult:b.sa!=null&&b.sb!=null}}:{})}
  })
 }
 function slotBusy(s,memberId,date,session){

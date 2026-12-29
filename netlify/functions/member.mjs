@@ -1,3 +1,4 @@
+import {teamView} from '../lib/team-view.mjs';
 import {getStore} from '@netlify/blobs';
 import {ownChallenge24,changeMember24} from '../lib/challenge24.mjs';
 import {randomBytes,createHash,timingSafeEqual,scrypt as scryptCallback} from 'node:crypto';
@@ -100,7 +101,14 @@ export default async req=>{
  if(a.mustChange)return reply({mustChange:true,memberName:findMember(s,a.memberId).name});
  if(b.action==='challengeHome')return reply({member:{id:a.memberId,name:findMember(s,a.memberId).name},requests:ownChallenge24(s,a.memberId)});
  if(['challengeRegister','challengeCancel'].includes(b.action)){
-  for(let i=0;i<5;i++){
+  // Spread concurrent writes in the same session, then re-read and revalidate before each conditional write.
+  const deadline=Date.now()+6000;
+  for(let i=0;i<12;i++){
+   if(i){
+    const delay=12+Math.floor(Math.random()*Math.min(420,25*2**i));
+    if(Date.now()+delay>deadline)break;
+    await new Promise(resolve=>setTimeout(resolve,delay))
+   }
    const rec=await readRecord(store,'state'),next=rec.data?structuredClone(rec.data):null,latest=await auth.get(c.username,{type:'json'});
    if(!eligible(latest,next)||latest.locked||latest.mustChange||!hasSession(latest,c.token))return reply({error:'Phiên đăng nhập hết hiệu lực.'},401,'');
    const r=changeMember24(next,latest.memberId,b);
@@ -110,9 +118,21 @@ export default async req=>{
    await snapshotBefore('state',rec);
    if(await writeRecord(store,'state',next,rec.etag))return reply({member:{id:latest.memberId,name:findMember(next,latest.memberId).name},requests:ownChallenge24(next,latest.memberId)});
   }
-  return err('Dữ liệu vừa thay đổi. Thử lại.',409);
+  return err('Nhiều người đang đăng ký. Bấm Tải lại để kiểm tra trước khi gửi lại.',409);
  }
- if(b.action==='home')return reply(home(s,a,validId(b.eventId)?b.eventId:null));
+ if(b.action==='home'){
+  const j=home(s,a,validId(b.eventId)?b.eventId:null);
+  if(b.withTeam===true){
+   j.teamView=teamView(s,await store.get('fund',{type:'json'}));
+   const m=findMember(s,a.memberId);
+   j.teamView.registrations=recordsOf(s).flatMap(r=>{
+    const e=s.events.find(x=>String(x.id)===r.eventId);
+    if(!e||e.status!=='upcoming'||!(r.common||r.entries.some(x=>x.memberId===a.memberId)||e.signupFinalized23&&e.players?.some(i=>String(i)===a.memberId)))return [];
+    return [{id:r.eventId,registration:{...participantView(e,r,m),open:r.common===true&&effectiveOpen(r,e),...(e.signupFinalized23?{finalRoster:e.players.some(i=>String(i)===a.memberId)?'included':'excluded'}:{})}}];
+   })
+  }
+  return reply(j)
+ }
  if(b.action!=='respond'||!validId(b.eventId)||!['yes','no'].includes(b.choice)||b.memberId!==undefined)return err('Thao tác không hợp lệ.');
  // Shared registration uses server-authenticated memberId only and shares the original RSVP queue.
  for(let i=0;i<5;i++){

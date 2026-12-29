@@ -1,3 +1,27 @@
+# v2.28 — 29/12/2026
+
+Thách đấu hỗ trợ gửi đồng thời với các lần thử lại cách nhau khi xung đột. Thành viên thấy số người và vị trí còn thiếu. Chủ kèo xem số người theo nhóm và tiếp tục ráp nếu còn đủ người. Đọc HUONG-DAN-NANG-CAP-v2.28.md trước khi triển khai.
+
+# v2.27 — 29/12/2026
+
+Đăng ký từ Tổng quan. Người tổ chức có thể đóng đăng ký cho thành viên, bổ sung người có hồ sơ hoặc lưu khách mời mới trước khi chốt. Giữ thứ tự chờ và quyền quản lý theo sự kiện. Xem HUONG-DAN-NANG-CAP-v2.27.md trước khi cập nhật cả giao diện và Netlify Functions.
+
+# v2.26 — 29/12/2026
+- Công khai lịch, kết quả và BXH qua API riêng chỉ đọc.
+- Tài khoản thành viên mở giao diện 10 tab của Team, kèm phản hồi đăng ký ngay trong sự kiện, mục Cá nhân và lối về Team.
+- Dùng lại hệ thống tài khoản hiện tại, không đổi định dạng dữ liệu lưu trữ. Cần triển khai cả frontend và Netlify Functions.
+
+# v2.25 — 29/12/2026
+- Đăng nhập thành viên mở trang riêng với Tổng quan, Lịch Team, Thách đấu, Lịch sử và Cá nhân.
+- Giữ link mời chung vào thẳng sự kiện, thêm điều hướng về toàn bộ lịch và Tổng quan.
+- Lọc lịch theo trạng thái và loại hoạt động. Phân biệt đội hình đã chốt với danh sách chờ.
+- Giữ nguyên API, dữ liệu thành viên và phân quyền. Bổ sung kiểm thử giao diện và điều hướng.
+
+# v2.24.1 — 29/12/2026
+- Sau khi đăng nhập bằng mật khẩu tạm, thành viên đặt mật khẩu mới trong hai ô. Máy chủ vẫn kiểm tra mật khẩu tạm.
+- Hiển thị lỗi ngay cạnh nút lưu, thông báo thành công ở đầu trang cá nhân và hướng dẫn khi mở lại biểu mẫu.
+- Bổ sung kiểm thử tích hợp cho lần đổi đầu, sửa sai, đăng nhập lại và tình huống Admin cấp lại.
+
 # v2.24 — 29/12/2026
 - Thách đấu có hai phần: giữ màn hình kèo và thống kê cũ; thêm đăng ký cá nhân, nhóm lịch, ráp cặp.
 - Chủ kèo gợi ý cân bằng điểm trình đơn/đôi hoặc chọn thủ công; xác nhận điều kiện trước khi tạo kèo.

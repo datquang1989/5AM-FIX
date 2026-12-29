@@ -266,3 +266,39 @@ test('challenge demo personal account registration/cancel does not affect real d
  assert.equal(run("JSON.stringify(S)===beforeCh24"),true);
  const r=await run("demoAccAPI22({action:'challengeCancel',requestId:chOwnDemo24('a').requests[0].id},false)");assert.equal(r.requests[0].status,'cancelled')
 });
+test('v2.27 open signups on member overview, signup and cancellation in place, no private or closed activities',async()=>{
+ const {run,el}=env();
+ run(`S.events=[1,2,3].map(id=>({id,kind:'mini',name:'Game '+id,date:'2099-12-30',status:'upcoming',type:'psgl',players:[],rounds:[]}));ui.api=true;ui.role='member';ui.tab='tong';member26={id:'a',name:'A'};accMode22='team';const open27={capacity:2,confirmed:1,waiting:0,open:true,status:'none'};reg26=new Map([['1',open27],['2',{...open27,open:false}]]);render()`);
+ assert.match(el.innerHTML,/Hoạt động đang mở đăng ký/);assert.match(run('openHome27()'),/Còn 1 chỗ/);assert.doesNotMatch(run('openHome27()'),/Game [23]/);
+ run(`accAPI22=async b=>({member:member26,selected:{registration:{...open27,status:b.choice==='yes'?'confirmed':'no',confirmed:b.choice==='yes'?2:1}}})`);
+ await run("respond26({dataset:{home27:'1',id:'1',ac22:'yes'}})");
+ assert.match(run('openHome27()'),/Hủy đăng ký/);
+ await run("respond26({dataset:{home27:'1',id:'1',ac22:'no'}})");
+ assert.match(run('openHome27()'),/Đăng ký tham gia/);
+ run("open27.confirmed=2;reg26.set('1',open27)");assert.match(run('openHome27()'),/Vào danh sách chờ/);
+ run("ui.role='admin'");assert.equal(run('openHome27()'),'');
+});
+test('v2.27 closed demo supports add, cancel and promotion, reusable guest has no account',async()=>{
+ const {run}=env();
+ run(`location.protocol='file:';ui.api=false;S.events=[{id:1,kind:'mini',date:'2099-12-30',status:'upcoming',type:'psgl',signupDraft23:true,rounds:[],players:[]}];const game=S.events[0];demoApply21(game,{eventId:'1',rev:0,action:'config',capacity:1,open:false});demoApply21(game,{eventId:'1',rev:1,action:'manual',memberId:'a',choice:'yes'});const g=demoGuest27(game,{eventId:'1',rev:2,guest:{name:'Khách A',g:'M',tier:'B-'}}).addedGuest`);
+ assert.equal(run("g.init===initOf('M','B-')&&!demoEligible22(g)"),true);
+ assert.equal(run('demoStatus21(demoRecord21(game),g.id).position'),1);
+ run("demoApply21(game,{eventId:'1',rev:3,action:'manual',memberId:'a',choice:'no'})");
+ assert.equal(run('miniConfirmed23(demoView21(game).record).ids[0]===g.id'),true);
+});
+test('v2.28 number and role availability, no double counting flexible MLP players',()=>{
+ const {run}=env();
+ assert.equal(run("progress28('doi',Array(9).fill({}),{}).count"),2);
+ assert.equal(run("progress28('don',[{}],{}).missing"),1);
+ assert.equal(run("progress28('c12',[{role:'solo'},{role:'solo'},{role:'pair'}],{}).missing"),1);
+ assert.equal(run("progress28('c12',[{role:'either'},{role:'solo'},{role:'pair'}],{}).count"),1);
+ run("const ML=Array.from({length:8},(_,memberId)=>({memberId})),MP=ML.map((_,i)=>({g:i<5?'M':'F'}))");
+ assert.equal(run("progress28('mlp',ML,MP).missing"),1);
+ assert.equal(run("MP[0].alt='F';progress28('mlp',ML,MP).count"),1);
+ assert.equal(run("progress28('mlp',ML.slice(0,7),MP).count"),0);
+});
+test('v2.28 invalidates stale owner confirmation when a selected request leaves',()=>{
+ const {run}=env();
+ run("ui.chGroup24='test';ui.chSelection24={key:'test',a:['request1'],b:['request2'],agreed:true};chSelect24([{id:'request1',type:'don'}])");
+ assert.equal(run("ui.chSelection24.agreed"),false);assert.equal(run("ui.chSelection24.b[0]"),'');
+});

@@ -1,6 +1,7 @@
 import {getStore} from '@netlify/blobs';
 import {buildMiniSignup} from '../lib/mini-signup.mjs';
-import {createHash,timingSafeEqual} from 'node:crypto';
+import {buildGuest27} from '../lib/guests27.mjs';
+import {createHash,timingSafeEqual,randomUUID} from 'node:crypto';
 import {readRecord,writeRecord,conflict,snapshotBefore} from '../lib/safe-store.mjs';
 import {RSVP_KEY,validId,validCap,validToken,recordsOf,recordOf,canManage,canOpen,effectiveOpen,managerView,participantView,responseChange,backupRecords,summary,makeToken,tokenMatches,dateVN} from '../lib/rsvp.mjs';
 const headers={'cache-control':'no-store','referrer-policy':'no-referrer'};
@@ -71,12 +72,22 @@ export default async req=>{
   const fail=await commit(store,entry,s);
   return fail||reply(managerView(s,e,r));
  }
- if(!['config','invite','revoke','manual'].includes(action))return err('Thao tác không hợp lệ.');
+ if(!['config','invite','revoke','manual','guest27'].includes(action))return err('Thao tác không hợp lệ.');
  const entry=await readRecord(store,'state'),s=entry.data?structuredClone(entry.data):null,e=eventOf(s,id);
  if(!s||!canManage(auth.admin,auth.hid,e))return accessDenied();
  let r=recordOf(s,id);
  if(r&&(r.rev>=Number.MAX_SAFE_INTEGER-1||r.seq>=Number.MAX_SAFE_INTEGER-1))return err('Bộ đếm đăng ký không hợp lệ.',409);
  if(!Number.isSafeInteger(b.rev)||b.rev!==(r?.rev||0))return conflict();
+ if(action==='guest27'){
+  if(!r||!canOpen(e))return err('Chỉ bổ sung người trước khi chốt và chưa quá ngày hoạt động.',409);
+  if(r.entries.length>=1000)return err('Danh sách đăng ký quá lớn.',413);
+  let guest;
+  try{guest=buildGuest27(s.members,b.guest,'g'+randomUUID())}catch(ex){return err(ex.message)}
+  const x={memberId:guest.id,choice:'none',order:0,at:0};
+  s.members.push(guest);r.entries.push(x);responseChange(r,x,'yes');r.rev++;
+  const fail=await commit(store,entry,s);
+  return fail||reply({...managerView(s,e,r),addedGuest:guest})
+ }
  if(action==='config'){
   if(!validCap(b.capacity)||typeof b.open!=='boolean'||b.common!==undefined&&typeof b.common!=='boolean'||!canOpen(e))return err('Chỉ cấu hình trước khi hoạt động bắt đầu và chưa quá ngày.',409);
   if(r&&b.capacity<summary(r).confirmed)return err('Số chỗ không thể thấp hơn số đã xác nhận; hãy đối chiếu/hủy trước.',409);
@@ -90,7 +101,7 @@ export default async req=>{
    if(!x)return err('Chưa có liên kết.');
    delete x.tokenHash;
   }else{
-   if(!effectiveOpen(r,e))return err('Đăng ký đã đóng.',409);
+   if(!(action==='manual'?canOpen(e):effectiveOpen(r,e)))return err('Đăng ký đã đóng.',409);
    if(m.inactive&&!(action==='manual'&&b.choice==='no'))return err('Thành viên đang tạm nghỉ.',409);
    if(action==='manual'&&!['yes','no'].includes(b.choice))return err('Lựa chọn không hợp lệ.');
    if(!x){if(r.entries.length>=1000)return err('Danh sách đăng ký quá lớn.',413);x={memberId:b.memberId,choice:'none',order:0,at:0};r.entries.push(x)}
