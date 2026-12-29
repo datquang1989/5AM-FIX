@@ -1,4 +1,13 @@
+# Bổ sung v2.24
+Xem HUONG-DAN-NANG-CAP-v2.24.md về hai phần của tab Thách đấu, đăng ký cá nhân, gợi ý ghép cặp và nâng cấp an toàn. Các hướng dẫn cũ tiếp tục áp dụng trừ nội dung đã được bản nâng cấp thay thế.
+
+**Bản 2.23:** Mini Game có nút mới «Mở đăng ký Mini Game» để đăng ký trước, chốt danh sách rồi xếp lịch. Đọc HUONG-DAN-NANG-CAP-v2.23.md.
+
 # Đưa app 5 A.M Pickleball lên Netlify
+
+**Bản 2.22:** Đọc HUONG-DAN-NANG-CAP-v2.22.md để nâng site cũ, cấp tài khoản và gửi link chung. API đầy đủ cần đăng nhập, tài khoản và RSVP lưu trên máy chủ. Bản demo HTML độc lập dùng để thử cục bộ. Các hướng dẫn bên dưới thuộc lịch sử phiên bản.
+
+**Bản 2.21.1:** Mở file HTML để thử đăng ký cục bộ, đọc HUONG-DAN-MO-PHONG-v2.21.1.md. Khi chạy online giữ cơ chế v2.21. Nếu nâng cấp site đã có dữ liệu, đọc HUONG-DAN-NANG-CAP-v2.21.md và giữ hướng dẫn v2.19/v2.20 để biết quy tắc sao lưu, an toàn và tìm kiếm dữ liệu. Các mục tạo site mới bên dưới dành cho cài đặt mới.
 
 Cách A – qua GitHub (khuyên dùng):
 1. Tạo repo GitHub mới, tải toàn bộ nội dung thư mục này lên (giữ nguyên cấu trúc: public/, netlify/, netlify.toml, package.json).
@@ -10,10 +19,10 @@ Cách B – Netlify CLI: npm i -g netlify-cli; netlify login; netlify init (ho�
 
 Dùng:
 - Mọi người mở link: chỉ XEM (BXH, giải đấu, thành viên), tự cập nhật mỗi 60 giây.
-- Quản trị viên bấm "Quản trị" (góc phải trên), nhập mật khẩu → sửa/nhập liệu, dữ liệu tự lưu lên máy chủ. Nhiều quản trị viên sửa cùng lúc thì bản lưu sau cùng thắng.
+- Quản trị viên bấm "Quản trị" (góc phải trên), nhập mật khẩu → sửa/nhập liệu, dữ liệu tự lưu lên máy chủ. Từ v2.19 (tiếp tục trong v2.21), máy chủ kiểm tra phiên bản và ghi có điều kiện; khi sửa trùng dữ liệu, app giữ bản nháp để đối chiếu, không tự ghi đè.
 - Mật khẩu được kiểm tra ngay khi đăng nhập (sai mật khẩu → báo ngay trong khung đăng nhập). Hỗ trợ mật khẩu tiếng Việt có dấu; khoảng trắng đầu/cuối tự bỏ. Đăng nhập được giữ khi tải lại trang (hết khi đóng tab).
 - Nếu khung đăng nhập báo "chưa có biến ADMIN_PASSWORD": vào Netlify đặt biến rồi Trigger deploy lại.
-- Vẫn nên bấm "Xuất JSON" (tab Tổng quan) định kỳ để sao lưu.
+- Nên bấm "Sao lưu đầy đủ" (tab Tổng quan) định kỳ và lưu file ngoài Netlify.
 - Muốn dữ liệu cũ từ bản thử: đăng nhập quản trị, dán JSON vào ô nhập → "Nhập từ ô bên dưới".
 
 Kiểm tra khi điện thoại không thấy dữ liệu:
@@ -26,5 +35,10 @@ Kiểm tra khi điện thoại không thấy dữ liệu:
 Thu/Chi (quỹ team):
 - Dữ liệu quỹ lưu riêng (hàm netlify/functions/fund.mjs), không lẫn với dữ liệu thành viên/giải đấu. Mọi người xem được.
 - Thủ quỹ nhập liệu: đặt thêm biến môi trường TREASURER_PASSWORD (mật khẩu thủ quỹ), rồi Trigger deploy lại. Thủ quỹ bấm "Đăng nhập" bằng mật khẩu này chỉ sửa được tab Thu/Chi, không sửa được thành viên/giải đấu. Mật khẩu ADMIN_PASSWORD cũng nhập được Thu/Chi.
+- Chủ kèo (v33): đặt biến môi trường HOST_PASSWORD (mật khẩu chủ kèo; muốn cấp cho nhiều bạn thì ngăn cách bằng dấu phẩy, ví dụ `matkhau1,matkhau2` — mỗi mật khẩu là một chủ kèo riêng, không dùng dấu phẩy trong mật khẩu), rồi Trigger deploy lại. Chủ kèo chỉ được tạo mới và nhập kết quả/xoá Mini game, Giải đấu, Thách đấu do chính mình tạo; không sửa/xoá được dữ liệu của quản trị hay của chủ kèo khác, không vào được Thu/Chi, thành viên, Tập luyện. Máy chủ tự kiểm tra, không chỉ ẩn nút.
 - Nếu hai người cùng sửa quỹ một lúc, người lưu sau sẽ được báo "dữ liệu vừa được cập nhật", tải lại bản mới rồi nhập lại (không bị ghi đè âm thầm).
 - Kiểm tra: mở https://<tên-site>.netlify.app/api/fund  → hiện null (chưa có dữ liệu) hoặc JSON.
+
+Tính toán đặt sân (v27):
+- Các phiên bản đã lưu nằm trong hàm riêng netlify/functions/court.mjs (đường dẫn /api/court). Phải đưa file này lên GitHub cùng các file khác, nếu thiếu thì nút "Lưu phiên bản" báo lỗi.
+- Chỉ đăng nhập Quản trị hoặc Thủ quỹ mới xem/lưu được (người ngoài không thấy). Mỗi lần lưu là một phiên bản mới, ghi lại tài khoản lưu và thời điểm; hai tài khoản lưu cùng lúc không ghi đè nhau. Chỉ Quản trị xoá được phiên bản.

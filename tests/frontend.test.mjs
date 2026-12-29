@@ -1,0 +1,268 @@
+import {test} from 'node:test';import assert from 'node:assert/strict';import {readFileSync} from 'node:fs';import vm from 'node:vm';
+const source=readFileSync(new URL('../public/index.html',import.meta.url),'utf8'),scripts=[...source.matchAll(/<script>([\s\S]*?)<\/script>/g)].map(m=>m[1]);
+function env(){
+ const handlers={},store=new Map(),el={innerHTML:'',style:{},querySelectorAll:()=>[],addEventListener(){}};
+ const ls={getItem:k=>store.get(k)??null,setItem:(k,v)=>store.set(k,String(v)),removeItem:k=>store.delete(k)};
+ const c=vm.createContext({console,localStorage:ls,sessionStorage:ls,document:{addEventListener(type,fn){(handlers[type]||(handlers[type]=[])).push(fn)},querySelector:()=>el,querySelectorAll:()=>[],getElementById:()=>null},window:{addEventListener(){}},location:{},navigator:{},setTimeout,clearTimeout,setInterval,alert(){},confirm:()=>true,Blob,URL,Intl,TextEncoder,scrollTo(){}});
+ vm.runInContext(scripts[0],c);vm.runInContext(scripts[1].split('save();render();if(parseRegLink21')[0],c);
+ const run=code=>vm.runInContext(code,c);
+ run(`S={team:{name:'Team Test'},members:[{id:'a',name:'A',g:'M',init:2.4},{id:'b',name:'B',g:'M',init:2.4},{id:'c',name:'C',g:'M',init:2.4},{id:'d',name:'D',g:'M',init:2.4}],events:[],bets:[],news:[],_rev:1};base=cp(S)`);
+ return {run,el,click(dataset){const b={dataset};for(const h of handlers.click||[])h({target:{closest:s=>s==='[data-act]'?b:null}})}}
+}
+test('all ten main tabs render with synthetic fixture',()=>{const {run,el}=env();for(const t of ['tong','tb','mini','giai','tap','do','pt','tv','fund','qa']){run(`ui.tab='${t}';render()`);assert.ok(el.innerHTML.includes('Team Test'))}});
+test('merge preserves distinct scores, rejects same-field conflict and concurrent roster changes',()=>{const {run}=env();assert.deepEqual(JSON.parse(run(`(()=>{const b={events:[{id:1,rounds:[{n:1,matches:[{pairA:['a'],pairB:['b'],sa:null,sb:null},{pairA:['c'],pairB:['d'],sa:null,sb:null}]}]}],_rev:1};const l=cp(b),r=cp(b);l.events[0].rounds[0].matches[0].sa=11;l.events[0].rounds[0].matches[0].sb=7;r.events[0].rounds[0].matches[1].sa=11;r.events[0].rounds[0].matches[1].sb=8;r._rev=2;return JSON.stringify(merge3(b,l,r).events[0].rounds[0].matches.map(m=>[m.sa,m.sb]))})()`)),[[11,7],[11,8]]);
+ assert.throws(()=>run(`merge3({events:[{id:1,name:'A'}]},{events:[{id:1,name:'B'}]},{events:[{id:1,name:'C'}]})`),/Xung đột/);
+ assert.throws(()=>run(`merge3({events:[{id:1,rounds:[{matches:[{pairA:['a'],pairB:['b'],sa:1,sb:0}]}]}]},{events:[{id:1,rounds:[{matches:[{pairA:['c'],pairB:['b'],sa:1,sb:0}]}]}]},{events:[{id:1,rounds:[{matches:[{pairA:['a'],pairB:['b'],sa:11,sb:9}]}]}]})`),/Xung đột/);
+});
+test('5am local date and session',()=>{const {run}=env();assert.equal(run(`vnDate(new Date('2026-12-28T22:00:00Z'))`),'2026-12-29');assert.equal(run(`vnHour(new Date('2026-12-28T22:00:00Z'))`),5)});
+test('legal scores for traditional, rally, dreambreaker and team format',()=>{const {run}=env();for(const [a,b,to,by,expected] of [[11,9,11,2,true],[11,10,11,2,false],[12,10,11,2,true],[12,0,11,2,false],[1,0,11,2,false],[15,14,15,0,true],[21,20,21,2,false],[22,20,21,2,true],[31,30,31,0,true],[11.2,9,11,2,false]])assert.equal(run(`legalScore(${a},${b},${to},${by})`),expected)});
+test('new scores do not affect rating until valid; old historical data preserved; archive retains history',()=>{const {run}=env();run(`S.events=[{id:1,name:'test',date:'2026-12-29',kind:'mini',type:'psgl',scoreV:2,status:'live',players:['a','b'],rule:{to:11,by:2},rounds:[{matches:[{pairA:['a'],pairB:['b'],sa:1,sb:0}]}]}]`);assert.equal(run('calc().a.h.length'),0);assert.match(run('completeEvent(S.events[0])'),/tỷ số/);run('S.events[0].rounds[0].matches[0].sa=11;S.events[0].rounds[0].matches[0].sb=9');assert.equal(run('calc().a.h.length'),1);assert.equal(run('completeEvent(S.events[0])'),'');run('memPurge("b")');assert.equal(run('calc().a.h.length'),1);assert.equal(run('MM().b.inactive'),1);run('delete S.events[0].scoreV;S.events[0].rounds[0].matches[0].sa=1;S.events[0].rounds[0].matches[0].sb=0');assert.equal(run('calc().a.h.length'),1)});
+test('late or invalid plan does not silently change requested games',()=>{const {run}=env();assert.equal(run('mkPlan(2,2,2,2)'),null);assert.equal(run('mkPlan(2,2,2,0).g'),1)});
+test('server duration defaults used',()=>{const {run}=env();assert.equal(run('S.tmDef={so11:99};tmDef().so11'),99)});
+test('fund payment FIFO allocated only once, rename via stable ID or alias',()=>{const {run}=env();run(`S.bets=[{id:11,date:'2026-11-01',a:['a'],b:['b'],sa:11,sb:7,per:2,bottlePrice:10000},{id:12,date:'2026-12-01',a:['a'],b:['b'],sa:11,sb:7,per:2,bottlePrice:10000}];F={tx:[{id:'x',date:'2026-12-02',type:'thu',cat:'keo',amt:20000,who:'B',memberIds:['b']}],rev:1};ui.kall=false;ui.fkm='2026-11'`);assert.equal(run('keoCalc().paid'),20000);run("ui.fkm='2026-12'");assert.equal(run('keoCalc().paid'),0);run("MM().b.name='B renamed';MM().b.aliases=['B'];ui.fkm='2026-11'");assert.equal(run('keoCalc().paid'),20000);run("delete F.tx[0].memberIds");assert.equal(run('keoCalc().paid'),20000)});
+test('full backup validation and no silent missing images',()=>{const {run}=env();assert.equal(run(`checkBackup({format:'5am-full-2.19',state:S,fund:{tx:[],balls:[{id:'b1',date:'2026-12-29',type:'nhap',qty:2}],courts:['Sân 1']},court:{versions:[]},images:[]}).fund.balls.length`),1);assert.throws(()=>run(`checkBackup({format:'5am-full-2.19',state:S,fund:{tx:[]},court:{versions:[]}})`),/thiếu/);assert.throws(()=>run('checkBackup({members:[],events:[]})'),/cấu trúc/)});
+test('Round Robin 12 players x 20 rounds: no duplicate and no missing players',()=>{const {run}=env();assert.equal(run(`(()=>{const ids=Array.from({length:12},(_,i)=>String(i+1)),rounds=[];for(let i=0;i<20;i++){const r=PBEngine.generateRound(ids,rounds,PBEngine.mulberry32(i+1)),flat=r.matches.flatMap(m=>[...m.pairA,...m.pairB]);if(flat.length!==12||new Set(flat).size!==12)return false;rounds.push(r)}return true})()`),true)});
+test('public cache removes health notes without mutating authorized in-memory data',()=>{const {run}=env();assert.equal(run("S.members[0].hl='om';S.members[0].hn='private';ui.api=true;cacheState();JSON.parse(localStorage.getItem('p5am2')).members[0].hn"),undefined);assert.equal(run('S.members[0].hn'),'private')});
+test('backup validation rejects duplicate ledger IDs and invalid inventory',()=>{const {run}=env();assert.throws(()=>run("checkBackup({state:S,fund:{tx:[{id:'x',date:'2026-12-29',type:'thu',amt:1},{id:'x',date:'2026-12-29',type:'thu',amt:2}]}})"),/trùng ID/);assert.throws(()=>run("checkBackup({state:S,fund:{tx:[],balls:[{id:'bad',type:'nhap',qty:-1}]}})"),/không hợp lệ/)});
+
+test('seven-day calendar includes today and day six, excludes completed, past, and later activities',()=>{
+ const {run}=env();
+ run(`S.events=[
+ {id:1,kind:'mini',date:'2026-12-29',status:'upcoming',name:'Sáng',t0:'05:00',t1:'07:00'},
+ {id:2,kind:'giai',date:'2027-01-04',status:'live',name:'Ngày sáu'},
+ {id:3,kind:'mini',date:'2027-01-05',status:'upcoming',name:'Ngoài tuần'},
+ {id:4,kind:'tap',date:'2026-12-28',status:'live',name:'Đã qua'},
+ {id:5,kind:'tap',date:'2026-12-29',status:'done',name:'Kết thúc'},
+ {id:6,kind:'tap',date:'2026-12-29',status:'upcoming',name:'Chiều',t0:'15:00'},
+ {id:7,kind:'tap',date:'2026-12-29',status:'done',type:'att',name:'Điểm danh'}]`);
+ assert.equal(run("upcoming20('2026-12-29').map(e=>e.id).join(',')"),'1,6,2');
+ assert.equal(run("addDays20('2028-02-28',1)"),'2028-02-29');
+ assert.match(run("scheduleText20('2026-12-29')"),/05:00 – 07:00/);
+ assert.doesNotMatch(run("scheduleText20('2026-12-29')"),/Ngoài tuần|Kết thúc|Điểm danh/);
+});
+test('iCalendar output preserves Vietnam time, all-day fallback, escaping, and UTF-8 line length',()=>{
+ const {run}=env();run(`S.events=[
+ {id:1,kind:'mini',date:'2026-12-29',status:'upcoming',name:'Đánh; đôi, sáng',t0:'05:00',t1:'07:00',place:'Sân '+('Đội '.repeat(45))},
+ {id:2,kind:'giai',date:'2027-01-04',status:'upcoming',name:'Không giờ'}]`);
+ const ics=run("calendar20('2026-12-29',S.events,new Date('2026-12-28T12:00:00Z'))");
+ assert.match(ics,/DTSTART:20261228T220000Z/);assert.match(ics,/DTEND:20261229T000000Z/);
+ assert.match(ics,/DTSTART;VALUE=DATE:20270104/);assert.match(ics,/DTEND;VALUE=DATE:20270105/);
+ assert.ok(ics.includes('SUMMARY:Đánh\\; đôi\\, sáng'));assert.ok(ics.split('\r\n').every(l=>Buffer.byteLength(l,'utf8')<=75));assert.ok(ics.endsWith('END:VCALENDAR\r\n'));
+ assert.equal(run("icsEscape20("+JSON.stringify("test\r\nLOCATION:other")+")"),'test\\nLOCATION:other');
+});
+test('event filters combine name, Vietnamese alias, month, status, and host-only ownership',()=>{
+ const {run}=env();run(`S.members[0].name='Đặng Minh';S.members[0].aliases=['Nguyễn An'];S.events=[
+ {id:1,kind:'mini',name:'Giải thứ bảy',place:'Sân Hoa',date:'2026-12-29',status:'done',own:'h1',players:['a'],rounds:[]},
+ {id:2,kind:'mini',name:'Giải thứ bảy',place:'Sân Hoa',date:'2026-12-28',status:'live',own:'h2',players:['a'],rounds:[]},
+ {id:3,kind:'giai',name:'Giải thứ bảy',date:'2026-12-29',status:'done',own:'h1',players:['a'],rounds:[]},
+ {id:4,kind:'mini',name:'Giải khác',date:'2026-11-01',status:'done',lock:1,own:'h1',players:['a'],rounds:[]}];ui.api=true;ui.role='host';ui.hid='h1'`);
+ assert.equal(run("filteredEvents20('mini',{q:'DANG SAN HOA',status:'all'}).map(e=>e.id).join(',')"),'1,2');
+ assert.equal(run("filteredEvents20('mini',{q:'nguyen an',status:'done',month:'2026-12',mine:true}).map(e=>e.id).join(',')"),'1');
+ assert.equal(run("filteredEvents20('mini',{q:'',status:'unlocked'}).map(e=>e.id).join(',')"),'1');
+ assert.equal(run("filteredEvents20('mini',{q:'notfound',status:'all'}).length"),0);
+ assert.equal(run("filteredEvents20('mini',{q:'',status:'all',order:'old'}).map(e=>e.id).join(',')"),'4,2,1');
+});
+test('operations panel excludes public/treasurer and restricts host to own activities; does not modify data',()=>{
+ const {run}=env();run(`const ef=(id,own,status,more={})=>({id,own,status,kind:'mini',type:'psgl',date:'2026-12-28',name:'Event '+id,scoreV:2,players:['a','b'],rule:{to:11,by:2},rounds:[{matches:[{pairA:['a'],pairB:['b'],sa:1,sb:0}]}],...more});
+ S.events=[ef(1,'h1','live'),ef(2,'h2','live'),ef(3,'h1','done'),ef(4,'h1','done',{lock:1}),ef(5,'h1','live',{rounds:[]})];ui.api=true;ui.role='';ui.adm=false;`);
+ assert.equal(run("ops20('2026-12-29')"),null);run("ui.role='treasurer'");assert.equal(run("ops20('2026-12-29')"),null);
+ run("ui.role='host';ui.hid='h1';const before20=JSON.stringify(S)");
+ assert.equal(run("ops20('2026-12-29').score.map(x=>x.e.id).join(',')"),'1');
+ assert.equal(run("ops20('2026-12-29').close.map(e=>e.id).join(',')"),'3');
+ assert.equal(run("ops20('2026-12-29').draft.map(e=>e.id).join(',')"),'5');
+ assert.equal(run("JSON.stringify(S)===before20"),true);
+ run("ui.role='admin';ui.adm=true");
+ assert.equal(run("ops20('2026-12-29').score.length"),2);
+});
+test('member search handles uppercase Đ, old names, inactive and guest status; no archived ranking',()=>{
+ const {run}=env();
+ run(`S.members[0].name='ĐẶNG Anh';S.members[0].aliases=['Phạm An'];S.members[1].name='B nghỉ';S.members[1].inactive=1;S.members[1].init=3;S.members[2].guest=1;S.members[2].team='Khách Hạ Long'`);
+ assert.equal(run("memberMatches20(S.members[0],'active','dang anh')"),true);
+ assert.equal(run("memberMatches20(S.members[0],'active','pham an')"),true);
+ assert.equal(run("memberMatches20(S.members[1],'active','')"),false);
+ assert.equal(run("memberMatches20(S.members[1],'inactive','nghi')"),true);
+ assert.equal(run("memberMatches20(S.members[2],'guest','ha long')"),true);
+ run("ui.mstatus20='inactive';ui.mq='';const MR=calc();const ML=[...S.members].sort((a,b)=>MR[b.id].d-MR[a.id].d)");
+ const html=run("memberResults20(MR,ML)");assert.match(html,/1\/4 người phù hợp/);assert.match(html,/TẠM NGHỈ/);assert.doesNotMatch(html,/#1|🥇/);
+});
+test('event list paginates and returns a helpful empty state',()=>{
+ const {run}=env();run(`S.events=Array.from({length:25},(_,i)=>({id:i+1,name:'Lịch '+(i+1),kind:'mini',type:'psgl',status:'upcoming',date:'2026-12-29',players:[],rounds:[]}))`);
+ assert.match(run("eventResults20(calc(),'mini')"),/25 hoạt động · đang hiển thị 12/);
+ assert.equal(run("(eventResults20(calc(),'mini').match(/data-act=ev data-id=/g)||[]).length"),12);
+ run("evFilter20('mini').q='no match'");
+ assert.match(run("eventResults20(calc(),'mini')"),/Không có hoạt động khớp/);
+});
+test('planned practice appears on seven-day calendar but never counts attendance before start',()=>{
+ const {run}=env();
+ run(`S.events=[{id:1,kind:'tap',type:'att',name:'Tập chuẩn bị',date:'2026-12-29',session:'sang',status:'upcoming',players:[],rounds:[],att:[]},{id:2,kind:'tap',type:'att',name:'Tập xong',date:'2026-12-28',session:'sang',status:'done',players:[],rounds:[],att:['a']}]`);
+ assert.equal(run("upcoming20('2026-12-29').map(e=>e.id).join(',')"),'1');
+ assert.equal(run("attList().map(e=>e.id).join(',')"),'2');
+ assert.match(run('attCard(S.events[0])'),/Chưa bắt đầu/);
+ assert.doesNotMatch(run('evLockRow(S.events[0])'),/Chốt sự kiện/);
+});
+test('RSVP manager panel and public modal render with permission boundaries, no untrusted token in normal UI',()=>{
+ const {run}=env();run(`S.events=[{id:1,kind:'mini',type:'psgl',name:'Mở đăng ký',date:'2099-12-31',status:'upcoming',own:'h1',players:[],rounds:[]}];ui.api=true;ui.role='';ui.adm=false`);
+ assert.equal(run('panelReg21(S.events[0])'),'');run("ui.role='host';ui.hid='h2'");assert.equal(run('panelReg21(S.events[0])'),'');
+ run("ui.hid='h1'");assert.match(run('panelReg21(S.events[0])'),/Mở quản lý đăng ký/);
+ run(`ui.regView21={eventId:'1',data:{canOpen:true,record:{rev:1,capacity:2,open:true,effectiveOpen:true,confirmed:1,waiting:1,declined:0,entries:[{memberId:'a',choice:'yes',status:'confirmed',order:1,invited:true},{memberId:'b',choice:'yes',status:'waiting',position:1,order:2,invited:false}]}}}`);
+ const h=run('panelReg21(S.events[0])');assert.match(h,/1\/2 có chỗ/);assert.match(h,/Danh sách chờ #1/);assert.match(h,/Thu hồi link/);
+ assert.doesNotMatch(h,/tokenHash/);
+ const modal=run("publicRegMarkup21({event:{name:'<script>',date:'2099-12-31',session:'sang'},memberName:'A',capacity:1,confirmed:1,waiting:1,status:'waiting',position:1,open:true})");
+ assert.match(modal,/Danh sách chờ #1/);assert.match(modal,/&lt;script&gt;/);assert.doesNotMatch(modal,/<script>/);
+});
+test('RSVP fragment accepts only scoped event and 192-bit invitation shape; not query or malformed values',()=>{
+ const {run}=env();
+ assert.equal(run("parseRegLink21('#rsvp21=123.'+'a'.repeat(32)).eventId"),'123');
+ assert.equal(run("parseRegLink21('?rsvp21=123.'+'a'.repeat(32))"),null);
+ assert.equal(run("parseRegLink21('#rsvp21=123.short')"),null);
+ assert.equal(run("parseRegLink21('#rsvp21=123.'+'a'.repeat(32)+'&member=b')"),null);
+});
+test('new full backup requires valid registration metadata and rejects raw token fields while legacy backup remains valid',()=>{
+ const {run}=env();
+ const base="{format:'5am-full-2.21',state:{...S,rsvp21:[{eventId:'1',capacity:12,open:true,rev:1,seq:1,entries:[{memberId:'a',choice:'yes',order:1,at:1}]}]},fund:{tx:[]},court:{versions:[]},images:[]}";
+ assert.equal(run("checkBackup("+base+").state.rsvp21[0].entries[0].choice"),'yes');
+ assert.throws(()=>run("checkBackup({format:'5am-full-2.21',state:S,fund:{tx:[]},court:{versions:[]},images:[]})"),/đăng ký/);
+ assert.equal(run("validRegBackup21([{eventId:'1',capacity:2,open:true,rev:1,seq:1,entries:[{memberId:'a',choice:'yes',order:1,at:1,tokenHash:'secret'}]}])"),false);
+ assert.equal(run("checkBackup({format:'5am-full-2.19',state:S,fund:{tx:[]},court:{versions:[]},images:[]}).state.rsvp21"),undefined);
+});
+test('actual delegated create/start/finish controls keep planned practice distinct from attendance',()=>{
+ const {run,click}=env();
+ run("ui.tab='tap';ui.api=false;ui.draft=draftNew('tap');ui.draft.type='att';ui.draft.name='Buổi tập thử';ui.draft.date=addDays20(today(),1)");
+ click({act:'create'});
+ assert.equal(run('S.events[0].status'),'upcoming');assert.equal(run('S.events[0].att'),undefined);
+ click({act:'st',v:'live'});assert.equal(run('S.events[0].status'),'upcoming');
+ run('S.events[0].date=today()');click({act:'st',v:'live'});assert.equal(run('S.events[0].status'),'live');assert.equal(run('S.events[0].att.length'),0);
+ click({act:'st',v:'done'});assert.equal(run('S.events[0].status'),'done');assert.equal(run('attList().length'),1);
+});
+
+function demoEnv21(){
+ const t=env();t.run("location.protocol='file:';ui.api=false;ui.tab='tap';S.events=[{id:1,kind:'tap',type:'att',name:'Buổi thử',date:today(),session:'sang',status:'upcoming',players:[],rounds:[]},{id:2,kind:'tap',type:'att',name:'Buổi thử khác',date:today(),session:'chieu',status:'upcoming',players:[],rounds:[]}];ui.ev=1");return t
+}
+test('file HTML shows registration simulator immediately; HTTP offline does not impersonate online management',()=>{
+ const {run,el}=demoEnv21();
+ assert.match(run('panelReg21(S.events[0])'),/Mở đăng ký mô phỏng/);
+ assert.match(run('panelReg21(S.events[0])'),/MÔ PHỎNG CỤC BỘ/);
+ run('render()');assert.match(el.innerHTML,/Chế độ cục bộ · mô phỏng đăng ký/);
+ run("location.protocol='https:'");assert.equal(run('regLocal21()'),false);assert.equal(run('panelReg21(S.events[0])'),'');
+ assert.throws(()=>run('demoView21(S.events[0])'),/Mô phỏng không khả dụng/);
+ run("ui.api=true;ui.adm=true;ui.role='admin'");assert.match(run('panelReg21(S.events[0])'),/Mở quản lý đăng ký/);
+ assert.doesNotMatch(run('panelReg21(S.events[0])'),/MÔ PHỎNG CỤC BỘ/);
+});
+test('actual local manager load/config/invite routes do not call the network or issue real links',async()=>{
+ const {run}=demoEnv21();
+ run("const beforeDemo21=JSON.stringify(S)");
+ await run('regLoad21(S.events[0])');assert.equal(run('ui.regView21.data.demo'),true);
+ run("ui.regForm21.capacity='2';ui.regForm21.open=true");
+ await run("regChange21(S.events[0],'regconfig21',{})");
+ assert.equal(run('ui.regView21.data.record.capacity'),2);
+ assert.match(run('panelReg21(S.events[0])'),/Mô phỏng người nhận lời mời/);
+ assert.doesNotMatch(run('panelReg21(S.events[0])'),/Tạo link riêng<\/button>/);
+ run("ui.regForm21.member='a'");await run("regChange21(S.events[0],'reginvite21',{})");
+ assert.equal(run('ui.regView21.data.record.entries[0].invited'),true);
+ assert.equal(run('ui.regView21.data.token'),undefined);
+ const view=run("publicRegMarkup21(demoParticipant21(S.events[0],'a'))");
+ assert.match(view,/MÔ PHỎNG NGƯỜI NHẬN/);assert.doesNotMatch(view,/#rsvp21=/);
+ assert.equal(run('JSON.stringify(S)===beforeDemo21'),true);
+});
+test('demo two seats, third in waitlist, cancellation promotes and rejoin moves to end; no state mutations',()=>{
+ const {run}=demoEnv21();
+ run("const DEMO_BEFORE=JSON.stringify(S);const act21=(a,v={})=>demoApply21(S.events[0],{eventId:'1',rev:demoRecord21(S.events[0])?.rev||0,action:a,...v})");
+ run("act21('config',{capacity:2,open:true});act21('invite',{memberId:'a'});act21('respond',{memberId:'a',choice:'yes'});act21('manual',{memberId:'b',choice:'yes'});act21('manual',{memberId:'c',choice:'yes'});act21('manual',{memberId:'d',choice:'yes'})");
+ assert.equal(run("demoStatus21(demoRecord21(S.events[0]),'a').status"),'confirmed');
+ assert.equal(run("demoStatus21(demoRecord21(S.events[0]),'c').status"),'waiting');
+ assert.equal(run("demoStatus21(demoRecord21(S.events[0]),'c').position"),1);
+ assert.throws(()=>run("act21('config',{capacity:1,open:true})"),/thấp hơn/);
+ run("act21('respond',{memberId:'a',choice:'no'})");
+ assert.equal(run("demoStatus21(demoRecord21(S.events[0]),'c').status"),'confirmed');
+ assert.equal(run("demoStatus21(demoRecord21(S.events[0]),'d').position"),1);
+ run("act21('respond',{memberId:'a',choice:'yes'})");
+ assert.equal(run("demoStatus21(demoRecord21(S.events[0]),'a').position"),2);
+ assert.equal(run('JSON.stringify(S)===DEMO_BEFORE'),true);
+ assert.equal(run("demoView21(S.events[0]).record.confirmed"),2);
+ assert.equal(run("demoView21(S.events[0]).record.waiting"),2);
+});
+test('local attendance is simulated only after start; revocation and closing disallow new simulated replies',()=>{
+ const {run}=demoEnv21();
+ run("const act21=(a,v={})=>demoApply21(S.events[0],{eventId:'1',rev:demoRecord21(S.events[0])?.rev||0,action:a,...v});act21('config',{capacity:2,open:true});act21('invite',{memberId:'a'});act21('respond',{memberId:'a',choice:'yes'})");
+ assert.throws(()=>run("act21('attendance',{memberId:'a'})"),/bắt đầu/);
+ run("act21('revoke',{memberId:'a'})");
+ assert.throws(()=>run("act21('respond',{memberId:'a',choice:'no'})"),/không còn hiệu lực/);
+ assert.equal(run("demoStatus21(demoRecord21(S.events[0]),'a').status"),'confirmed');
+ run("act21('invite',{memberId:'a'});act21('config',{capacity:2,open:false})");
+ assert.throws(()=>run("act21('respond',{memberId:'a',choice:'no'})"),/đã đóng/);
+ run("S.events[0].status='live';S.events[0].att=[];act21('attendance',{memberId:'a'})");
+ assert.equal(run("demoRecord21(S.events[0]).entries[0].present"),true);
+ assert.equal(run("S.events[0].att.length"),0);
+});
+test('demo records persist separately through reload, are excluded from full backup, and reset only selected activity',async()=>{
+ const {run}=demoEnv21();
+ run("demoApply21(S.events[0],{eventId:'1',rev:0,action:'config',capacity:2,open:true});demoApply21(S.events[1],{eventId:'2',rev:0,action:'config',capacity:4,open:true});demoApply21(S.events[0],{eventId:'1',rev:1,action:'manual',memberId:'a',choice:'yes'});demoDB21=null");
+ assert.equal(run('demoView21(S.events[0]).record.confirmed'),1);
+ assert.equal(run("JSON.parse(localStorage.getItem(DEMO_REG_KEY21)).length"),2);
+ assert.equal(run('S.rsvp21'),undefined);
+ const b=await run('collectBackup()');assert.equal(b.state.rsvp21.length,0);assert.ok(!JSON.stringify(b).includes("p5am_rsvp_demo_2211"));
+ run("demoReset21(S.events[0])");assert.equal(run("demoRecord21(S.events[0])"),null);assert.equal(run("demoRecord21(S.events[1]).capacity"),4);
+ assert.equal(run("JSON.parse(localStorage.getItem(DEMO_REG_KEY21)).length"),1);
+});
+test('local member-account simulation links existing IDs, with first-login and shared RSVP, without modifying S or backup',async()=>{
+ const {run}=env();run("location.protocol='file:';ui.api=false; S.events=[{id:11,kind:'tap',name:'Buổi tập chung',date:'2099-12-31',status:'upcoming',players:[],rounds:[],att:[]}];demoApply21(S.events[0],{eventId:'11',rev:0,action:'config',capacity:1,open:true,common:true});const original22=JSON.stringify(S)");
+ const a=await run("demoAccAPI22({action:'issue',memberId:'a'},true)");assert.equal(a.account.username,'THU-a');
+ assert.equal((await run("demoAccAPI22({action:'login',username:'THU-a',password:'DEMO-MATKHAU'},false)")).mustChange,true);
+ assert.equal((await run("demoAccAPI22({action:'home'},false)")).mustChange,true);
+ await run("demoAccAPI22({action:'change',current:'DEMO-MATKHAU',password:'DEMO-DA-DOI'},false);");
+ await run("demoAccAPI22({action:'respond',eventId:'11',choice:'yes'},false)");
+ assert.equal(run("demoStatus21(demoRecord21(S.events[0]),'a').status"),'confirmed');
+ assert.equal(run('JSON.stringify(S)===original22'),true);
+ assert.equal(await run("demoAccAPI22({action:'logout'},false).then(x=>x.ok)"),true);
+ await assert.rejects(run("demoAccAPI22({action:'home'},false)"),/Chưa đăng nhập/);
+ assert.match(run("panelReg21(S.events[0])"),/Mô phỏng link chung/);
+ assert.equal(run("JSON.stringify(S).includes('DEMO-MATKHAU')"),false)
+});
+test('file Mini Game registration-first can be created without players; imports only confirmed and retains event ID',async()=>{
+ const {run,click,el}=env();run("location.protocol='file:';ui.api=false;ui.tab='mini';");
+ run("render()");assert.match(el.innerHTML,/Mở đăng ký Mini Game/);
+ const e=await run("createMiniSignup23({name:'Mini đăng ký trước',date:'2099-12-31',session:'sang',type:'psgl',place:'Sân A',t0:'05:00',t1:'07:00',capacity:2,common:true})");
+ assert.equal(e.players.length,0);assert.equal(e.rounds.length,0);assert.equal(e.signupDraft23,true);
+ assert.match(el.innerHTML,/Chưa chốt người chơi/);assert.doesNotMatch(el.innerHTML,/data-act=st data-v=live/);
+ run("const E23=S.events[0];for(const id of ['a','b','c']){const r=demoRecord21(E23);demoApply21(E23,{eventId:String(E23.id),rev:r.rev,action:'manual',memberId:id,choice:'yes'})}");
+ assert.equal(run("demoStatus21(demoRecord21(E23),'c').status"),'waiting');
+ await run("prepareMiniRoster23(E23,false)");
+ assert.equal(run("ui.draft.fromSignup23"),true);assert.deepEqual(JSON.parse(run("JSON.stringify(ui.draft.signupIds23)")),['a','b']);assert.equal(run("demoRecord21(E23).open"),false);
+ // Select valid male singles (fixture A/B are male).
+ click({act:'create',k:'mini'});
+ assert.equal(run("S.events.length"),1);assert.equal(run("S.events[0].signupFinalized23"),true);assert.equal(run("String(S.events[0].id)"),String(e.id));
+ assert.deepEqual(JSON.parse(run("JSON.stringify(S.events[0].players.sort())")),['a','b']);
+ assert.equal(run("demoStatus21(demoRecord21(S.events[0]),'c').status"),'waiting');assert.equal(run("regDemoCanOpen21(S.events[0])"),false);assert.equal(run("homeDemo22('a').upcoming[0].registration.finalRoster"),'included');assert.equal(run("homeDemo22('c').upcoming[0].registration.finalRoster"),'excluded')
+});
+test('mini signup draft validates fields and still permits changing existing roster format after closure',async()=>{
+ const {run}=env();run("location.protocol='file:';ui.api=false;ui.tab='mini'");
+ await assert.rejects(run("createMiniSignup23({name:'',date:'2099-12-31',session:'sang',type:'rrT',capacity:4})"),/Nhập tên/);
+ const e=await run("createMiniSignup23({name:'Mini',date:'2099-12-31',session:'sang',type:'rrT',capacity:4,common:true})");
+ run("for(const id of ['a','b','c','d']){const e=S.events[0],r=demoRecord21(e);demoApply21(e,{eventId:String(e.id),rev:r.rev,action:'manual',memberId:id,choice:'yes'})}");
+ await run("prepareMiniRoster23(S.events[0],false)");
+ assert.equal(run("ui.draft.sel.length"),4);run("seedMiniDraft23(ui.draft,'pair')");assert.equal(run("ui.draft.teams.length"),2);assert.equal(run("ui.draft.cat"),'dx');run("seedMiniDraft23(ui.draft,'rrT')");assert.equal(run("ui.draft.sel.length"),4)
+});
+test('challenge two sections keep existing kèo and signup queue; suggested doubles balances rating without writing actual S',async()=>{
+ const {run,el,click}=env();run("location.protocol='file:';ui.api=false;ui.tab='do';render()");
+ assert.match(el.innerHTML,/Kèo hiện tại & thống kê/);assert.match(el.innerHTML,/Đăng ký thành viên/);assert.match(el.innerHTML,/Lên kèo mới/);
+ run("const Sclone24=JSON.stringify(S);for(const id of ['a','b','c','d']){chDemoMember24(id,{action:'challengeRegister',date:'2099-12-31',session:'sang',type:'doi',role:'',note:''})}");
+ click({act:'chTab24',v:'requests'});assert.match(el.innerHTML,/Danh sách chờ · 4 người/);
+ assert.equal(run("JSON.stringify(S)===Sclone24"),true);
+ run("const ratings24={a:{d:2.75},b:{d:2.65},c:{d:2.45},d:{d:2.35}};const l24=chGroup24().L;const suggest24=suggestChallenge24(l24,ratings24,'doi');");
+ assert.ok(run("suggest24.gap")<0.001);
+ const match=run("chDemoStaff24({action:'match',rev:chData24().rev,a:suggest24.a,b:suggest24.b,per:2,agreed:true,note:''}).match");
+ assert.equal(run("JSON.stringify(S)===Sclone24"),true);assert.equal(run("chWaiting24().length"),0);
+ assert.equal(run("chDemo24().bets.length"),1);assert.equal(run("chOwnDemo24('a').requests[0].status"),'matched');
+ click({act:'chTab24',v:'existing'});assert.match(el.innerHTML,/Kèo đã ráp thử/);assert.match(el.innerHTML,/Lên kèo mới/);
+ run("chDemoStaff24({action:'cancelMatch',rev:chData24().rev,matchId:"+JSON.stringify(String(match.id))+"})");assert.equal(run("chWaiting24().length"),4)
+});
+test('challenge demo personal account registration/cancel does not affect real data and requires first password change',async()=>{
+ const {run}=env();run("location.protocol='file:';ui.api=false;const beforeCh24=JSON.stringify(S)");
+ await run("demoAccAPI22({action:'issue',memberId:'a'},true)");await run("demoAccAPI22({action:'login',username:'THU-a',password:'DEMO-MATKHAU'},false)");
+ assert.equal((await run("demoAccAPI22({action:'challengeHome'},false)")).mustChange,true);
+ await run("demoAccAPI22({action:'change',current:'DEMO-MATKHAU',password:'DEMO-DA-DOI'},false)");
+ assert.equal((await run("demoAccAPI22({action:'challengeRegister',date:'2099-12-31',session:'sang',type:'don',role:'',note:''},false)")).requests.length,1);
+ await assert.rejects(run("demoAccAPI22({action:'challengeRegister',memberId:'b',date:'2099-12-31',session:'sang',type:'don',role:'',note:''},false)"),/chính mình/);
+ assert.equal(run("JSON.stringify(S)===beforeCh24"),true);
+ const r=await run("demoAccAPI22({action:'challengeCancel',requestId:chOwnDemo24('a').requests[0].id},false)");assert.equal(r.requests[0].status,'cancelled')
+});

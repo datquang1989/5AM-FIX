@@ -32,7 +32,7 @@ export default async (req) => {
       },
     });
   }
-  if (req.method === "POST" || req.method === "DELETE") {
+  if (req.method === "POST" || req.method === "PUT" || req.method === "DELETE") {
     const given = dec(req.headers.get("x-admin")).trim();
     const ap = (Netlify.env.get("ADMIN_PASSWORD") || "").trim();
     if (!(ap && given.length > 0 && same(given, ap))) { await wait(800); return new Response("forbidden", { status: 403 }); }
@@ -45,6 +45,17 @@ export default async (req) => {
     if (!buf.byteLength || buf.byteLength > MAX) return new Response("bad size", { status: 413 });
     const type = kind(buf);
     if (!type) return new Response("bad type", { status: 415 });
+    if(req.method==="PUT"){
+      if(!ID.test(id))return new Response("bad id",{status:400});
+      const prev=await store.getWithMetadata(id,{type:"arrayBuffer"});
+      if(prev){
+        if(!same(createHash("sha256").update(Buffer.from(prev.data)).digest("hex"),createHash("sha256").update(Buffer.from(buf)).digest("hex")))return new Response("image ID already contains different bytes",{status:409});
+        return Response.json({id,existing:true});
+      }
+      const result=await store.set(id,buf,{metadata:{type},onlyIfNew:true});
+      if(result?.modified!==true||!result.etag)return new Response("image restore not confirmed",{status:409});
+      return Response.json({id});
+    }
     const nid = randomBytes(8).toString("hex");
     await store.set(nid, buf, { metadata: { type } });
     return Response.json({ id: nid });

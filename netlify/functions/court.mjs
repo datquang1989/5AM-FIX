@@ -1,4 +1,5 @@
 import { getStore } from "@netlify/blobs";
+import { readRecord, writeRecord, conflict, snapshotBefore } from "../lib/safe-store.mjs";
 import { createHash, timingSafeEqual } from "node:crypto";
 
 const sha = (s) => createHash("sha256").update(String(s)).digest();
@@ -23,15 +24,19 @@ export default async (req) => {
   const role = roleOf(req);
   if (!role) { await wait(800); return new Response("forbidden", { status: 403 }); }
   const store = getStore({ name: "p5am", consistency: "strong" });
-  const cur = (await store.get("court", { type: "json" })) || { versions: [] };
+  const entry=await readRecord(store,"court"),cur=entry.data||{versions:[]};
   if (!Array.isArray(cur.versions)) cur.versions = [];
 
-  if (req.method === "GET") return Response.json({ versions: cur.versions, role }, { headers: NS });
+  if (req.method === "GET") return Response.json({ versions: cur.versions, rev:cur.rev||0, role }, { headers: NS });
 
   if (req.method === "POST") {
     const b = await req.json().catch(() => null);
     if (!b) return new Response("bad request", { status: 400 });
-    if (b.action === "del") {
+    if(b.action==="restore"){
+      if(role!=="admin"||!Array.isArray(b.versions)||b.versions.length>200||JSON.stringify(b.versions).length>4_000_000)return new Response("bad restore",{status:400});
+      if(Number(b.rev||0)!==Number(cur.rev||0))return conflict();
+      cur.versions=b.versions;
+    } else if (b.action === "del") {
       if (role !== "admin") return new Response("forbidden", { status: 403 });
       cur.versions = cur.versions.filter((v) => String(v.id) !== String(b.id));
     } else if (b.action === "save") {
@@ -41,8 +46,11 @@ export default async (req) => {
       cur.versions.push({ ...v, note: String(v.note || "").slice(0, 200), id: ts + "-" + Math.random().toString(36).slice(2, 6), by: role, ts });
       if (cur.versions.length > 200) cur.versions = cur.versions.slice(-200);
     } else return new Response("bad request", { status: 400 });
-    await store.setJSON("court", cur);
-    return Response.json({ ok: true, versions: cur.versions, role });
+    cur.rev=Number(cur.rev||0)+1;
+    if(JSON.stringify(cur).length>4_000_000)return new Response("court history too large",{status:413});
+    await snapshotBefore("court",entry);
+    if(!await writeRecord(store,"court",cur,entry.etag))return conflict();
+    return Response.json({ ok: true, versions: cur.versions, rev:cur.rev||0, role });
   }
   return new Response("method not allowed", { status: 405 });
 };
