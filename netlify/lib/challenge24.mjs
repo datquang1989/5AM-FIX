@@ -31,7 +31,7 @@ export function ownChallenge24(s,memberId){
  const live=x=>x.date>=day&&['matched','waiting'].includes(x.status);
  return all.filter(x=>x.memberId===id).sort((a,b)=>Number(live(b))-Number(live(a))||b.at-a.at).slice(0,60).map(x=>{
   const b=x.status==='matched'&&getMatch(s,x.matchId),names=ids=>(ids||[]).map(i=>find(s,i)?.name||'Thành viên');
-  return {...x,...(x.status==='waiting'&&x.date>=day?{progress:progress28(x.type,groups.get(slot24(x))||[],members)}:{}),status:x.status==='waiting'&&x.date<day?'expired':x.status==='matched'&&!b?'cancelled':x.status,...(b?{match:{id:sid(b.id),a:names(b.a),b:names(b.b),date:b.date,session:b.challengeSession24,type:b.type,per:b.per,note:b.note||'',hasResult:b.sa!=null&&b.sb!=null}}:{})}
+  return {...x,...(x.status==='waiting'&&x.date>=day?{progress:progress28(x.type,groups.get(slot24(x))||[],members)}:{}),status:x.status==='waiting'&&x.date<day?'expired':x.status==='matched'&&!b?'cancelled':x.status,...(b?{match:{id:sid(b.id),a:names(b.a),b:names(b.b),idsA:b.a.map(sid),idsB:b.b.map(sid),price:b.bottlePrice,date:b.date,session:b.challengeSession24,type:b.type,per:b.per,note:b.note||'',hasResult:b.sa!=null&&b.sb!=null}}:{})}
  })
 }
 function slotBusy(s,memberId,date,session){
@@ -80,13 +80,13 @@ export function cancelMatch24(s,b,owner,admin){
  if(!canCancel24(match))return failure('Chỉ hủy được kèo ghép chưa có tỷ số, chưa đóng quỹ và chưa chốt.',409);
  s.bets=s.bets.filter(x=>sid(x.id)!==sid(match.id));
  for(const e of q.entries.filter(e=>e.status==='matched'&&e.matchId===sid(match.id))){
-  e.status=e.date>=dateVN()&&active(find(s,e.memberId))?'waiting':'cancelled';delete e.matchId;delete e.matchedAt;
+  e.status=!match.memberMatch32&&e.date>=dateVN()&&active(find(s,e.memberId))?'waiting':'cancelled';delete e.matchId;delete e.matchedAt;
  }
  q.rev++;s[CH24]=q;return {ok:true}
 }
 // Ordinary admin/host state writers may score or close linked matches, but cannot
 // silently change the agreed roster/slot/economic terms or remove links. Use cancelMatch24.
-const lockedFields=b=>JSON.stringify([b.type,b.date,b.challengeSession24,b.a?.map(sid),b.b?.map(sid),b.per,b.bottlePrice,b.own||null,b.challengeLinked24===true]);
+const lockedFields=b=>JSON.stringify([b.type,b.date,b.challengeSession24,b.a?.map(sid),b.b?.map(sid),b.per,b.bottlePrice,b.own||null,b.challengeLinked24===true,!!b.memberMatch32,b.memberMatch32?b.note:null]);
 export function guardChallenge24(next,cur){
  const old=new Map((cur?.bets||[]).filter(b=>b.challengeLinked24===true).map(b=>[sid(b.id),b]));
  const rows=new Map((next.bets||[]).map(b=>[sid(b.id),b]));

@@ -1,3 +1,23 @@
+# v2.33 — 30/12/2026
+
+Thách đấu trên điện thoại có menu thu gọn, số lời mời, điểm và tổng trình, bộ lọc đội có thể nhận kèo, hai đội đối đầu, giờ hẹn và sân. Ngày hiển thị theo ngày/tháng/năm. Xem [hướng dẫn v2.33](HUONG-DAN-NANG-CAP-v2.33.md) trước khi cập nhật giao diện và Netlify Functions.
+
+# v2.32 — 30/12/2026
+
+Thách đấu có ba cách đăng ký, gồm chờ Chủ kèo ráp, lập đội tìm đối thủ và thách đấu trực tiếp. Bổ sung xác nhận từng thành viên, bảng tìm đối thủ, nhận quản lý kèo và kiểm tra trùng buổi. Cần cập nhật cả giao diện và Netlify Functions. Xem HUONG-DAN-NANG-CAP-v2.32.md.
+
+# v2.31 — 30/12/2026
+
+Thu gọn menu trên lịch cá nhân, làm nổi bật trận tiếp theo, đếm ngược theo giờ Việt Nam, gom các vòng theo giải và cảnh báo chuyển sân, thời gian nghỉ, trùng giờ. Giữ nguyên API và dữ liệu v2.30. Đọc HUONG-DAN-NANG-CAP-v2.31.md.
+
+# v2.30 — 30/12/2026
+
+Mở đăng ký trước cho Giải đấu, xuất danh sách tài khoản và mật khẩu tạm vừa cấp theo lựa chọn của Admin, sao chép tin nhắn cá nhân và xem lịch thi đấu theo vòng, giờ và sân. Cập nhật đồng bộ giao diện và Netlify Functions theo HUONG-DAN-NANG-CAP-v2.30.md.
+
+# v2.29 — 30/12/2026
+
+Trang Cá nhân giữ 10 tab Team. Bổ sung lịch đang diễn ra và sắp tới, lịch sử theo từng trận, thống kê và so sánh phong độ. Xem HUONG-DAN-NANG-CAP-v2.29.md để nâng cấp cả giao diện và API thành viên.
+
 # v2.28 — 29/12/2026
 
 Thách đấu hỗ trợ gửi đồng thời với các lần thử lại cách nhau khi xung đột. Thành viên thấy số người và vị trí còn thiếu. Chủ kèo xem số người theo nhóm và tiếp tục ráp nếu còn đủ người. Đọc HUONG-DAN-NANG-CAP-v2.28.md trước khi triển khai.

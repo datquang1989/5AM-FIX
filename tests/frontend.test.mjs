@@ -302,3 +302,127 @@ test('v2.28 invalidates stale owner confirmation when a selected request leaves'
  run("ui.chGroup24='test';ui.chSelection24={key:'test',a:['request1'],b:['request2'],agreed:true};chSelect24([{id:'request1',type:'don'}])");
  assert.equal(run("ui.chSelection24.agreed"),false);assert.equal(run("ui.chSelection24.b[0]"),'');
 });
+test('v2.29 personal results use the member ID, not display name, and retain older matches beyond the activity list',()=>{
+ const {run}=env();
+ run(`S.members[1].name=S.members[0].name;
+ const fixture29=(id,kind,home,away,a,b,status='done')=>({id,kind,name:'Test '+id,type:'rrH',date:'2026-09-03',session:'sang',players:[...home,...away],rounds:[{n:1,matches:[{pairA:home,pairB:away,sa:a,sb:b}]}],scoreV:2,status,rule:{to:11,by:2}});
+ S.events=Array.from({length:40},(_,i)=>fixture29(i+1,'mini',['b','c'],['a','d'],8,11));
+ S.events.push(fixture29(41,'giai',['a'],['b'],9,11),fixture29(42,'giai',['b'],['c'],11,4),fixture29(43,'mini',['a'],['b'],8,7),fixture29(44,'tap',['a'],['b'],11,4),fixture29(45,'mini',['a'],['c'],null,null,'live'));
+ const reportData29={member:{id:'a'},history:[],teamView:{state:cp(S),registrations:[]}};
+ const prior29=S,model=model29(reportData29);`);
+ assert.equal(run('S===prior29'),true);
+ assert.equal(run('model.played.length'),41);assert.equal(run('stats29(model.played).w'),40);
+ assert.equal(run("model.played.find(x=>x.kind==='mini').a"),11);
+ assert.equal(run('model.schedule.length'),1);assert.equal(run('model.schedule[0].pending.length'),1);
+ assert.match(run("report29(reportData29,model,'past')"),/Xem thêm kết quả/);
+ assert.match(run("span29=30;report29(reportData29,model,'past')"),/Chưa có kết quả/);
+});
+test('v2.29 only own activities, no double counting MLP games or counting requests as results',()=>{
+ const {run}=env();
+ run(`S.members.push(...['e','f','g','h'].map(id=>({id,name:id,g:'F',init:2.1})));
+ S.bets=[{id:41,date:'2026-01-03',type:'mlp',a:['a','b','e','f'],b:['c','d','g','h'],sa:3,sb:1,g:[[11,3],[7,11],[11,6],[11,8]]},
+ {id:42,date:'2026-01-04',type:'c12',a:['c'],b:['a','b'],sa:11,sb:8},
+ {id:43,date:'2099-10-01',type:'don',a:['b'],b:['a'],sa:null,sb:null},
+ {id:44,date:'2099-09-01',type:'don',a:['b'],b:['c'],sa:null,sb:null}];
+ S.events=[1,2,3,4].map(id=>({id,kind:'mini',name:'Game '+id,date:'2099-12-01',status:'upcoming',players:[],rounds:[]}));
+ const regs=['waiting','no','confirmed','none'].map((status,i)=>({id:String(i+1),registration:{status,position:1}}));
+ const j29={member:{id:'a'},waiting29:[{id:'q',date:'2099-10-11',type:'doi',status:'waiting'}],teamView:{state:S,registrations:regs}};
+ const m29=model29(j29)`);
+ assert.equal(run('m29.played.length'),2);assert.equal(run('stats29(m29.played).w'),1);
+ assert.equal(run("m29.played.find(x=>x.format==='c12').a"),8);
+ assert.equal(run("m29.schedule.map(x=>x.key).sort().join(',')"),'b43,e1,e3,qq');
+ assert.match(run("agenda29(m29)"),/Chờ #1/);assert.doesNotMatch(run("agenda29(m29)"),/Game 2|Game 4/);
+});
+test('v2.30 tournament creation loads confirmed players into teams, pairs and round robin',async()=>{
+ for(const type of ['pair','team','rrT']){
+  const {run,el,click}=env();run("location.protocol='file:';ui.api=false;ui.tab='giai';render()");
+  assert.match(el.innerHTML,/Mở đăng ký Giải đấu/);
+  const e=await run("createMiniSignup23({name:'Cup',date:'2099-12-31',session:'sang',type:'"+type+"',capacity:4,common:true},'giai')");
+  assert.equal(e.kind,'giai');assert.equal(run('ui.tab'),'giai');
+  run("for(const memberId of ['a','b','c','d']){const e=S.events[0];demoApply21(e,{eventId:String(e.id),rev:demoRecord21(e).rev,action:'manual',memberId,choice:'yes'})}");
+  await run("prepareMiniRoster23(S.events[0],false)");
+  assert.match(el.innerHTML,/Chốt đội hình &amp; lưu giải đấu|Chốt đội hình & lưu giải đấu/);
+  click({act:'create',k:'giai'});
+  assert.equal(run("S.events[0].signupFinalized23"),true,type+' '+run('ui.err'));assert.equal(run("S.events[0].players.length"),4);assert.equal(run("S.events[0].id"),e.id)
+ }
+});
+test('v2.30 only pending, matching and unexpired entries can be included in the current worksheet',()=>{
+ const {run}=env();
+ run("const A30={memberId:'a',name:'A',username:'abc',issued30:true,issuance30:'r',status:'pending'};batch30.set('a',{ref:'r',until:Date.now()+1000,code:'DEMO'})");
+ assert.equal(run('accountRows30([A30],true)[1][5]'),'DEMO');assert.equal(run('accountRows30([A30],false)[1][5]'),'');
+ for(const patch of ["status:'active'","status:'locked'","status:'expired'","issuance30:'new'","inactive:true"])assert.equal(run('accountRows30([{...A30,'+patch+'}],true)[1][5]'),'');
+ assert.equal(run("accountRows30([{...A30,guest:true}],true).length"),1);
+ assert.equal(run("batch30.get('a').until=0;current30(A30)"),'')
+});
+test('v2.30 personal timeline uses assigned courts, time order, team slots, own score and no imaginary times',()=>{
+ const {run}=env();
+ const rows=JSON.parse(run(`(()=>{
+ const m=(a,b,ct,at,sa=null,sb=null)=>({pairA:[a],pairB:[b],sa,sb,ct,at,du:12});
+ const e={id:10,kind:'giai',name:'Cup',type:'rrH',date:today(),t0:'06:00',status:'live',players:['a','b','c','d'],rounds:[
+ {n:3,matches:[m('a','b',3,40)]},{n:1,ct:4,at:2,matches:[m('b','a',1,0,7,11)]},
+ {n:2,ct:2,at:20,matches:[m('a','d')]},{n:4,matches:[m('b','d',5,60),m('a','c')]}]};
+ S.events=[e];const j={teamView:{state:S},member:{id:'a'}};
+ return JSON.stringify(model29(j).timeline.map(x=>[x.start,x.ct,x.score,x.round]))
+ })()`));
+ assert.deepEqual(rows,[['06:00',1,'11–7','Vòng 1'],['06:20',2,'','Vòng 2'],['06:40',3,'','Vòng 3']]);
+});
+test('v2.31 planned breaks and moves follow individual court order, never a different event',()=>{
+ const {run}=env();
+ run(`const match31=(key,at,ct)=>({key,at,ct,date:'2026-12-30',duration:20});
+ const sample31=plan31([match31('a',480,2),match31('b',420,1),match31('a',450,3),match31('a',500,2)])`);
+ assert.equal(run('sample31[1].previous'),undefined);
+ assert.equal(run('sample31[2].previous'),3);assert.equal(run('sample31[2].gap'),10);
+ assert.match(run('transfer31(sample31[2])'),/Đổi sân 3 → 2.*Nghỉ 10 phút/);
+ assert.doesNotMatch(run('transfer31(sample31[3])'),/Đổi sân/);
+ assert.match(run('transfer31(sample31[3])'),/Đánh liền trận/);
+});
+test('v2.31 clock uses Vietnam start, skips completed and elapsed matches and advances at boundaries',()=>{
+ const {run}=env();
+ run(`const series31=plan31([420,450,480,510].map((at,i)=>({key:'e1',at,ct:i+1,date:'2026-12-30',duration:20,score:i===1?'11–6':''})));
+ const start31=Date.parse('2026-12-30T01:00:00Z')`);
+ assert.equal(run('series31[2].from'),run('start31'));
+ assert.equal(run('focus31(series31,start31-1000).next.ct'),3);
+ assert.equal(run('focus31(series31,start31).current.ct'),3);
+ assert.equal(run('focus31(series31,start31).next.ct'),4);
+ assert.equal(run('focus31(series31,start31+1200000).current'),undefined);
+ assert.equal(run('focus31(series31,start31+3000000).next'),undefined);
+ assert.equal(run('until31(420000)'),'7 phút 00 giây');
+ assert.equal(run('until31(1)'),'0 phút 01 giây');
+});
+test('v2.31 flags overlaps, including when the other event is filtered out',()=>{
+ const {run}=env();run(`const clash31=plan31(['a','b'].map((key,i)=>({key,ct:i+1,at:500+i*5,date:'2026-12-30',duration:15})))`);
+ assert.equal(run('clash31.every(x=>x.conflict)'),true);
+ assert.match(run("transfer31(clash31.filter(x=>x.key==='a')[0])"),/Trùng giờ/);
+ assert.doesNotMatch(run('transfer31(clash31[1])'),/Nghỉ -|Đổi sân/);
+});
+test('v2.31 break across midnight and score-only empty state',()=>{
+ const {run}=env();
+ run(`const midnight31=plan31([{key:'a',ct:1,at:1430,duration:20,date:'2026-12-30',score:'9–11'},{key:'a',ct:2,at:15,duration:15,date:'2026-12-31',score:'11–7'}])`);
+ assert.equal(run('midnight31[1].gap'),5);
+ assert.match(run("spotlight31(midnight31,0)"),/Đã có kết quả/);
+ assert.match(run("spotlight31([],0)"),/Chưa có trận/);
+});
+
+test('v2.33 Vietnamese date control and readable plan retain native values',()=>{
+ const {run}=env();const html=run("date33('date32','2027-01-03')");
+ assert.match(html,/03\/01\/2027/);assert.match(html,/value="2027-01-03"/);
+ assert.equal(run("plan33('06:30','Sân 2','')"),'06:30 · Sân 2');
+ assert.equal(run("plan33('','','Ghi chú cũ')"),'Ghi chú cũ');
+});
+test('v2.33 scoring uses displayed precision, distinguishes singles, pairs and MLP, escapes names',()=>{
+ const {run}=env();
+ run("const pp33=new Map([['1',{name:'<b>1</b>',s:2.9,d:3.023}],['2',{name:'B',d:3.004}],['3',{name:'C',d:3.012}],['4',{name:'D',d:3.002}]])");
+ assert.equal(run("total33(['1'],pp33,'don')"),2900);
+ assert.equal(run("total33(['1','2'],pp33,'doi')"),6027);
+ assert.equal(run("total33(['1','2','3','4'],pp33,'mlp')"),12041);
+ assert.equal(run("total33(['1','missing'],pp33,'doi')"),null);
+ const card=run("duel33({type:'doi',a:['1','2'],b:['3','4']},pp33)");
+ assert.match(card,/&lt;b&gt;1/);assert.match(card,/6.027/);assert.match(card,/>VS</);
+});
+test('v2.33 keeps upcoming registrations visible and folds completed and cancelled matches',()=>{
+ const {run}=env();
+ run("view32='mine';const mk33=(status,date,hasResult=false)=>({status,date,session:'chieu',type:'doi',...(status==='matched'?{match:{date,session:'chieu',type:'doi',a:['A','B'],b:['C','D'],hasResult,per:2}}:{})})");
+ const html=run("panels32({member:{id:'a'},requests:[mk33('matched','2099-04-02',true),mk33('matched','2099-05-01'),mk33('cancelled','2099-05-02'),mk33('waiting','2099-04-15')],hub:{mine:[],closed:[],people:[],board:[]}})");
+ const [active,past]=html.split('<details class="past33">');assert.ok(active.indexOf('15/04/2099')<active.indexOf('01/05/2099'));
+ assert.match(past,/Đăng ký đã khép · 2/);assert.match(past,/Đã thi đấu/);assert.match(past,/Đã hủy/);
+});

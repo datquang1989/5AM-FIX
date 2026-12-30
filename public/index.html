@@ -371,6 +371,294 @@ details.card summary{cursor:pointer;font-weight:700}
 .portal25 nav button{flex:1 0 auto;white-space:nowrap;padding:10px 6px}
 .portal25 .layout25>section{min-width:0}
 }
+.portal25 .teamNav29{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:0;overflow:visible}
+.portal25 .teamNav29 button{font-size:14px;white-space:normal;line-height:1.18}
+.portal25 .sub29{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-bottom:20px;border-bottom:1px solid #cfd7e6;padding-bottom:12px}
+.portal25 .sub29 button,.portal25 .choices29 button{padding:7px 12px;border:1px solid #d6deed;border-radius:9px;color:#1c3153;background:white;font:650 14px system-ui;cursor:pointer}
+.portal25 .sub29 button.on,.choices29 button[aria-pressed=true]{background:#172958;color:#fff;border-color:#172958}
+.portal25 .head29{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:6px}
+.portal25 .head29 h3,.portal25 .panel29 h3{font-size:21px;margin:0}
+.portal25 .section29{margin-bottom:22px}
+.portal25 .section29 h4{margin:13px 0 8px;font-size:15px}
+.portal25 .meta29,.portal25 .section29 small,.portal25 .result29 small,.panel29 small,.rating29 small{color:#56657e;font-size:14px;line-height:1.45}
+.portal25 .agendaGrid29,.portal25 .analytics29{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.agendaGrid29>.agenda29:only-child{grid-column:1/-1}
+.agenda29,.result29,.panel29{min-width:0;background:#fff;border-radius:13px;padding:16px;border:1px solid #dae1ee}
+.now29{margin-top:10px;border-left:5px solid #c9e935;background:linear-gradient(115deg,#132656,#2a3f87);color:white}
+.portal25 .now29 small,.portal25 .now29 .meta29{color:#e2eaff}
+.flag29,.rank29,.mini29{font-weight:720;font-size:13px;padding:4px 8px;display:inline-block;border-radius:6px;background:#e3f1ff;color:#183e74}
+.now29 .flag29{color:#122a41;background:#cef03b}
+.mini29,.rank29{margin-top:7px}.rank29{background:#fff2c8;color:#734800}.mini29{background:#e3f4f0;color:#0f5049}
+.portal25 .title29{display:block;background:none;border:0;font:780 19px/1.25 system-ui;color:inherit;padding:9px 0 4px;cursor:pointer;text-align:left;max-width:100%;overflow-wrap:anywhere}
+.title29:hover{text-decoration:underline}
+.next29{border-top:1px solid #b5c5e255;padding-top:9px;margin-top:10px;font-size:15px;font-weight:650}
+.next29 small,.score29 small,.result29 summary b{display:block}
+.agenda29 details,.extra29,.panel29{margin:10px 0}
+.extra29 summary,.panel29 summary,.agenda29 summary{font-weight:650;cursor:pointer;font-size:14px;padding:6px 0}
+.numbers29{display:grid;gap:10px;grid-template-columns:repeat(4,minmax(0,1fr));margin:10px 0}
+.numbers29>div{padding:12px 16px;background:white;border:1px solid #dbe3ef;border-radius:12px}
+.numbers29 strong{display:block;font-size:28px;font-variant-numeric:tabular-nums}.numbers29 small{font-size:14px;color:#455576}
+.numbers29>div:first-child{background:#142854;color:white}.numbers29>div:first-child small{color:white}
+.numbers29>div:nth-child(2) strong{color:#007157}.numbers29>div:nth-child(3) strong{color:#a03548}
+.rating29{display:flex;flex-wrap:wrap;gap:10px 20px;margin:8px 0 22px}.rating29 b{margin-left:4px}
+.result29{margin:10px 0;padding:0 16px}.result29 summary{display:flex;gap:10px;align-items:center;padding:13px 0;cursor:pointer;list-style:none}
+.result29 summary::-webkit-details-marker{display:none}.result29 summary div{flex:1;min-width:0}.result29 summary b{margin-top:3px;font-size:17px}
+.result29 summary strong{font:700 14px system-ui}.result29 summary:after{content:'＋';font-weight:bold}.result29[open] summary:after{content:'−'}
+.score29{display:grid;gap:12px;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;padding:10px 0;border-top:1px solid #e3e8f1;font-size:15px}
+.score29 b{font-size:19px;font-variant-numeric:tabular-nums}.score29 span,.form29 span{padding:5px 8px;border-radius:7px;font:700 13px system-ui;text-align:center}
+.won29{color:#046348;background:#d9f5ea}.lost29{color:#982f4b;background:#ffe7eb}
+.filters29,.choices29,.form29{display:flex;align-items:center;flex-wrap:wrap;gap:6px}
+.filters29{justify-content:space-between;margin:0 0 16px;gap:10px}
+.form29{margin:14px 0 6px}.form29 span{width:32px}
+.slice29{margin-top:16px}.slice29 span{font-size:14px}.track29{height:7px;border-radius:6px;margin-top:6px;background:#ebeff6;overflow:hidden}
+.track29 i{display:block;height:100%;background:#07856c;border-radius:6px}
+.portal25 .analytics29{row-gap:0}
+@media(max-width:850px){
+.portal25 .teamNav29{grid-template-columns:repeat(5,minmax(0,1fr))}
+.portal25 .teamNav29 button{font-size:13px;padding:6px 1px;min-height:42px}
+.portal25 .sub29{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}
+.portal25 .sub29 button{font-size:13px;padding:7px 2px;min-height:38px}
+}
+@media(max-width:680px){
+.portal25 .agendaGrid29,.portal25 .analytics29{grid-template-columns:minmax(0,1fr)}
+.portal25 .choices29 button{padding:6px 9px;font-size:13px}
+.portal25 .acc22{padding-top:12px}.portal25 .head29 h3{font-size:19px}
+.portal25 .bar25 h2{font-size:22px}.portal25 .bar25{margin-bottom:10px}
+.portal25 .sub29{margin-bottom:12px}.portal25 .agenda29,.panel29{padding:13px}
+.numbers29{gap:5px}.numbers29>div{padding:11px 3px;text-align:center}.numbers29 strong{font-size:22px}.numbers29 small{font-size:12px}
+.result29{padding:0 12px}.result29 summary{flex-wrap:wrap;gap:5px}.result29 summary div{flex-basis:100%}.result29 summary strong{flex:1}
+.form29{gap:3px}.form29 span{width:9%;padding:5px 1px}
+.portal25 .teamNav29 button{font-size:12px}
+.score29{gap:7px;font-size:14px}.rating29{gap:5px 12px}
+}
+.portal25 .top #memLogout22{margin-left:0}
+.portal25 .top .return26{margin-left:auto}
+.portal25 .teamNav29 button{min-width:0}
+.portal25 .top{gap:10px}
+.trend29 .pair29{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:12px 0;font-size:14px}
+.trend29 .pair29 div{padding:12px;background:#f1f5fc;border-radius:10px}
+.trend29 .pair29 div:first-child{background:#e2f5f0}
+.trend29 .pair29 b{display:block;font-size:23px;line-height:1.6}
+@media(max-width:530px){.portal25 .top .return26{margin-left:0}.portal25 .top>div{flex:1}.portal25 .top{gap:5px}.portal25 .top h1{font-size:17px}.portal25 .top .b{font-size:12px;padding:5px}.portal25 .top img{width:32px;height:32px}.trend29 .pair29 div{padding:8px}.trend29 .pair29 small{font-size:12px}}
+#menu31{display:none}
+#byEvent30{display:block;max-width:100%;width:100%;border:1px solid #d4dcec;background:white;border-radius:9px;padding:9px 10px;margin-bottom:10px;font:500 16px system-ui;color:#152852}
+#spot31{margin-top:8px}
+.spot31,.group31{font:15px/1.4 system-ui,sans-serif;overflow-wrap:anywhere;border-radius:16px}
+.spot31{background:radial-gradient(ellipse at 100% 0,#314b90 0,transparent 67%),#10234e;color:white;padding:18px;box-shadow:0 4px 12px #1b397116}
+.line31,.heading31{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:4px}
+.spot31 .line31>strong{font:750 13px system-ui;letter-spacing:.65px;text-transform:uppercase;color:#dbf658;display:flex;align-items:center;gap:8px}
+.spot31 .line31>strong:before{content:'';display:block;width:8px;height:8px;border-radius:50%;background:#d5f341;box-shadow:0 0 0 4px #d5f34118}
+.count31{font-size:15px;font-weight:740;letter-spacing:.1px;font-variant-numeric:tabular-nums}
+.main31{display:flex;align-items:center;gap:17px;margin:16px 0 12px}
+.court31{text-align:center;padding:8px 12px;border-radius:12px;background:#d4f047;color:#0b2149;font:800 14px/1.2 system-ui;text-transform:uppercase;letter-spacing:1px;min-width:88px}
+.court31 b{display:block;font:800 50px/1 system-ui;letter-spacing:-2px}
+.kick31{font:780 32px/1.15 system-ui;letter-spacing:-1px}
+.kick31 span{font-weight:550;color:#e1eaff;font-size:21px;letter-spacing:0}
+.stage31,.place31,.live31{font-size:14px;color:#dae3fb;margin-top:3px}
+.event31{display:block;text-align:left;cursor:pointer;background:none;border:none;padding:0;color:inherit;font:740 18px/1.25 system-ui;overflow-wrap:anywhere}
+.event31 span{color:#d4f047;margin-left:3px}
+.sides31{border-top:1px solid #ffffff30;margin-top:12px;padding-top:10px;display:grid;gap:4px}
+.sides31>div{display:grid;grid-template-columns:52px minmax(0,1fr);gap:6px}
+.sides31 span{color:#b9caec}
+.sides31 b{font-weight:630}
+.transfer31{display:flex;align-items:center;gap:4px 14px;flex-wrap:wrap;font-size:13px;font-weight:680;color:#1a5672;margin-top:5px}
+.spot31 .transfer31{font-size:14px;margin-top:13px;background:#ffffff12;color:#eff5ff;padding:9px 12px;border-radius:9px;justify-content:space-between}
+.spot31 .transfer31 span:first-child{color:#dcf85f}
+.spot31 .warn31,.spot31 .warn31 span:first-child,.warn31{color:#8c3800;background:#ffeed7}
+.live31{margin-top:10px}
+.portal25 .day30{font:700 16px system-ui;color:#29446a;margin:22px 0 9px}
+.group31{background:white;border:1px solid #d9e1ef;color:#122853;overflow:hidden;margin-bottom:10px}
+.heading31{padding:13px 15px}
+.heading31 small{font-size:13px!important}
+.heading31 .event31{font-size:16px}
+.heading31 .event31 span{color:#2458a4}
+.slot30{display:grid;grid-template-columns:78px minmax(0,1fr);gap:13px;border-top:1px solid #e0e6f0;padding:13px 14px;align-items:center}
+.when31{display:grid;align-self:stretch;border-right:1px solid #dce4ee;align-content:center;gap:2px;line-height:1.2}
+.when31 strong{font-size:18px;font-variant-numeric:tabular-nums}
+.when31 b{font-size:14px}
+.portal25 .when31 small{font-size:13px}
+.slot30 .line31 strong{font-size:14px}
+.tag31{font-size:12px;font-weight:700;padding:3px 7px;border-radius:6px;background:#e9eff9;color:#204578}
+.done31 .tag31{font-size:14px;font-variant-numeric:tabular-nums}
+.detail31{font-size:14px;color:#415778;margin-top:4px}
+.selected31{background:#eff5ff;box-shadow:inset 4px 0 #244f96}
+.selected31 .tag31{background:#dcf665;color:#152647}
+@media(min-width:800px){
+ #agenda31{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,5fr);gap:12px 20px;align-items:start}
+ #agenda31 #byEvent30,#extra31{grid-column:1/-1}
+ #agenda31 #spot31,#timeline30 .day30:first-child{margin-top:0}
+ #agenda31:has(#timeline30:empty){display:block}
+}
+@media(max-width:760px){
+ .compact31 #menu31{display:flex;align-items:center;gap:5px;margin-left:0;min-height:38px}
+ .compact31 .top{gap:6px;align-items:center}
+ .compact31 .top>div{min-width:0;flex:1}
+ .compact31 .top #memLogout22{display:none}
+ .compact31 .top #returnTeam26{min-height:38px;margin-left:0}
+ .compact31:not(.expanded31) .sub29,.compact31:not(.expanded31) .teamNav29{display:none}
+ .compact31.expanded31 .top{flex-wrap:wrap}
+ .compact31.expanded31 .top #memLogout22{display:block;order:4;margin-left:auto}
+ .compact31.expanded31 #menu31{order:5}
+ .compact31 .bar25{margin-bottom:10px}
+ .compact31 .bar25 h2{font-size:24px}
+ .compact31 .bar25 button{min-height:36px;padding:6px 10px}
+ .spot31{padding:16px}
+ .slot30{grid-template-columns:66px minmax(0,1fr);gap:11px;padding:12px}
+}
+@media(max-width:370px){
+ .compact31 .top img{display:none}
+ .compact31 .bar25 h2{font-size:21px}
+ .main31{gap:10px}
+ .court31{min-width:70px;padding:7px}
+ .kick31{font-size:26px}.kick31 span{font-size:18px}
+ .spot31{padding:13px}
+ .spot31 .line31>strong{font-size:11px}.count31{font-size:13px}
+ .stage31,.spot31 .transfer31{font-size:13px}
+ .slot30{grid-template-columns:58px minmax(0,1fr);gap:9px;padding:11px}
+}
+#hub32{font:15px/1.5 system-ui;color:#132749}
+#hub32 h3{margin:0 0 9px;font-size:21px}
+#hub32 .mute,#hub32 small{font:14px/1.48 system-ui;color:#506482}
+#hub32 p{margin:6px 0 12px}
+.links32,.two32,.grid32,.routes32{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.routes32{grid-template-columns:repeat(3,minmax(0,1fr));margin:12px 0 18px}
+.links32 button,.routes32 button{cursor:pointer;border-radius:12px;background:white;color:#122954;border:1px solid #ccd8ea;padding:12px 14px;font:650 15px/1.35 system-ui;min-width:0}
+.links32 button{display:flex;align-items:center;justify-content:center;gap:9px;padding:9px}
+.links32 b{background:#e0eaFC;border-radius:8px;padding:3px 9px;font-size:13px;color:#1c3d70}
+.routes32 button{text-align:left;display:grid;grid-template-columns:auto 1fr;gap:3px 12px;align-items:center}
+.routes32 span{grid-row:span 2;color:#41648c;font:750 20px system-ui}
+.routes32 button[aria-pressed=true],.links32 button[aria-pressed=true]{background:#152c59;color:white;border-color:#152c59}
+.routes32 button[aria-pressed=true] span{color:#d7f442}
+#hub32 .routes32 button[aria-pressed=true] small{color:#d1def9}
+.links32 button[aria-pressed=true] b{background:#d5f041}
+#hub32 .acc22-form{gap:13px}
+#hub32 .acc22-form label{font-weight:650;color:#304669;font-size:14px}
+#hub32 .acc22-form select,#hub32 .acc22-form input{width:100%;min-width:0;max-width:100%;padding:10px;height:45px;border-radius:9px;font:16px system-ui;border:1px solid #c9d6e8;background:white;color:#112447}
+#picks32{display:grid;gap:10px;background:#eff4fc;border-radius:12px;padding:14px;grid-template-columns:minmax(0,1fr)}
+#hub32 #sideBox32[hidden]{display:none}
+#hub32 .card,#hub32 .box32{background:white;border:1px solid #d7e0ef;border-radius:14px;padding:17px;min-width:0;overflow-wrap:anywhere}
+#hub32 .urgent32{border-left:5px solid #c6e02c}
+#hub32 .grid32{margin-bottom:14px}
+#hub32 .grid32>.box32:only-child{grid-column:1/-1}
+#hub32 details.box32{margin:10px 0}
+#hub32 summary{cursor:pointer}
+#hub32 .sides32{display:grid;gap:4px;border-radius:11px;background:#edf3fe;padding:11px 14px}
+#hub32 .sides32 small{font-size:13px}
+#hub32 .rules32{margin:10px 0;color:#485d79;font-size:14px}
+#hub32 .wait32{font-size:14px;color:#805706;font-weight:650}
+#hub32 .ops-actions{gap:8px;margin-top:10px}
+#hub32 .b{min-height:44px;white-space:normal}
+#feedback32:not(:empty){margin:0 0 14px;background:#eef5ff;color:#183a71;padding:10px 13px;border-left:4px solid #4263b4;border-radius:6px}
+#hub32 .layout25{align-items:start}
+#hub32 .acc22-form{grid-template-columns:minmax(0,1fr)}
+@media(max-width:790px){
+ .routes32{grid-template-columns:minmax(0,1fr);gap:6px}
+ .routes32 button{padding:9px 14px}
+ .routes32 span{font-size:18px}
+ #hub32 .routes32 small{font-size:13px}
+ .grid32{grid-template-columns:minmax(0,1fr)}
+ .links32 button{gap:6px;padding:8px 4px;font-size:14px}
+ #hub32 .card,#hub32 .box32{padding:14px}
+ #hub32 .layout25{grid-template-columns:minmax(0,1fr)}
+ .portal25.expanded31:has(#hub32) .sub29{display:flex;flex-wrap:nowrap;overflow-x:auto;gap:6px;margin-bottom:10px;padding:2px 0 8px}
+ .portal25.expanded31:has(#hub32) .sub29 button{flex-shrink:0}
+ .portal25:has(#hub32) .bar25{margin-bottom:10px}
+}
+@media(max-width:380px){.two32{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:760px){
+ #hub32 .routes32{grid-template-columns:repeat(3,minmax(0,1fr));margin-top:8px;gap:6px;margin-bottom:14px}
+ #hub32 .routes32 button{display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-start;gap:4px;padding:10px;font-size:14px;line-height:1.25}
+ #hub32 .routes32 span{font-size:13px}
+ #hub32 .routes32 small{display:none}
+ #hub32 .routes32 b{font-weight:675}
+}
+@media(max-width:790px){
+ .portal25.expanded31:has(#hub32) .sub29{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:5px;overflow:visible}
+ .portal25.expanded31:has(#hub32) .sub29 button{grid-column:span 3;font-size:13px;padding:7px 2px;line-height:1.18;min-height:37px}
+ .portal25.expanded31:has(#hub32) .sub29 button:nth-child(n+5){grid-column:span 4}
+}
+
+/* v2.33 – mobile challenge desk */
+.badge33{display:inline-grid;min-width:19px;height:19px;padding:0 4px;place-items:center;background:#def54e;color:#11264b;border-radius:20px;font:800 12px/1 system-ui;vertical-align:middle;margin-left:4px}
+.entry33{display:flex;gap:8px;margin-top:15px;flex-wrap:wrap}
+.entry33 .b{min-height:44px}
+.entry33 .b:has(.badge33){border:1px solid #274172;background:#18315d;color:white}
+.notice33{margin:14px 0;cursor:pointer;text-align:left;display:flex;align-items:center;gap:12px;font:700 16px/1.38 system-ui;background:linear-gradient(118deg,#11274d,#224583);border:none;border-radius:15px;color:#fff;width:100%;padding:16px}
+.notice33 small{display:block;color:#d3dff5;font:500 13px/1.45 system-ui}
+.notice33 strong{background:#d6f039;color:#11274d;min-width:38px;text-align:center;padding:7px;border-radius:11px}
+.notice33 b{margin-left:auto;color:#e1f96a;font-size:14px;white-space:nowrap}
+.plan33{display:grid;grid-template-columns:minmax(118px,1fr) minmax(0,1.4fr);gap:10px}
+.date33{position:relative;display:flex;align-items:center;justify-content:space-between;border-radius:9px;border:1px solid #c9d6e8;height:45px;padding:0 10px;background:#fff;font:16px system-ui;color:#112447;cursor:pointer}
+.date33 svg{flex:none;color:#425d88}
+#hub32 .date33 input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer}
+.date33:focus-within{outline:2px solid #375e94;outline-offset:1px}
+.date33 input::-webkit-calendar-picker-indicator{position:absolute;inset:0;width:100%;height:100%;padding:0;cursor:pointer}
+#hub32 .plan33 label,#hub32 .two32 label{min-width:0}
+#hub32 input[type=time]{appearance:none;line-height:22px}
+#hub32 .line31 h3{margin:0}
+#ready33{color:#153668;font:700 13px system-ui;border:1px solid #bacde9;background:#fff;padding:8px 11px;border-radius:30px;min-height:42px;cursor:pointer}
+#ready33[aria-pressed=true]{background:#172f5a;color:#fff}
+#hub32 .board33[data-ready33=true],#hub32 .urgent32{border-color:#b4ce2b;box-shadow:0 3px 11px #142e5610}
+.board33[data-ready33=true] .flag29,.urgent32 .flag29,.match33 .flag29{color:#11634f;background:#d9f5e9}
+#hub32 .board33>.b{width:100%}
+#hub32 .urgent32 .ops-actions .b{flex:1}
+.when33,.terms33,.gap33{font:14px/1.46 system-ui;color:#465c79;margin:5px 0 10px;overflow-wrap:anywhere}
+.terms33{display:grid;gap:5px;margin:11px 0 13px}
+.terms33>div:first-child{display:flex;align-items:center;gap:7px;color:#1b365d}
+.terms33 svg{flex:none}
+.gap33{text-align:center;font-size:13px;margin:6px 0}
+.team33,.court33{font:15px/1.32 system-ui;border-radius:12px;overflow:hidden;font-variant-numeric:tabular-nums}
+.team33{background:#f0f5fd;color:#132d59;padding:12px}
+.side33{display:grid;align-content:start;gap:7px;min-width:0}
+.player33,.sum33{display:flex;justify-content:space-between;gap:8px;align-items:center;overflow-wrap:anywhere}
+.player33 span{font:700 14px system-ui;color:#315584}
+.sum33{border-top:1px solid #cbdaf0;padding-top:8px;color:#39557e;font-size:14px}
+.sum33 b{color:#10294f;font-size:17px}
+.court33{display:grid;grid-template-columns:minmax(0,1fr) 36px minmax(0,1fr);position:relative;padding:16px 6px;align-items:center;background:linear-gradient(110deg,#0c2349,#213b74);color:white;text-align:center}
+.court33:before{content:'';position:absolute;left:50%;inset-block:0;border-left:1px dashed #fff4}
+.court33>strong{position:relative;border-radius:50%;height:36px;display:grid;place-items:center;font:bold italic 16px system-ui;background:#d9f246;color:#11264d}
+.court33 .player33,.court33 .sum33{display:grid;gap:2px;justify-content:stretch;padding-inline:3px}
+.court33 .player33 span{color:#c1d7ff;font-weight:550;font-size:13px}
+.court33 .sum33{border-color:#fff3;color:#c1d7ff;font-size:12px}
+.court33 .sum33 b{color:#e0f761}
+.match33{padding:8px 0 0;overflow-wrap:anywhere;color:#142749;font:15px/1.4 system-ui}
+.match33+.match33,.rsvp-row+.match33{margin-top:12px;border-top:1px solid #d8e3f4;padding-top:14px}
+.boxTeam33{margin:12px 0;padding:8px 15px 1px;background:white;border-radius:14px;border:1px solid #d7e0ef}
+@media(max-width:760px){
+ .entry33{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+ .entry33 button:first-child{grid-column:1/-1}
+ #hub32 .links32 button{min-height:44px}
+ #hub32 .routes32 button{padding:6px;align-items:center;text-align:center;justify-content:center;min-height:49px;font-size:13px}
+ #hub32 .routes32 span{display:none}
+ #hub32 .routes32{margin:7px 0 16px}
+ #hub32 .acc22-form{gap:10px}
+ #hub32 .box32,#hub32 .card{padding:13px}
+ #hub32 .grid32{gap:12px}
+ #hub32 .mute,#hub32 small{font-size:13px}
+ .compact31:has(#hub32) .bar25 button,.compact31:has(#hub32) .top .b{min-height:42px}
+ .compact31:has(#hub32) .bar25{margin-bottom:8px}
+ .notice33{gap:9px;font-size:15px;padding:13px}
+ .notice33 b,.notice33 small{font-size:12px}
+}
+@media(max-width:370px){
+ #hub32 .line31 h3{font-size:18px}
+ .notice33 strong{min-width:28px}
+ .notice33{padding:10px;gap:6px;font-size:14px}
+ .court33{font-size:14px}
+ .plan33{grid-template-columns:minmax(0,1fr)}
+}
+@media(max-width:760px){
+ .portal25.compact31:not(.expanded31) .sub29{display:none}
+ .portal25.compact31.expanded31 .sub29 button{min-height:42px}
+}
+#hub32 .links32 button[aria-pressed=true] b.zero33{color:#e4edf8;background:#36527b}
+#hub32 .links32 button:first-child.has33 b{background:#daf347;color:#142c55}
+#hub32 .links32 button.has33:not([aria-pressed=true]){border:1px solid #a8bf27}
+#update33:empty{display:none}
+#update33 button{margin:0 0 12px;width:100%;background:#e8f4ff;border:1px solid #bfd7f0;border-radius:10px;color:#183d73;min-height:44px;padding:8px;cursor:pointer;font:650 14px system-ui}
+
+#hub32 .past33 summary{padding:12px 0;color:#415979;font-weight:650;border-top:1px solid #dae2ee}
+#hub32 .past33 .match33 .court33{margin-top:8px}
 </style></head><body><div id="app"></div><div id="modal"></div>
 <script>/* Engine: logic thuần (không DOM) cho mini game 5 A.M TEAM - Random Women's Doubles.
  * Dùng được cả trong trình duyệt (window.PBEngine) và Node (require) để test. */
@@ -1140,7 +1428,7 @@ const evCmp=(a,b)=>a.date<b.date?1:a.date>b.date?-1:(SO[b.session]||0)-(SO[a.ses
 const TL={fix:'Cặp cố định',...TYPES.mini,...TYPES.giai,tdouble:'Đánh Đôi',mix:'Hình thức hỗn hợp',rrT:'Round Robin truyền thống',rrF:'Round Robin – Đôi nữ',rrM:'Round Robin – Đôi nam',rrX:'Round Robin – Đôi nam nữ',rrH:'Round Robin – Hỗn hợp (Đôi nam nữ + Đôi nữ)',mixd:'Đánh đôi hỗn hợp',att:'Chỉ điểm danh',single:'Đánh đơn',noi:'Đánh nối cả Team',wc:'Đánh WC cả Team',open:'Giải tự do'},FM={db:'Dreambreaker',dm:'Đôi nam',df:'Đôi nữ',mx:'Đôi nam nữ',dx:'Đôi hỗn hợp',sn:'Đơn nam',sf:'Đơn nữ',s:'Đơn',noi:'Đánh nối cả Team',wc:'Đánh WC cả Team'},SL={db:[],dm:['M','M'],df:['F','F'],mx:['M','F'],dx:[null,null],sn:['M'],sf:['F'],s:[null],noi:[],wc:[]},ST={upcoming:'Sắp diễn ra',live:'Đang diễn ra',done:'Đã diễn ra'};TL.pair='Cặp đôi cố định';TL.psgl='Đánh đơn';TL.single='Đánh đơn';TL.tsingle='Đánh Đơn';
 const $=s=>document.querySelector(s),esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 let S=(()=>{try{const j=localStorage.getItem('p5am2');if(j)return JSON.parse(j)}catch(e){}return JSON.parse(JSON.stringify(SEED))})();
-const APP_VER='v2.28',APP_DATE='29/12/2026';
+const APP_VER='v2.33',APP_DATE='30/12/2026';
 const vnDate=(d=new Date())=>new Intl.DateTimeFormat('sv-SE',{timeZone:'Asia/Ho_Chi_Minh',year:'numeric',month:'2-digit',day:'2-digit'}).format(d),vnHour=(d=new Date())=>+new Intl.DateTimeFormat('en-GB',{timeZone:'Asia/Ho_Chi_Minh',hour:'2-digit',hourCycle:'h23'}).format(d),curMonth=()=>vnDate().slice(0,7);
 let ui={role:'',fm:curMonth(),fd:null,fe:null,fa:null,fs:'',ferr:'',mo:curMonth(),bx:{F:false,M:false},tab:'tong',ev:null,mem:null,draft:null,armed:null,io:''};
 const isHost=()=>ui.api&&ui.role=='host',HOSTTABS=['mini','giai','do'],mineO=o=>!!o&&!!o.own&&o.own==ui.hid,HD=()=>ui.hdel||(ui.hdel={e:[],b:[]}),OWN=()=>isHost()?{own:ui.hid}:{};
@@ -1213,7 +1501,7 @@ function flushNow(){
  fetch('/api/state',{method:'POST',signal:ac.signal,keepalive:leaving&&new Blob([body]).size<60000,headers:{...stateHdr(),'content-type':'application/json'},body}).then(async r=>{
   clearTimeout(tmo);inflight=0;why='';
   if(r.status===409){if(restoreMode){restoreMode=false;holdConflict('Máy chủ đã thay đổi khi khôi phục');return}if(++cfl>4){holdConflict('Xung đột lặp lại');return}await resolveConflict();return}
-  if(r.status===403){dirty=1;persistDraft();recovered={data:cp(S),base:cp(base),hd:cp(HD())};dirty=0;pend=0;ui.adm=false;ui.role='';ui.hid='';ui.pw='';try{sessionStorage.removeItem(PWK)}catch(e){}why='phiên đăng nhập hết hiệu lực';setWarn(1);alert('Phiên đăng nhập hết hiệu lực. Bản nháp vẫn được giữ; đăng nhập lại để tiếp tục.');render();return}
+  if(r.status===403){dirty=1;persistDraft();recovered={data:cp(S),base:cp(base),hd:cp(HD())};dirty=0;pend=0;if(accMode22==='admin'){accRequest22++;clearBatch30();accMode22='';$('#modal').innerHTML=''}ui.adm=false;ui.role='';ui.hid='';ui.pw='';try{sessionStorage.removeItem(PWK)}catch(e){}why='phiên đăng nhập hết hiệu lực';setWarn(1);alert('Phiên đăng nhập hết hiệu lực. Bản nháp vẫn được giữ; đăng nhập lại để tiếp tục.');render();return}
   if(r.status===400||r.status===413||r.status===426){const msg=await r.text();holdConflict('Máy chủ từ chối bản lưu: '+msg.slice(0,140));return}
   if(!r.ok){why='lỗi máy chủ '+r.status;throw Error(why)}
   const j=await r.json();if(!j.ok||j.rev==null)throw Error('Chưa xác nhận lưu');
@@ -1644,7 +1932,7 @@ function eventFilters20(kind){const f=evFilter20(kind),opts=[['all','Tất cả 
 
 function tong(R){const MB=S.members.filter(m=>isActive(m)&&!m.guest),F=MB.filter(m=>m.g=='F').length,Mn=MB.length-F,GM=S.members.filter(m=>m.guest&&m.g=='M').length,GF=S.members.filter(m=>m.guest&&m.g=='F').length,GT=GM+GF,E=S.events;
  const HM=ui.hm||(ui.hm={}),col=k=>{const L=E.filter(e=>e.status==k&&e.type!='att').sort(evCmp),N=5,all=!!HM[k],sh=all?L:L.slice(0,N);return `<div><h3>${ST[k]}${L.length>N?` <small class=mute>(${L.length})</small>`:''}</h3>${sh.map(e=>evCard(e,R)).join('')||'<div class=mute>Chưa có hoạt động.</div>'}${L.length>N?`<button class="b alt" style="width:100%" data-act=hmore data-v=${k}>${all?'▲ Thu gọn':'▼ Xem tiếp '+(L.length-N)+' hoạt động'}</button>`:''}</div>`};
- return `${openHome27()}${newsHome()}${scheduleHome20()}${opsHome20()}<div class=kpis>${[['k1','<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>',MB.length,'thành viên',GT?'+ '+GT+' khách mời':''],['k2','<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="14" r="6"/><path d="M14.5 9.5 21 3"/><path d="M15 3h6v6"/></svg>',Mn,'Nam',(MB.length?Math.round(100*Mn/MB.length)+'% đội':'')+(GM?' · +'+GM+' khách':'')],['k3','<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="9" r="6"/><path d="M12 15v7"/><path d="M9 19h6"/></svg>',F,'Nữ',(MB.length?Math.round(100*F/MB.length)+'% đội':'')+(GF?' · +'+GF+' khách':'')],['k4','<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 21h8"/><path d="M12 17v4"/><path d="M7 4h10v5a5 5 0 0 1-10 0V4Z"/><path d="M17 5h3v2a3 3 0 0 1-3 3"/><path d="M7 5H4v2a3 3 0 0 0 3 3"/></svg>',E.length,'hoạt động',E.some(x=>x.status=='live')?E.filter(x=>x.status=='live').length+' đang diễn ra':'']].map(([c,ic,n,l,sub])=>`<div class="kpi ${c}"><span class=ki>${ic}</span><div><span class=big>${n}</span><span class=kl>${l}</span>${sub?`<span class=ks>${sub}</span>`:''}</div></div>`).join('')}</div>
+ return `${inTeam26()?notice33(ui.invites32):''}${openHome27()}${newsHome()}${scheduleHome20()}${opsHome20()}<div class=kpis>${[['k1','<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>',MB.length,'thành viên',GT?'+ '+GT+' khách mời':''],['k2','<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="14" r="6"/><path d="M14.5 9.5 21 3"/><path d="M15 3h6v6"/></svg>',Mn,'Nam',(MB.length?Math.round(100*Mn/MB.length)+'% đội':'')+(GM?' · +'+GM+' khách':'')],['k3','<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="9" r="6"/><path d="M12 15v7"/><path d="M9 19h6"/></svg>',F,'Nữ',(MB.length?Math.round(100*F/MB.length)+'% đội':'')+(GF?' · +'+GF+' khách':'')],['k4','<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 21h8"/><path d="M12 17v4"/><path d="M7 4h10v5a5 5 0 0 1-10 0V4Z"/><path d="M17 5h3v2a3 3 0 0 1-3 3"/><path d="M7 5H4v2a3 3 0 0 0 3 3"/></svg>',E.length,'hoạt động',E.some(x=>x.status=='live')?E.filter(x=>x.status=='live').length+' đang diễn ra':'']].map(([c,ic,n,l,sub])=>`<div class="kpi ${c}"><span class=ki>${ic}</span><div><span class=big>${n}</span><span class=kl>${l}</span>${sub?`<span class=ks>${sub}</span>`:''}</div></div>`).join('')}</div>
  <div class=grid>${board('F',R)}${board('M',R)}</div>${highlights(R,ui.mo)}${hlAlert()}${betHome()}${fundHome()}<h2>Hoạt động</h2><div class=grid>${col('live')}${col('upcoming')}${col('done')}</div>
  ${(!ui.api||ui.adm)?`<h2>Sao lưu dữ liệu</h2><div class=card><div class=row><button class=b data-act=backupfull>⬇ Tải bản sao lưu toàn hệ thống</button><button class="b alt" data-act=exp>Xuất JSON cơ bản</button>${ui.api?'<button class="b alt" data-act=backuphistory>Ảnh chụp dữ liệu máy chủ</button>':''}<button class="b alt" data-act=imp>Kiểm tra &amp; khôi phục</button></div><textarea id=io rows=3 style="width:100%" class=mt placeholder="Dán JSON bản sao lưu hoặc chọn tệp dưới đây">${esc(ui.io)}</textarea><input type=file id=backupFile accept=".json,application/json" class=mt><div class="mute mt">Bản đầy đủ bao gồm thành viên, giải đấu, cấu hình, quỹ, nhật ký bóng, sân, phương án đặt sân, đăng ký và ảnh thông báo. Link đăng ký riêng không được lưu; khôi phục đóng đăng ký và cần xác nhận.</div>${ui.backupMsg?`<div class=mt>${esc(ui.backupMsg)}</div>`:''}${ui.backupKeys?`<div class=mt><b>Bản trước lần ghi đầu tiên mỗi ngày (theo từng kho)</b>${ui.backupKeys.slice(0,60).map(k=>`<div class=row><span>${esc(k)}</span><button class='b alt' data-act=backupsnap data-key='${esc(k)}'>Tải JSON</button></div>`).join('')||'<p>Chưa có bản chụp.</p>'}</div>`:''}</div>`:''}`}
 
@@ -1729,7 +2017,7 @@ function formP(kind){const d=ui.draft,M=S.members.filter(m=>isActive(m)||d.teams
  <div class=mt>${d.teams.map((t,ti)=>`<div class="card" style="margin-bottom:8px"><div class=row style="flex-wrap:nowrap"><b style="min-width:58px">${one?'VĐV':'Cặp'} ${ti+1}</b>${sl.map((g,k)=>`<select data-ch=pp data-t=${ti} data-k=${k} style="flex:1;min-width:0"><option value="">${g=='M'?'Nam':g=='F'?'Nữ':'Người'}${one?'':' '+(k+1)}…</option>${M.filter(m=>!g||ge(m,g)).map(m=>`<option value="${m.id}" ${t.players[k]==m.id?'selected':''} ${used(m.id,ti,k)?'disabled':''}>${esc(m.name)}${m.inactive?'<span class=gtag> Tạm nghỉ</span>':''}${m.guest?' (KM)':''}${galt(m,g)}</option>`).join('')}</select>`).join('')}</div></div>`).join('')}</div>
  ${G>1&&d.gm!='ord'?(()=>{const dr=(d._draw&&d._draw.n==n&&d._draw.G==G&&d._draw.k=='r')?d._draw.grp:null,nmOf=i=>{const pl=d.teams[i].players.filter(Boolean).map(x=>(M.find(m=>m.id==x)||{}).name).filter(Boolean);return pl.length?esc(pl.join(' & ')):(one?'VĐV ':'Cặp ')+(i+1)};
  return `<div class="card mt" style="background:var(--bg)"><div class=row><b style="flex:1">🎲 Bốc thăm chia bảng</b><button class=b data-act=pdraw>${dr?'🎲 Bốc thăm lại':'🎲 Bốc thăm ngay (xem trước)'}</button></div>${dr?`<div class=mt style="display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px">${Array.from({length:G},(_,g)=>`<div><b>Bảng ${String.fromCharCode(65+g)}</b>${dr.map((x,k)=>x==g?`<div>${nmOf(k)}</div>`:'').join('')}</div>`).join('')}</div><div class=mute style="margin-top:6px">Ưng ý thì bấm ${d.redit?'Lưu thay đổi':'Tạo'}; chưa ưng thì bốc thăm lại.</div>`:'<div class="mute mt">Chưa bốc thăm: khi bấm Tạo hệ thống sẽ tự bốc ngẫu nhiên. Bấm nút trên để xem trước và bốc lại nếu chưa ưng.</div>'}</div>`})():''}
- ${rlForm(d)}<div class="row mt"><button class=b data-act=create data-k=${kind}>${d.fromSignup23?'Chốt đội hình & lưu Mini Game':d.redit?'💾 Lưu thay đổi':'Tạo'}</button><button class="b alt" data-act=back>Huỷ</button></div>${ui.err?`<div class="neg mt">${ui.err}</div>`:''}</div>`}
+ ${rlForm(d)}<div class="row mt"><button class=b data-act=create data-k=${kind}>${d.fromSignup23?'Chốt đội hình & lưu '+(kind==='giai'?'giải đấu':'Mini Game'):d.redit?'💾 Lưu thay đổi':'Tạo'}</button><button class="b alt" data-act=back>Huỷ</button></div>${ui.err?`<div class="neg mt">${ui.err}</div>`:''}</div>`}
 const placeList=()=>[...new Set(S.events.map(e=>(e.place||'').trim()).filter(Boolean))].sort((a,b)=>a.localeCompare(b,'vi'));
 const sesOpts=v=>Object.entries(SES).map(([k,x])=>`<option value=${k} ${v==k?'selected':''}>${x.l}</option>`).join('');
 const plcList=()=>'';
@@ -1746,7 +2034,7 @@ function formT(kind){const d=ui.draft;PLR=d.roles||null;const nT=d.teams.length,
  ${isM(d.type)?`<div class="card mt" style="background:var(--bg)"><b>🏅 Thể thức MLP</b><div class=mute style="margin-top:6px;line-height:1.55">Mỗi trận Team gồm 4 game: Đôi nữ → Đôi nam → Đôi nam nữ #1 → Đôi nam nữ #2. Hoà 2–2 thì đấu <b>Dreambreaker</b> (đơn luân phiên, rally scoring tới 21, mỗi người giao 4 điểm liên tiếp). Mỗi Team cần ít nhất 2 nam và 2 nữ. Chọn người đánh từng game sau khi tạo.</div></div>`:`<div class="row mt"><b>Số game mỗi ${d.teams.length==2&&(d.legs||1)>1?'lượt đấu':'cặp Team'}:</b><select data-ch=ngm>${[1,2,3,4,5,6,7,8].map(n=>`<option ${d.games.length==n?'selected':''}>${n}</option>`).join('')}</select></div>
  <div class=mt>${d.games.map((g,gi)=>`<div class=row style="margin-bottom:6px"><b>Game ${String(gi+1).padStart(2,'0')}</b><select data-ch=gf data-g=${gi}>${Object.entries(FM).filter(([k])=>k!='s'&&k!='db').map(([k,v])=>`<option value=${k} ${g==k?'selected':''}>${v}</option>`).join('')}</select></div>`).join('')}</div>
  <div class="mute">Các Team sẽ đấu vòng tròn; mỗi cặp Team đánh đủ các game trên. Chọn người đánh từng game sau khi tạo giải. Game Đánh nối cả Team / Đánh WC cả Team chỉ nhập tỷ số giữa hai Team, không cần chọn người. Mỗi game chỉ tính theo <b>mốc chạm điểm</b> (Team nào chạm mốc trước thắng game), không có rally hay truyền thống.</div>`}
- ${roleForm(isB(d.type)?d.sel:d.teams.flatMap(t=>t.players),d.roles)}${rlForm(d)}<div class="row mt"><button class=b data-act=create data-k=${kind}>${d.fromSignup23?'Chốt đội hình & lưu Mini Game':d.redit?'💾 Lưu thay đổi':'Tạo'}</button><button class="b alt" data-act=back>Huỷ</button></div>${ui.err?`<div class="neg mt">${ui.err}</div>`:''}</div>`}
+ ${roleForm(isB(d.type)?d.sel:d.teams.flatMap(t=>t.players),d.roles)}${rlForm(d)}<div class="row mt"><button class=b data-act=create data-k=${kind}>${d.fromSignup23?'Chốt đội hình & lưu '+(kind==='giai'?'giải đấu':'Mini Game'):d.redit?'💾 Lưu thay đổi':'Tạo'}</button><button class="b alt" data-act=back>Huỷ</button></div>${ui.err?`<div class="neg mt">${ui.err}</div>`:''}</div>`}
 function dbRow(m,ri,mi,e,M,R){const r=e.rounds[ri],T=e.teams,st=dbState(r),A=T[r.tie[0]],B=T[r.tie[1]],head=`<div class=gh><b>Game ${String(mi+1).padStart(2,'0')}</b><span class="chip stg">🌈 Dreambreaker</span>${r.ct?(g=>`<span class=mute style="font-size:12px">🏟 Sân ${g.ct} · 🕒 ${hh(e,g.at)}–${hh(e,g.at+g.du)} (nếu hoà 2-2)</span>`)(gv(e,r,mi)):''}</div>`;
  if(st=='wait')return `<div class=gm style="opacity:.65">${head}<div class=mute style="font-size:12px">Chỉ đánh khi 4 game đầu hoà 2–2. Nhập đủ tỷ số 4 game trước.</div></div>`;
  if(st=='skip')return `<div class=gm style="opacity:.65">${head}<div class=mute style="font-size:12px">Không cần đánh: đã phân thắng bại sau 4 game.</div></div>`;
@@ -1833,45 +2121,46 @@ function form0(kind){const d=ui.draft,T=TYPES[kind],gF=d.type=='rrF'?'F':d.type=
  ${d.type==='att'?`<label class="row mt"><input type="checkbox" data-ch="planatt21" ${d.planatt21!==false?'checked':''}> Lên lịch trước (chưa tính điểm danh)</label>`:''}${d.type=='rrT'?rtForm(d):PL(d.type)?roleForm(d.sel,d.roles):''}${d.type=='att'?'<div class="card mt" style="background:var(--bg)"><b>📋 Buổi tập chỉ điểm danh</b><div class=mute style="margin-top:4px">Không cần chọn người hay ghi cặp đấu. Có thể lên lịch trước để mở đăng ký hoặc điểm danh buổi đã tổ chức.</div></div>':`<div class="row mt"><b>Người tham gia: ${d.sel.length}</b>${['rrX','rrH','rrP','rrQ'].includes(d.type)?`<span class=mute>(Nam ${d.sel.filter(i=>MM()[i]&&gOf(i,d.roles)=='M').length} · Nữ ${d.sel.filter(i=>MM()[i]&&gOf(i,d.roles)=='F').length} — ${d.type=='rrX'?'mỗi cặp 1 nam + 1 nữ':PL(d.type)?'mỗi người đánh số trận bằng nhau'+(d.type=='rrQ'?', ghép cặp và đối đầu sao cho chênh lệch trình thấp':''):'bên ít người hơn đánh nam nữ, phần dư của bên đông hơn đánh đôi cùng giới'})</span>`:''}<button class="b alt" data-act=all>Chọn tất cả</button><button class="b alt" data-act=none>Bỏ chọn</button></div>${PL(d.type)?(()=>{const sm=d.sel.filter(i=>MM()[i]&&gOf(i,d.roles)=='M').length,sf=d.sel.filter(i=>MM()[i]&&gOf(i,d.roles)=='F').length,nmin=Math.min(sm,sf),nmaj=Math.max(sm,sf),cs=Math.max(1,+d.courts||3);
  const opts=[];for(let g=1;g<=16&&opts.length<8;g++){const q=PBEngine.planHybrid(nmin,nmaj,g,cs);if(q)opts.push(q)}const cur=d.g?opts.find(q=>q.g==d.g):(opts.find(q=>q.g>=3)||opts[0]);if(cur&&!d.g)d.g=cur.g;
  return `<div class="card mt" style="background:var(--bg)"><h3 style="margin:0 0 6px">Kế hoạch đều số trận</h3><div class=row><label class=mute>Số sân (trận mỗi lượt)<br><input type=number min=1 max=12 data-ch=dc value="${cs}" style="width:90px"></label><label class=mute>Số trận mỗi người<br><select data-ch=dg>${!cur&&opts.length?'<option selected disabled value=0>Chọn số trận khác</option>':''}${opts.map(q=>`<option value=${q.g} ${cur&&cur.g==q.g?'selected':''}>${q.g} trận</option>`).join('')}</select></label></div>${cur?`<div class=mt><b>${cur.X}</b> trận đôi nam nữ + <b>${cur.Y}</b> trận đôi cùng giới = <b>${cur.T}</b> trận, chia <b>${cur.rounds.length}</b> lượt. Mỗi người đánh đúng <b>${cur.g}</b> trận.</div>`:`<div class="neg mt">${nmin<2?'Cần ít nhất 2 nam và 2 nữ.':'Chưa xếp được với số sân này, thử đổi số sân.'}</div>`}</div>`})():''}<div class=mt>${pickBox(L,i=>d.sel.includes(i),'data-ch=pk',null,true,gF||undefined)}</div>`}
- ${rlForm(d)}<div class="row mt"><button class=b data-act=create data-k=${kind}>${d.fromSignup23?'Chốt đội hình & lưu Mini Game':d.redit?'💾 Lưu thay đổi':'Tạo'}</button><button class="b alt" data-act=back>Huỷ</button></div>${ui.err?`<div class="neg mt">${ui.err}</div>`:''}</div>`}
+ ${rlForm(d)}<div class="row mt"><button class=b data-act=create data-k=${kind}>${d.fromSignup23?'Chốt đội hình & lưu '+(kind==='giai'?'giải đấu':'Mini Game'):d.redit?'💾 Lưu thay đổi':'Tạo'}</button><button class="b alt" data-act=back>Huỷ</button></div>${ui.err?`<div class="neg mt">${ui.err}</div>`:''}</div>`}
 /* v2.23 — register first, finalize roster before using the existing Mini Game engine. */
 const miniSignupAllowed23=()=>regLocal21()||ui.api&&(ui.adm||isHost());
-const miniSignupTypes23=()=>TYPES.mini;
-function miniSignupData23(b){
+const miniSignupTypes23=(kind='mini')=>TYPES[kind==='giai'?'giai':'mini'];
+function miniSignupData23(b,kind='mini'){
  const name=String(b.name||'').trim(),date=b.date,place=String(b.place||'').trim(),capacity=Number(b.capacity);
  if(!name||name.length>80||place.length>60||!dayValid20(date)||date<today()||!['sang','chieu','toi'].includes(b.session)||
- !Object.hasOwn(miniSignupTypes23(),b.type)||!regCap21(capacity)||b.t0&&!timeValid20(b.t0)||b.t1&&!timeValid20(b.t1)||b.t0&&b.t1&&b.t1<=b.t0)
+ !Object.hasOwn(miniSignupTypes23(kind),b.type)||!regCap21(capacity)||b.t0&&!timeValid20(b.t0)||b.t1&&!timeValid20(b.t1)||b.t0&&b.t1&&b.t1<=b.t0)
   throw Error('Nhập tên, ngày sắp diễn ra, thể thức, giờ hợp lệ và số chỗ 1–300.');
  return {name,date,session:b.session,place,t0:b.t0||'',t1:b.t1||'',type:b.type,capacity,common:!!b.common}
 }
-async function createMiniSignup23(data){
+async function createMiniSignup23(data,kind='mini'){
  if(!miniSignupAllowed23()||!regReady21())throw Error('Cần quyền quản lý và lưu xong dữ liệu hiện tại.');
- const b=miniSignupData23(data);let id=uniqueId();while(S.events.some(e=>String(e.id)===String(id)))id++;
+ const b=miniSignupData23(data,kind);let id=uniqueId();while(S.events.some(e=>String(e.id)===String(id)))id++;
  let j,e;
  if(regLocal21()){
-  e={id,kind:'mini',...evMeta(b),name:b.name,date:b.date,type:b.type,status:'upcoming',players:[],rounds:[],scoreV:2,signupDraft23:true};
+  e={id,kind,...evMeta(b),name:b.name,date:b.date,type:b.type,status:'upcoming',players:[],rounds:[],scoreV:2,signupDraft23:true};
   S.events.push(e);
   try{j=demoApply21(e,{eventId:String(id),rev:0,action:'config',capacity:b.capacity,open:true,common:b.common})}catch(err){S.events=S.events.filter(x=>x.id!==id);throw err}
   save()
  }else{
-  j=await regAPI21(null,{action:'createMini23',eventId:String(id),stateRev:Number(S._rev||0),...b});
+  j=await regAPI21(null,{action:kind==='giai'?'createTournament30':'createMini23',eventId:String(id),stateRev:Number(S._rev||0),...b});
   try{const sv=await fetchState();if(!sv?.events?.some(e=>String(e.id)===String(id)))throw 0;applyServer(sv);e=S.events.find(x=>String(x.id)===String(id))}
-  catch{throw Error('Mini Game đã được tạo trên máy chủ. Tải lại app để thấy lịch; không tạo lại lần nữa.')}
+  catch{throw Error('Hoạt động đã được tạo trên máy chủ. Tải lại app để thấy lịch; không tạo lại lần nữa.')}
  }
- ui.tab='mini';ui.ev=e.id;ui.draft=null;ui.regView21={eventId:String(id),data:j,msg:regLocal21()?demoMessage21():'Đã mở đăng ký.'};formReg21(e,j);render();return e
+ ui.tab=kind;ui.ev=e.id;ui.draft=null;ui.regView21={eventId:String(id),data:j,msg:regLocal21()?demoMessage21():'Đã mở đăng ký.'};formReg21(e,j);render();return e
 }
-function newMiniSignupDialog23(){
+function newMiniSignupDialog23(kind='mini'){
+ const title=kind==='giai'?'Giải đấu':'Mini Game';
  if(!miniSignupAllowed23())return;
- const modal=$('#modal');modal.innerHTML=`<div class="mdl"><section class="card acc22"><div class="ops-head"><h2>Mini Game · mở đăng ký trước</h2><button class="b alt" id="miniClose23">Đóng</button></div>${regLocal21()?'<div class="demo-rsvp-note"><b>MÔ PHỎNG CỤC BỘ</b><small>Thử danh sách đăng ký trên máy này, không tạo link trực tuyến.</small></div>':''}<form id="miniSignupForm23" class="acc22-form"><label>Tên Mini Game<input required maxlength="80" id="miniName23" placeholder="VD: Mini game cuối tuần"></label><div class="row"><label>Ngày tổ chức<input id="miniDate23" type="date" min="${today()}" value="${today()}" required></label><label>Buổi<select id="miniSession23">${sesOpts(nowSes())}</select></label></div><label>Địa điểm<input maxlength="60" id="miniPlace23" placeholder="Tên sân (không bắt buộc)"></label><div class="row"><label>Bắt đầu<input id="miniStart23" type="time"></label><label>Kết thúc<input id="miniEnd23" type="time"></label></div><label>Thể thức dự kiến<select id="miniType23">${Object.entries(miniSignupTypes23()).map(([k,v])=>'<option value="'+k+'">'+esc(v)+'</option>').join('')}</select></label><label>Số chỗ<input required id="miniCapacity23" type="number" min="1" max="300" step="1" value="12"></label><label class="row" style="display:flex;gap:8px"><input style="width:auto" type="checkbox" id="miniCommon23" checked> Mở đăng ký chung cho thành viên có tài khoản</label><p class="mute">Chưa cần chọn người hay xếp trận. Thành viên tự đăng ký, hết chỗ vào danh sách chờ.</p><button class="b lime" id="miniSubmit23" type="submit">Tạo Mini Game và mở đăng ký</button><p class="neg" id="miniMsg23" role="status"></p></form></section></div>`;
+ const modal=$('#modal');modal.innerHTML=`<div class="mdl"><section class="card acc22"><div class="ops-head"><h2>${title} · mở đăng ký trước</h2><button class="b alt" id="miniClose23">Đóng</button></div>${regLocal21()?'<div class="demo-rsvp-note"><b>MÔ PHỎNG CỤC BỘ</b><small>Thử danh sách đăng ký trên máy này, không tạo link trực tuyến.</small></div>':''}<form id="miniSignupForm23" class="acc22-form"><label>Tên ${title}<input required maxlength="80" id="miniName23" placeholder="VD: ${title} cuối tuần"></label><div class="row"><label>Ngày tổ chức<input id="miniDate23" type="date" min="${today()}" value="${today()}" required></label><label>Buổi<select id="miniSession23">${sesOpts(nowSes())}</select></label></div><label>Địa điểm<input maxlength="60" id="miniPlace23" placeholder="Tên sân (không bắt buộc)"></label><div class="row"><label>Bắt đầu<input id="miniStart23" type="time"></label><label>Kết thúc<input id="miniEnd23" type="time"></label></div><label>Thể thức dự kiến<select id="miniType23">${Object.entries(miniSignupTypes23(kind)).map(([k,v])=>'<option value="'+k+'">'+esc(v)+'</option>').join('')}</select></label><label>Số chỗ<input required id="miniCapacity23" type="number" min="1" max="300" step="1" value="12"></label><label class="row" style="display:flex;gap:8px"><input style="width:auto" type="checkbox" id="miniCommon23" checked> Mở đăng ký chung cho thành viên có tài khoản</label><p class="mute">Chưa cần chọn người hay xếp trận. Thành viên tự đăng ký, hết chỗ vào danh sách chờ.</p><button class="b lime" id="miniSubmit23" type="submit">Tạo ${title} và mở đăng ký</button><p class="neg" id="miniMsg23" role="status"></p></form></section></div>`;
  $('#miniClose23').onclick=()=>{modal.innerHTML=''};
  $('#miniSignupForm23').onsubmit=async ev=>{ev.preventDefault();const btn=$('#miniSubmit23'),msg=$('#miniMsg23');btn.disabled=true;$('#miniClose23').disabled=true;msg.textContent='Đang tạo…';
-  try{await createMiniSignup23({name:$('#miniName23').value,date:$('#miniDate23').value,session:$('#miniSession23').value,place:$('#miniPlace23').value,t0:$('#miniStart23').value,t1:$('#miniEnd23').value,type:$('#miniType23').value,capacity:$('#miniCapacity23').value,common:$('#miniCommon23').checked});modal.innerHTML=''}catch(x){if(msg.isConnected){msg.textContent=x.message;btn.disabled=false;$('#miniClose23').disabled=false}}
+  try{await createMiniSignup23({name:$('#miniName23').value,date:$('#miniDate23').value,session:$('#miniSession23').value,place:$('#miniPlace23').value,t0:$('#miniStart23').value,t1:$('#miniEnd23').value,type:$('#miniType23').value,capacity:$('#miniCapacity23').value,common:$('#miniCommon23').checked},kind);modal.innerHTML=''}catch(x){if(msg.isConnected){msg.textContent=x.message;btn.disabled=false;$('#miniClose23').disabled=false}}
  }
 }
 function miniSignupDetail23(e){
  if(inTeam26())return `<button class="b alt" data-act=back>← Danh sách</button><div class="ban"><h2>${esc(e.name)}</h2><p class="sub">${fmt(e.date)} · ${esc(timeLabel20(e))} · ${esc(e.place||'')}</p></div>${panelReg21(e)}`;
  const j=ui.regView21?.eventId===String(e.id)?ui.regView21.data:null,r=j?.record,eligible=miniSignupAllowed23()&&regManage21(e);
- return `<button class="b alt" data-act=back>← Danh sách</button><div class="ban"><div class="row"><span class="chip upcoming">Đăng ký trước</span><span class="sub">${fmt(e.date)} · ${esc(TL[e.type]||e.type)}</span>${sesChip(e)}</div><h2>${esc(e.name)}</h2><p class="sub">Chưa chốt người chơi · chưa lập lịch thi đấu</p></div>${metaCard(e)}${panelReg21(e)}<div class="card"><h3>Chốt danh sách và lập lịch</h3><div class="mute">Chỉ lấy người đã có chỗ; danh sách chờ không được nạp. Anh vẫn có thể điều chỉnh đội hình trước khi lưu. Chưa tính điểm danh, kết quả hoặc điểm trình.</div>${eligible&&r?`<div class="ops-actions"><button class="b lime" data-act="miniFinalize23" ${ui.regBusy21?'disabled':''}>${r.open?'Đóng đăng ký & lập danh sách':'Lập danh sách thi đấu'}</button></div>`:eligible?'<p class="mute">Mở quản lý đăng ký phía trên để tải danh sách mới nhất.</p>':''}</div>${eligible?'<div class="row"><button class="b '+(ui.armed==e.id?'red':'alt')+'" data-act=delev>'+(ui.armed==e.id?'Bấm lần nữa để xóa':'Xóa Mini Game')+'</button></div>':''}`
+ return `<button class="b alt" data-act=back>← Danh sách</button><div class="ban"><div class="row"><span class="chip upcoming">Đăng ký trước</span><span class="sub">${fmt(e.date)} · ${esc(TL[e.type]||e.type)}</span>${sesChip(e)}</div><h2>${esc(e.name)}</h2><p class="sub">Chưa chốt người chơi · chưa lập lịch thi đấu</p></div>${metaCard(e)}${panelReg21(e)}<div class="card"><h3>Chốt danh sách và lập lịch</h3><div class="mute">Chỉ lấy người đã có chỗ; danh sách chờ không được nạp. Anh vẫn có thể điều chỉnh đội hình trước khi lưu. Chưa tính điểm danh, kết quả hoặc điểm trình.</div>${eligible&&r?`<div class="ops-actions"><button class="b lime" data-act="miniFinalize23" ${ui.regBusy21?'disabled':''}>${r.open?'Đóng đăng ký & lập danh sách':'Lập danh sách thi đấu'}</button></div>`:eligible?'<p class="mute">Mở quản lý đăng ký phía trên để tải danh sách mới nhất.</p>':''}</div>${eligible?'<div class="row"><button class="b '+(ui.armed==e.id?'red':'alt')+'" data-act=delev>'+(ui.armed==e.id?'Bấm lần nữa để xóa':e.kind==='giai'?'Xóa giải đấu':'Xóa Mini Game')+'</button></div>':''}`
 }
 function miniConfirmed23(r){
  const M=MM(),confirmed=(r?.entries||[]).filter(x=>x.status==='confirmed').sort((a,b)=>a.order-b.order),ids=confirmed.map(x=>M[x.memberId]).filter(isActive).map(m=>m.id);
@@ -1879,7 +2168,10 @@ function miniConfirmed23(r){
 }
 function seedMiniDraft23(D,type){
  D.type=type;D.sel=[...D.signupIds23];D.teams=[{name:'Team A',players:[]},{name:'Team B',players:[]}];delete D._draw;D.g=0;D.tf='rr';D.groups=1;D.gm='rand';
- if(type==='pair'){
+ if(isT(type)&&!isB(type)){
+  const count={M:0,F:0};
+  D.sel.forEach((id,i)=>{const g=gOf(id,D.roles);D.teams[isM(type)&&g in count?count[g]++%2:i%2].players.push(id)})
+ }else if(type==='pair'){
   D.cat='dx';D.teams=Array.from({length:Math.max(2,Math.ceil(D.sel.length/2))},(_,i)=>({name:'',players:D.sel.slice(i*2,i*2+2)}));
  }else if(type==='psgl'){
   const M=MM(),male=D.sel.filter(i=>ge(M[i],'M')).length,female=D.sel.filter(i=>ge(M[i],'F')).length;D.cat=female>male?'sf':'sn';const eligible=D.sel.filter(i=>ge(M[i],D.cat==='sf'?'F':'M'));
@@ -1888,7 +2180,7 @@ function seedMiniDraft23(D,type){
  return D
 }
 async function prepareMiniRoster23(e,ask=true){
- if(!e?.signupDraft23||!regManage21(e)||!regReady21()||ui.regBusy21)throw Error('Cần mở Mini Game đang đăng ký và lưu xong dữ liệu.');
+ if(!e?.signupDraft23||!regManage21(e)||!regReady21()||ui.regBusy21)throw Error('Cần mở hoạt động đang đăng ký và lưu xong dữ liệu.');
  const id=String(e.id),demo=regLocal21();
  ui.regBusy21=true;render();
  try{
@@ -1902,18 +2194,18 @@ async function prepareMiniRoster23(e,ask=true){
   if(miniConfirmed23(r).ids.length<2)throw Error('Cần ít nhất 2 người đang hoạt động có chỗ; dùng ghi đăng ký thay nếu cần.');
   if(ask&&!confirm((r.open?'Đóng đăng ký và lập danh sách?':'Lập danh sách thi đấu?')+' Chỉ nạp người có chỗ. Sau khi lưu đội hình, không thể mở lại đăng ký.'))return;
   if(r.open){const b={eventId:id,rev:r.rev,action:'config',capacity:r.capacity,open:false,common:!!r.common};j=demo?demoApply21(e,b):await regAPI21(null,b);r=j.record}
-  if(!demo){const sv=await fetchState();if(!sv?.members)throw Error('Đã đóng đăng ký. Tải lại dữ liệu trước khi lập danh sách.');applyServer(sv);e=S.events.find(x=>String(x.id)===id);if(!e?.signupDraft23||Number(sv._rev)!==j.stateRev)throw Error('Mini Game đã được cập nhật, tải lại.')}
+  if(!demo){const sv=await fetchState();if(!sv?.members)throw Error('Đã đóng đăng ký. Tải lại dữ liệu trước khi lập danh sách.');applyServer(sv);e=S.events.find(x=>String(x.id)===id);if(!e?.signupDraft23||Number(sv._rev)!==j.stateRev)throw Error('Hoạt động đã được cập nhật, tải lại.')}
   const {ids,excluded}=miniConfirmed23(r);if(ids.length<2)throw Error('Không còn đủ người hoạt động đã có chỗ. Tải lại và đối chiếu.');
-  const D={...draftNew('mini'),redit:e.id,fromSignup23:true,signupIds23:ids,signupExcluded23:excluded,name:e.name,date:e.date,session:e.session||nowSes(),place:e.place||'',t0:e.t0||'',t1:e.t1||''};
+  const D={...draftNew(e.kind),redit:e.id,fromSignup23:true,signupIds23:ids,signupExcluded23:excluded,name:e.name,date:e.date,session:e.session||nowSes(),place:e.place||'',t0:e.t0||'',t1:e.t1||''};
   seedMiniDraft23(D,e.type);ui.regView21={eventId:id,data:j,msg:'Đã đóng đăng ký để lập danh sách.'};formReg21(e,j);ui.draft=D;ui.ev=null;ui.err='';
  }finally{ui.regBusy21=false;render()}
 }
 function miniDraftBanner23(D){
- const M=MM();return `<div class="card mini23-flow"><h3>Danh sách đã có chỗ · ${D.signupIds23.length} người</h3><div class="row">${D.signupIds23.map(id=>'<span class="chip">'+esc(M[id]?.name||id)+(M[id]?.guest?' · KM':'')+'</span>').join('')}</div><p class="mute">${D.signupExcluded23?'Có '+D.signupExcluded23+' người tạm nghỉ/không còn trong danh sách, không tự nạp. ':''}Danh sách chờ không được nạp. Anh có thể chọn lại thể thức, số sân và điều chỉnh người chơi. ${D.type==='pair'?'Cặp gợi ý theo thứ tự đăng ký, cần kiểm tra và chỉnh lại.':D.type==='psgl'?'Đánh đơn cần chọn đúng nhóm Nam/Nữ; kiểm tra các người chưa được xếp.':''} Khi lưu sẽ giữ nguyên sự kiện và lịch sử đăng ký.</p></div>`
+ const M=MM();return `<div class="card mini23-flow"><h3>Danh sách đã có chỗ · ${D.signupIds23.length} người</h3><div class="row">${D.signupIds23.map(id=>'<span class="chip">'+esc(M[id]?.name||id)+(M[id]?.guest?' · KM':'')+'</span>').join('')}</div><p class="mute">${D.signupExcluded23?'Có '+D.signupExcluded23+' người tạm nghỉ/không còn trong danh sách, không tự nạp. ':''}Danh sách chờ không được nạp. Anh có thể chọn lại thể thức, số sân và điều chỉnh người chơi. ${isT(D.type)?(isB(D.type)?'Bấm Chia team cân bằng rồi kiểm tra đội hình.':'Đội hình gợi ý, hãy kiểm tra và chỉnh lại trước khi lưu.'):D.type==='pair'?'Cặp gợi ý theo thứ tự đăng ký, cần kiểm tra và chỉnh lại.':D.type==='psgl'?'Đánh đơn cần chọn đúng nhóm Nam/Nữ; kiểm tra các người chưa được xếp.':''} Khi lưu sẽ giữ nguyên sự kiện và lịch sử đăng ký.</p></div>`
 }
 function confirmMiniRoster23(D){
  if(!D?.fromSignup23)return true;
- const actual=isP(D.type)?D.teams.flatMap(t=>t.players).filter(Boolean):D.sel;
+ const actual=isP(D.type)||isT(D.type)?D.teams.flatMap(t=>t.players).filter(Boolean):D.sel;
  if(actual.some(i=>!isActive(MM()[i]))){alert('Danh sách có thành viên tạm nghỉ/không còn trong Team. Chọn lại.');return false}
  const a=new Set(actual.map(String)),b=new Set(D.signupIds23.map(String)),added=[...a].filter(i=>!b.has(i)),removed=[...b].filter(i=>!a.has(i));
  if(added.length||removed.length)return confirm('Đội hình khác danh sách đã có chỗ: thêm '+added.length+', bỏ '+removed.length+'. Lịch sử phản hồi vẫn được giữ nguyên. Xác nhận đội hình này?');
@@ -1921,7 +2213,7 @@ function confirmMiniRoster23(D){
 }
 
 function evs(R,kind){if(ui.ev)return evDetail(R);if(ui.draft)return form(kind);
- return `<div class=row style="margin-top:16px"><h2 style="margin:0;flex:1">${kind=='mini'?'Mini game cuối tuần':kind=='tap'?'Lịch tập luyện':'Giải đấu'}</h2>${!RO()?`${kind==='mini'&&miniSignupAllowed23()?'<button class="b lime" data-act=miniNew23>+ Mở đăng ký Mini Game</button>':''}<button class="b ${kind==='mini'?'alt':'lime'}" data-act=new data-k=${kind}>+ Tạo ${KN[kind]}</button>`:''}</div>${!RO()?`<div class=row style="margin-top:8px">${kind=='tap'?'<button class=b data-act=attquick>⚡ Điểm danh nhanh (hôm nay)</button>':''}${(()=>{const nl=S.events.filter(x=>x.kind==kind&&x.status=='done'&&!x.lock&&(x.kind=='tap'||x.type=='att'||x.session)&&(!isHost()||mineO(x))).length;return nl?`<button class="b alt" data-act=evlockall data-k=${kind}>🔒 Chốt ${nl} ${KN[kind]} đã kết thúc</button>`:''})()}</div>`:''}${kind=='tap'?'<button class="b alt mt" data-act="attjump20">Xem thống kê chuyên cần ↓</button>':''}${eventFilters20(kind)}<div id="evresults20">${eventResults20(R,kind)}</div>${kind=='tap'?`<div id="attendanceStats20">${attBoard()}</div>`:''}`}
+ return `<div class=row style="margin-top:16px"><h2 style="margin:0;flex:1">${kind=='mini'?'Mini game cuối tuần':kind=='tap'?'Lịch tập luyện':'Giải đấu'}</h2>${!RO()?`${['mini','giai'].includes(kind)&&miniSignupAllowed23()?'<button class="b lime" data-act=miniNew23 data-k="'+kind+'">+ Mở đăng ký '+(kind==='giai'?'Giải đấu':'Mini Game')+'</button>':''}<button class="b ${['mini','giai'].includes(kind)?'alt':'lime'}" data-act=new data-k=${kind}>+ Tạo ${KN[kind]}</button>`:''}</div>${!RO()?`<div class=row style="margin-top:8px">${kind=='tap'?'<button class=b data-act=attquick>⚡ Điểm danh nhanh (hôm nay)</button>':''}${(()=>{const nl=S.events.filter(x=>x.kind==kind&&x.status=='done'&&!x.lock&&(x.kind=='tap'||x.type=='att'||x.session)&&(!isHost()||mineO(x))).length;return nl?`<button class="b alt" data-act=evlockall data-k=${kind}>🔒 Chốt ${nl} ${KN[kind]} đã kết thúc</button>`:''})()}</div>`:''}${kind=='tap'?'<button class="b alt mt" data-act="attjump20">Xem thống kê chuyên cần ↓</button>':''}${eventFilters20(kind)}<div id="evresults20">${eventResults20(R,kind)}</div>${kind=='tap'?`<div id="attendanceStats20">${attBoard()}</div>`:''}`}
 const f3=x=>x.toFixed(3);
 /* ===== v55: điểm danh buổi tập + BXH chuyên cần ===== */
 function attStats(){const k=ui.tpd||'m',ym=ui.mo,y=ym.slice(0,4),q=Math.floor((+ym.slice(5,7)-1)/3),M=MM(),P={};
@@ -2030,7 +2322,7 @@ async function fundFlush(){
  try{
   const r=await fetch('/api/fund',{method:'POST',signal:ac.signal,headers:{...stateHdr(),'content-type':'application/json'},body:JSON.stringify(sent)});
   if(r.status===409){const sv=await fetchFund();try{F=fundMerge(fundBase,F,sv);fundBase=cp(sv);fundDirty=true;fundPersist()}catch(e){fundStop(e.message);return}return}
-  if(r.status===403){fundDirty=true;fundPersist();fundRecovered={data:cp(F),base:cp(fundBase)};fundDirty=false;fundHold=false;ui.adm=false;ui.role='';ui.pw='';try{sessionStorage.removeItem(PWK)}catch(e){}ui.fs='Phiên hết hiệu lực, đã giữ bản nháp';alert('Phiên hết hiệu lực, đăng nhập lại để tiếp tục lưu quỹ.');return}
+  if(r.status===403){fundDirty=true;fundPersist();fundRecovered={data:cp(F),base:cp(fundBase)};fundDirty=false;fundHold=false;if(accMode22==='admin'){accRequest22++;clearBatch30();accMode22='';$('#modal').innerHTML=''}ui.adm=false;ui.role='';ui.pw='';try{sessionStorage.removeItem(PWK)}catch(e){}ui.fs='Phiên hết hiệu lực, đã giữ bản nháp';alert('Phiên hết hiệu lực, đăng nhập lại để tiếp tục lưu quỹ.');return}
   if(r.status===400||r.status===413||r.status===426){fundStop('Máy chủ từ chối dữ liệu quỹ');return}
   if(!r.ok)throw Error('HTTP '+r.status);
   const j=await r.json();if(!j.ok||j.rev==null)throw Error('Chưa xác nhận lưu');
@@ -2434,7 +2726,7 @@ function mkXlsx(sheets){const X='<?xml version="1.0" encoding="UTF-8" standalone
  ['_rels/.rels',X+`<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="${RN}/officeDocument" Target="xl/workbook.xml"/></Relationships>`],
  ['xl/workbook.xml',X+`<workbook xmlns="${NS}" xmlns:r="${RN}"><sheets>${sheets.map((sx,i)=>`<sheet name="${xe(sx.name)}" sheetId="${i+1}" r:id="rId${i+1}"/>`).join('')}</sheets></workbook>`],
  ['xl/_rels/workbook.xml.rels',X+`<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">${sheets.map((_,i)=>`<Relationship Id="rId${i+1}" Type="${RN}/worksheet" Target="worksheets/sheet${i+1}.xml"/>`).join('')}<Relationship Id="rId${n+1}" Type="${RN}/styles" Target="styles.xml"/></Relationships>`],
- ['xl/styles.xml',X+`<styleSheet xmlns="${NS}"><fonts count="2"><font><sz val="11"/><name val="Calibri"/></font><font><b/><sz val="11"/><name val="Calibri"/></font></fonts><fills count="2"><fill><patternFill patternType="none"/></fill><fill><patternFill patternType="gray125"/></fill></fills><borders count="1"><border><left/><right/><top/><bottom/><diagonal/></border></borders><cellStyleXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/></cellStyleXfs><cellXfs count="2"><xf numFmtId="0" fontId="0" fillId="0" borderId="0" xfId="0"/><xf numFmtId="0" fontId="1" fillId="0" borderId="0" xfId="0" applyFont="1"/></cellXfs></styleSheet>`]];
+ ['xl/styles.xml',X+`<styleSheet xmlns="${NS}"><fonts count="2"><font><sz val="11"/><name val="Calibri"/></font><font><b/><sz val="11"/><name val="Calibri"/></font></fonts><fills count="2"><fill><patternFill patternType="none"/></fill><fill><patternFill patternType="gray125"/></fill></fills><borders count="1"><border><left/><right/><top/><bottom/><diagonal/></border></borders><cellStyleXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/></cellStyleXfs><cellXfs count="2"><xf numFmtId="0" fontId="0" fillId="0" borderId="0" xfId="0"/><xf numFmtId="0" fontId="1" fillId="0" borderId="0" xfId="0" applyFont="1"/></cellXfs><cellStyles count="1"><cellStyle name="Normal" xfId="0" builtinId="0"/></cellStyles></styleSheet>`]];
  sh.forEach((x,i)=>files.push([`xl/worksheets/sheet${i+1}.xml`,x]));return zipStore(files)}
 function doExport(a){const R=calc(),{rMem,rHis}=exportRows(R),st=today(),csv=r=>new Blob([toCSV(r)],{type:'text/csv;charset=utf-8'});
  if(a=='xcsv')dlFile(`5AM_lich-su-thi-dau_${st}.csv`,csv(rHis));else if(a=='xcsv2')dlFile(`5AM_diem-trinh_${st}.csv`,csv(rMem));
@@ -2640,13 +2932,139 @@ function chDemoSave24(q){chMemory24=cp(q);try{localStorage.setItem(CH_DEMO_KEY24
 const chData24=()=>regLocal21()?chDemo24():S.challenge24||{rev:0,entries:[]};
 const chBets24=()=>regLocal21()?chDemo24().bets:(S.bets||[]);
 const chCanCancel24=b=>b?.challengeLinked24&&!b.lock&&!b.paid&&b.sa==null&&b.sb==null&&!(b.g||[]).some(x=>Array.isArray(x)&&x.some(v=>v!=null&&v!==''))&&!(b.db||[]).some(v=>v!=null&&v!=='');
+// Pure rules shared with the isolated demo. Callers commit changes atomically with the Team revision.
+function invites32(s,q,ctx){
+ const {day,now,price,uid,newMatchId}=ctx;
+ const members=new Map(s.members.map(m=>[String(m.id),m]));
+ s.bets??=[];
+ const enabled=id=>{const m=members.get(id);return m&&!m.guest&&!m.inactive&&(!ctx.ready||ctx.ready.has(id))};
+ const rooms=q.rooms32||[],same=(a,b)=>a.date===b.date&&a.session===b.session;
+ const ids=r=>[...r.a,...r.b],find=id=>rooms.find(r=>r.id===id);
+ const active=r=>r&&r.date>=day&&['pending','open'].includes(r.status)&&ids(r).every(enabled);
+ const published=r=>active(r)&&r.status==='open'&&r.kind==='team';
+ const busy=(id,r)=>q.entries.some(x=>x.memberId===id&&same(x,r)&&x.status==='waiting')||
+  s.bets.some(b=>b.date===r.date&&b.challengeSession24===r.session&&[...b.a,...b.b].some(x=>String(x)===id))||
+  rooms.some(x=>x.kind!=='offer'&&x.id!==r.id&&same(x,r)&&active(x)&&x.yes.includes(id));
+ const fail=(error,status=409)=>({error,status});
+ const sorted=(L,type)=>{
+  if(type!=='mlp')return L;
+  // Assign flexible players only after checking both remaining positions.
+  const can=(id,g)=>[members.get(id)?.g,members.get(id)?.alt].includes(g);
+  for(let i=0;i<4;i++)for(let j=i+1;j<4;j++){
+   const men=[L[i],L[j]],women=L.filter(id=>!men.includes(id));
+   if(men.every(id=>can(id,'M'))&&women.every(id=>can(id,'F')))return [...men,...women]
+  }
+  return null
+ };
+ function view(me){
+  const people=s.members.filter(m=>enabled(String(m.id))).map(m=>({id:String(m.id),name:m.name,g:m.g,alt:m.alt}));
+  const visible=r=>ids(r).includes(me)&&r.status!=='matched';
+  const mine=rooms.filter(visible).map(r=>({...r,status:['pending','open'].includes(r.status)&&!active(r)?'expired':r.status})).reverse();
+  return {people,price,mine:mine.filter(r=>['pending','open'].includes(r.status)),closed:mine.filter(r=>!['pending','open'].includes(r.status)).slice(0,10),
+   board:rooms.filter(published).map(({id,type,date,session,owner,a,note,per,price})=>({id,type,date,session,owner,a,note,per,price})).sort((a,b)=>a.date.localeCompare(b.date))};
+ }
+ function close(r,status){
+  r.status=status;
+  if(r.kind==='team')for(const offer of rooms)if(offer.status==='pending'&&offer.refs?.includes(r.id))offer.status='closed'
+ }
+ function finish(r){
+  if(q.entries.length+ids(r).length>5000)return fail('Danh sách đăng ký đã đầy.');
+  if(r.kind==='offer'&&!r.refs.every(k=>published(find(k))))return fail('Đội hình đã thay đổi. Hãy tải lại.');
+  if(ids(r).some(id=>!enabled(id)||busy(id,r)&&r.kind!=='offer'))return fail('Có người đã bận hoặc không còn đủ điều kiện.');
+  if(r.kind==='offer'&&r.refs.some(k=>{const t=find(k);return t.a.some(id=>busy(id,t))}))return fail('Có người đã có lịch trong buổi này.');
+  const a=sorted(r.a,r.type),b=sorted(r.b,r.type);
+  if(!a||!b)return fail('MLP cần 2 nam và 2 nữ mỗi bên.');
+  const id=newMatchId(),actual=L=>L.map(i=>members.get(i).id);
+  const match={id,type:r.type,date:r.date,challengeSession24:r.session,challengeLinked24:true,memberMatch32:true,
+   a:actual(a),b:actual(b),per:r.per,bottlePrice:r.price,note:r.note,sa:null,sb:null,paid:false,
+   ...(r.type==='mlp'?{na:'Team A',nb:'Team B',g:[['',''],['',''],['',''],['','']],db:['','']}: {})};
+  s.bets.push(match);
+  for(const memberId of ids(r))q.entries.push({id:uid(),memberId,type:r.type,date:r.date,session:r.session,role:r.type==='c12'?(a.includes(memberId)?'solo':'pair'):'',note:'',at:now,status:'matched',matchId:String(id),matchedAt:now,origin32:true});
+  r.status='matched';
+  for(const k of r.refs||[])close(find(k),'matched');
+  for(const x of rooms)if(active(x)&&same(x,r)&&ids(x).some(i=>ids(r).includes(i)))close(x,'closed');
+  return {message:'Tất cả đã đồng ý. Kèo chính thức đã được tạo.'}
+ }
+ function apply(me,b){
+  if(!enabled(me)||b.memberId!==undefined)return fail('Chỉ thao tác bằng tài khoản của mình.',403);
+  if(!Number.isSafeInteger(q.rev)||q.rev<0||q.rev>=Number.MAX_SAFE_INTEGER-1)return fail('Hãy tải lại danh sách.');
+  let message='';
+  if(b.action==='reply32'){
+   const r=find(b.id);
+   if(!r)return fail('Lời mời không còn mở. Bấm Tải lại để xem kèo mới nhất.');
+   if(!ids(r).includes(me))return fail('Bạn không thuộc lời mời này.',403);
+   if(!['open','pending'].includes(r.status)||r.date<day)return fail('Lời mời đã khép lại. Hãy tải lại.');
+   if(b.choice==='no'){
+    close(r,r.yes.includes(me)?'withdrawn':'declined');
+    message=r.kind==='offer'?'Đã dừng đề nghị. Hai đội vẫn có thể tìm đối thủ.':'Đã khép lời mời.'
+   }else{
+    if(b.choice!=='yes'||!active(r)||r.status!=='pending'||r.yes.includes(me))return fail('Lời mời đã thay đổi. Hãy tải lại.');
+    if(r.kind==='offer'&&!r.refs.every(k=>published(find(k))))return fail('Đội hình không còn mở.');
+    if(r.kind!=='offer'&&busy(me,r))return fail('Bạn đã có lịch hoặc đăng ký khác trong buổi này.');
+    r.yes.push(me);message='Đã đồng ý. Đang chờ các thành viên còn lại.';
+    if(r.yes.length===ids(r).length){
+     if(r.kind==='team'){
+      if(!sorted(r.a,r.type))return fail('Đội MLP cần 2 nam và 2 nữ.');
+      r.status='open';message='Đã đủ đồng đội. Đội hình đã lên bảng tìm đối thủ.'
+     }else{
+      const result=finish(r);if(result.error)return result;message=result.message
+     }
+    }
+   }
+  }else{
+   if(rooms.filter(r=>r.owner===me&&now-r.at<86400000).length>=40)return fail('Đã đạt giới hạn lời mời trong ngày.',429);
+   if(rooms.filter(r=>active(r)&&r.owner===me).length>=20)return fail('Đang có quá nhiều lời mời mở.');
+   let spec;
+   if(b.action==='take32'){
+    const source=find(b.source),target=find(b.target);
+    if(!published(source)||!published(target)||source.owner!==me||source.id===target.id||!same(source,target)||source.type!==target.type)return fail('Cần hai đội đã xác nhận cùng ngày, buổi và thể thức. Chỉ người lập đội được nhận kèo.');
+    if(rooms.some(r=>r.status==='pending'&&r.refs?.includes(source.id)&&r.refs.includes(target.id)))return fail('Hai đội đã có đề nghị chờ xác nhận.');
+    const {date,session,type,per,price,note}=target;
+    spec={kind:'offer',date,session,type,per,price,note,a:target.a,b:source.a,refs:[source.id,target.id]};
+    message='Đã gửi đề nghị nhận kèo. Các thành viên hai bên cần xác nhận trận này.'
+   }else if(b.action==='invite32'){
+    const {date,session,type,kind,per,note}=b;
+    if(!['team','direct'].includes(kind)||!['don','doi','mlp','c12'].includes(type)||kind==='team'&&!['doi','mlp'].includes(type))return fail('Thể thức chưa phù hợp.',400);
+    if(typeof date!=='string'||!/^\d{4}-\d\d-\d\d$/.test(date)||!Number.isFinite(Date.parse(date))||new Date(date).toISOString().slice(0,10)!==date||date<day||!['sang','chieu','toi'].includes(session))return fail('Hãy chọn ngày và buổi hợp lệ.',400);
+    if(!Number.isInteger(per)||per<1||per>50||typeof note!=='string'||note.length>120||price!==b.price)return fail('Kiểm tra điều kiện kèo và tải lại đơn giá.',400);
+    const [n,m]={don:[1,1],doi:[2,2],c12:[1,2],mlp:[4,4]}[type];
+    if(!Array.isArray(b.a)||!Array.isArray(b.b)||b.a.length!==n||b.b.length!==(kind==='team'?0:m)||!(b.a.includes(me)||type==='c12'&&b.b.includes(me)))return fail('Đội hình phải đủ người và có chính bạn.',400);
+    spec={kind,date,session,type,per,price,note:note.trim(),a:b.a,b:b.b};
+    message=kind==='team'?'Đã mời đồng đội. Khi tất cả đồng ý, đội sẽ xuất hiện trên bảng tìm đối thủ.':'Đã gửi lời thách đấu riêng. Đang chờ xác nhận.'
+   }else return fail('Thao tác không hợp lệ.',400);
+   const players=ids(spec);
+   if(spec.kind==='offer'&&rooms.some(x=>x.status==='pending'&&x.kind==='offer'&&x.owner===me&&x.refs?.[0]===b.source))return fail('Bạn đã gửi đề nghị nhận kèo. Hủy đề nghị cũ trước khi chọn đối thủ khác.');
+   if(new Set(players).size!==players.length||players.some(id=>typeof id!=='string'||!enabled(id)))return fail('Chọn người khác nhau, có tài khoản thành viên đang hoạt động.',400);
+   if(spec.kind!=='offer'&&players.some(id=>busy(id,spec)))return fail('Có người đã có kèo hoặc đăng ký khác trong buổi này. Chọn lại người hoặc buổi.');
+   spec.a=sorted(spec.a,spec.type);spec.b=spec.b.length?sorted(spec.b,spec.type):[];
+   if(!spec.a||!spec.b)return fail('Mỗi Team MLP cần 2 nam và 2 nữ.',400);
+   if(rooms.filter(r=>active(r)).length>=1000)return fail('Danh sách đang đầy.');
+   rooms.push({...spec,id:uid(),owner:me,yes:[me],at:now,status:'pending'})
+  }
+  q.rooms32=rooms.filter(r=>r.date>=day&&r.status!=='matched'&&(['open','pending'].includes(r.status)||now-r.at<7*86400000));
+  q.rev++;
+  return {ok:true,message}
+ }
+ return {view,apply,busy}
+}
+
+function hubDemo32(q){
+ const ready=new Set(Object.entries(demoLoadAcc22()).filter(([,a])=>['active','pending'].includes(a.status)).map(([id])=>id));
+ return invites32({members:S.members,bets:q.bets},q,{ready,day:today(),now:Date.now(),price:10000,uid:()=>stringId('ch'),newMatchId:()=>uniqueId()})
+}
 function chOwnDemo24(id){
  const q=chDemo24(),m=MM()[id],names=ids=>ids.map(i=>MM()[i]?.name||'Thành viên');
- return {member:{id,name:m.name},requests:q.entries.filter(x=>x.memberId===id).sort((a,b)=>b.at-a.at).map(x=>{const b=q.bets.find(y=>String(y.id)===x.matchId);return {...x,...(x.status==='waiting'?{progress:progress28(x.type,q.entries.filter(y=>y.status==='waiting'&&chSlot24(x)===chSlot24(y)&&chActive24(MM()[y.memberId])),MM())}:{}),status:x.status==='waiting'&&!chDate24(x.date)?'expired':x.status,...(b?{match:{id:String(b.id),a:names(b.a),b:names(b.b),date:b.date,session:b.challengeSession24,type:b.type,per:b.per,note:b.note||''}}:{})}})}
+ const hub=hubDemo32(q).view(id),scores=calc();
+ for(const p of hub.people){for(const k of ['s','d'])if(Number.isFinite(scores[p.id]?.[k]))p[k]=Number(scores[p.id][k].toFixed(3))}
+ return {hub,member:{id,name:m.name},requests:q.entries.filter(x=>x.memberId===id).sort((a,b)=>b.at-a.at).map(x=>{const b=q.bets.find(y=>String(y.id)===x.matchId);return {...x,...(x.status==='waiting'?{progress:progress28(x.type,q.entries.filter(y=>y.status==='waiting'&&chSlot24(x)===chSlot24(y)&&chActive24(MM()[y.memberId])),MM())}:{}),status:x.status==='waiting'&&!chDate24(x.date)?'expired':x.status,...(b?{match:{id:String(b.id),a:names(b.a),b:names(b.b),idsA:b.a.map(String),idsB:b.b.map(String),price:b.bottlePrice,hasResult:b.sa!=null&&b.sb!=null,date:b.date,session:b.challengeSession24,type:b.type,per:b.per,note:b.note||''}}:{})}})}
 }
 function chDemoMember24(id,b){
  const q=chDemo24(),m=MM()[id];if(!chActive24(m)||b.memberId!==undefined)throw Error('Chỉ đăng ký cho chính mình.');
  if(b.action==='challengeHome')return chOwnDemo24(id);
+ if(['invite32','take32','reply32'].includes(b.action)){
+  const r=hubDemo32(q).apply(id,b);if(r.error)throw Error(r.error);chDemoSave24(q);return {...chOwnDemo24(id),message:r.message}
+ }
+ if(b.action==='challengeRegister'&&hubDemo32(q).busy(id,b))throw Error('Đã có đăng ký hoặc kèo trong buổi này.');
  if(b.action==='challengeRegister'){
   if(!chDate24(b.date)||!SES[b.session]||!CH_SIZE24[b.type]||b.type==='c12'&&!CH_ROLE24[b.role]||String(b.note||'').length>120)throw Error('Chọn ngày, buổi, thể thức hợp lệ.');
   if(q.entries.some(x=>x.memberId===id&&x.date===b.date&&x.session===b.session&&['waiting','matched'].includes(x.status)))throw Error('Đã có đăng ký hoặc kèo trong buổi này.');
@@ -2660,7 +3078,7 @@ function chDemoStaff24(b){
  if(b.rev!==q.rev)throw Error('Danh sách vừa thay đổi.');
  if(b.action==='cancelMatch'){
   const m=q.bets.find(x=>String(x.id)===String(b.matchId));if(!chCanCancel24(m))throw Error('Không thể hủy kèo thử này.');
-  q.bets=q.bets.filter(x=>x!==m);for(const x of q.entries.filter(x=>x.matchId===String(m.id))){x.status=chDate24(x.date)&&chActive24(MM()[x.memberId])?'waiting':'cancelled';delete x.matchId}
+  q.bets=q.bets.filter(x=>x!==m);for(const x of q.entries.filter(x=>x.matchId===String(m.id))){x.status=!m.memberMatch32&&chDate24(x.date)&&chActive24(MM()[x.memberId])?'waiting':'cancelled';delete x.matchId}
  }else{
   if(!b.agreed||!Number.isInteger(b.per)||b.per<1||b.per>50)throw Error('Nhập điều kiện kèo đã thống nhất.');
   const ids=[...b.a,...b.b],rows=ids.map(id=>q.entries.find(x=>x.id===id)),first=rows[0];
@@ -2751,7 +3169,7 @@ function chDemoPreview24(){
  const L=chDemo24().bets;return L.length?`<div class="card mini23-flow"><h3>Kèo đã ráp thử · không tính thống kê/quỹ</h3>${L.map(b=>'<div class="rsvp-row"><b>'+esc(b.a.map(i=>MM()[i]?.name||i).join(' & '))+' vs '+esc(b.b.map(i=>MM()[i]?.name||i).join(' & '))+'</b><small>'+esc(fmt(b.date)+' · '+(SES[b.challengeSession24]?.l||''))+'</small></div>').join('')}</div>`:''
 }
 function betTab(){
- if(inTeam26())return '<div class="row mt"><button class="b lime" data-act="challenge26">Đăng ký thách đấu</button></div>'+betExisting24();
+ if(inTeam26())return `<div class="entry33"><button class="b lime" data-act="challenge26">Đăng ký thách đấu</button><button class="b alt" data-act="inbox32">Lời mời ${badge33('do')}</button><button class="b alt" data-act="board32">Tìm đối thủ · ${ui.open32||0}</button></div>`+betExisting24();
  if(!challengeStaff24())return betExisting24();
  const current=ui.chTab24||'existing',count=chWaiting24().length;
  const tabs=`<div class="ch24-tabs"><button class="b ${current==='existing'?'lime':'alt'}" data-act="chTab24" data-v="existing">Kèo hiện tại & thống kê</button><button class="b ${current==='requests'?'lime':'alt'}" data-act="chTab24" data-v="requests">Đăng ký thành viên${count?' · '+count:''}</button></div>`;
@@ -2776,18 +3194,240 @@ async function chMatchAction24(){
  catch(e){ui.chMsg24=e.message;alert(e.message)}finally{ui.chBusy24=false;render()}
 }
 async function chCancelAction24(id){
- if(!challengeStaff24()||ui.chBusy24||!regReady21()||!confirm('Hủy kèo ghép chưa có kết quả? Các đăng ký còn hạn quay lại danh sách chờ.'))return;
+ if(!challengeStaff24()||ui.chBusy24||!regReady21()||!confirm(chBets24().find(x=>String(x.id)===String(id))?.memberMatch32?'Hủy kèo thành viên đã xác nhận? Nếu muốn đấu lại, các bên cần gửi lời mời mới.':'Hủy kèo ghép chưa có kết quả? Các đăng ký còn hạn quay lại danh sách chờ.'))return;
  ui.chBusy24=true;try{await chStaffAPI24({action:'cancelMatch',rev:chData24().rev,stateRev:Number(S._rev||0),matchId:String(id)});if(!regLocal21()){const sv=await fetchState();if(!sv?.members)throw Error('Đã hủy; tải lại app.');applyServer(sv)}ui.chTab24='requests';ui.chSelection24=null;ui.chMsg24='Đã hủy ráp cặp.'}catch(e){alert(e.message)}finally{ui.chBusy24=false;render()}
 }
-async function memberChallenge24(msg='',result=null){
+let view32='host';
+function title32(x){return [BT[x.type],fmt(x.date),SES[x.session]?.l].join(' · ')}
+// Challenge cards share the same scoring and terms in the directory, inbox and personal matches.
+function badge33(key){
+ const n=ui.invites32||0;
+ return key==='do'&&n?'<span class="badge33" aria-label="'+n+' lời mời">'+(n>99?'99+':n)+'</span>':''
+}
+function notice33(n,personal=false){
+ return n?'<button class="notice33" '+(personal?'id="notice32"':'data-act="inbox32"')+'><strong>'+n+'</strong><span>Lời mời thách đấu<small>Đang chờ bạn phản hồi</small></span><b>Xem ngay ›</b></button>':''
+}
+function date33(id,value){
+ return `<span class="date33"><span aria-hidden="true">${esc(fmt(value))}</span><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M7 2v6m10-6v6M3 11h18"/></svg><input type="date" id="${id}" min="${today()}" value="${esc(value)}" required></span>`
+}
+function bindDate33(id){
+ const input=$('#'+id);
+ if(!input?.parentElement)return;
+ input.oninput=input.onchange=()=>input.parentElement.firstElementChild.textContent=fmt(input.value)||'Chọn ngày';
+ input.onclick=()=>{try{input.showPicker?.()}catch{}}
+}
+function plan33(time,place,note){
+ return [time,place,note].map(x=>(x||'').trim()).filter(Boolean).join(' · ')
+}
+function terms33(r){
+ const price=Number(r.price);
+ return `<div class="terms33"><div><svg width="17" height="17" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 6v6l4 2"/></svg><strong>${esc(r.note||'Giờ và sân chưa cập nhật')}</strong></div>
+ <div>${esc(r.per||2)} chai/người thua${price>0?' · '+price.toLocaleString('vi-VN')+' đ/chai':''}</div></div>`
+}
+function total33(ids,people,type){
+ const scores=ids.map(id=>people.get(String(id))?.[type==='don'||type==='c12'&&ids.length===1?'s':'d']);
+ return scores.length&&scores.every(Number.isFinite)?scores.reduce((sum,n)=>sum+Math.round(n*1000),0):null
+}
+function side33(ids,people,type,fallback=[]){
+ const total=total33(ids,people,type),key=type==='don'||type==='c12'&&ids.length===1?'s':'d';
+ return '<div class="side33">'+ids.map((id,i)=>{
+  const m=people.get(String(id)),v=m?.[key];
+  return '<div class="player33"><b>'+esc(m?.name||fallback[i]||'Thành viên tạm nghỉ')+'</b><span>'+(Number.isFinite(v)?v.toFixed(3):'—')+'</span></div>'
+ }).join('')+(ids.length>1?'<div class="sum33">Tổng trình <b>'+(total===null?'—':(total/1000).toFixed(3))+'</b></div>':'')+'</div>'
+}
+function duel33(r,people){
+ const a=r.idsA||r.a,b=r.idsB||r.b||[];
+ const side=(ids,fallback)=>side33(ids,people,r.type,fallback);
+ if(!b.length)return '<div class="team33">'+side(a,r.idsA?r.a:[])+'</div>';
+ return '<div class="court33">'+side(a,r.idsA?r.a:[])+'<strong>VS</strong>'+side(b,r.idsB?r.b:[])+'</div>'
+}
+function match33(x,people){
+ const m=x.match;
+ return `<article class="match33"><div class="line31"><strong>${esc(BT[m.type]||m.type)}</strong><span class="flag29">${m.hasResult?'Đã thi đấu':'Đã ráp kèo'}</span></div>
+ <div class="when33">${fmt(m.date)} · ${esc(SES[m.session]?.l||m.session||'')}</div>
+ ${duel33(m,people)}${terms33(m)}${ownProgress28(x)}</article>`
+}
+function board33(j,people){
+ const {board,mine}=j.hub,me=String(j.member.id);
+ const rows=board.map(r=>{
+  const same=x=>x.session===r.session&&x.date===r.date;
+  const own=r.a.includes(me),source=board.find(x=>x.owner===me&&same(x)&&x.type===r.type);
+  const belong=board.some(x=>x.a.includes(me)&&same(x));
+  const pending=mine.some(x=>x.kind==='offer'&&x.refs?.includes(r.id)&&x.refs.includes(source?.id));
+  const sent=source&&mine.some(x=>x.kind==='offer'&&x.owner===me&&x.refs?.[0]===source.id);
+  const ready=!!source&&!own&&!pending&&!sent;
+  const sum=total33(r.a,people,r.type),ours=source&&total33(source.a,people,r.type);
+  const gap=!own&&sum!=null&&ours!=null?Math.abs(sum-ours):null;
+  return {r,own,belong,source,pending,sent,ready,gap}
+ }).sort((x,y)=>Number(y.ready)-Number(x.ready)||x.r.date.localeCompare(y.r.date)||(x.gap??Infinity)-(y.gap??Infinity));
+ const count=rows.filter(x=>x.ready).length;
+ const card=({r,own,belong,source,pending,sent,ready,gap})=>{
+  const flag=own?'Đội của tôi':pending?'Chờ xác nhận':ready?'Có thể nhận':'Tìm đối thủ';
+  const action=own||pending||sent?'<button class="b alt" data-view32="mine">'+(own?'Quản lý đội hình':pending?'Xem đề nghị':'Xem đề nghị đã gửi')+'</button>':
+   ready?'<button class="b lime" data-take32="'+esc(r.id)+'" data-source32="'+esc(source.id)+'">Nhận kèo</button>':
+   belong?'<small>Chỉ người lập đội cùng thể thức mới có thể nhận kèo.</small>':'<button class="b alt" data-build32="'+esc(r.id)+'">Lập đội để nhận kèo</button>';
+  return `<article class="box32 board33" data-ready33="${ready}"><div class="line31"><strong>${esc(BT[r.type])}</strong><span class="flag29">${flag}</span></div>
+  <div class="when33">${fmt(r.date)} · ${esc(SES[r.session]?.l)}</div>${duel33(r,people)}
+  ${gap==null?'':'<div class="gap33">Chênh với đội bạn <b>'+ (gap/1000).toFixed(3)+'</b></div>'}
+  ${terms33(r)}${action}</article>`
+ };
+ return `<div class="line31"><h3>Bảng tìm đối thủ</h3>${count?'<button id="ready33" type="button" aria-pressed="false">Có thể nhận · '+count+'</button>':''}</div>
+ <p class="mute">Cùng ngày, buổi và thể thức. Áp dụng điều kiện của đội đăng kèo.</p>
+ ${rows.length?'<div class="grid32">'+rows.map(card).join('')+'</div>':'<div class="box32">Chưa có đội đang tìm đối thủ. <button class="b lime" data-view32="team">Mời đồng đội</button></div>'}`
+}
+// Update counts without replacing an unfinished invitation or a keyboard selection.
+let pending33=false;
+async function checkInvites33(){
+ if(pending33||document.hidden||accMode22!=='member'||accLocal22()||!$('#top29_do'))return;
+ const seq=accRequest22;
+ pending33=true;
+ try{
+  const data=await accAPI22({action:'challengeCounts33'});
+  if(seq!==accRequest22||accMode22!=='member'||!Number.isSafeInteger(data.invitationCount32))return;
+  const n=data.invitationCount32,o=data.openCount32;
+  if(n===ui.invites32&&o===ui.open32)return;
+  ui.invites32=n;ui.open32=o;
+  const top=$('#top29_do');
+  if(top)top.innerHTML='Thách đấu'+badge33('do');
+  const holder=$('#personalNotice33');
+  if(holder){
+   holder.innerHTML=notice33(n,true);
+   if(n)$('#notice32').onclick=()=>{view32='mine';goMember25('challenge')}
+  }
+  const hub=$('#hub32');
+  if(!hub)return;
+  for(const [key,num] of [['mine',n],['board',o]]){
+   const btn=hub.querySelector('.links32 [data-view32="'+key+'"]');
+   btn.classList.toggle('has33',key==='mine'&&num>0);
+   const count=btn.querySelector('b');
+   count.textContent=num;count.classList.toggle('zero33',!num)
+  }
+  if(['mine','board'].includes(view32))$('#update33').innerHTML='<button type="button" data-view32="'+view32+'">Có thay đổi · Xem cập nhật</button>'
+ }catch{}finally{pending33=false}
+}
+
+function form32(j,team,pre){
+ const types=team?['doi','mlp']:['don','doi','c12','mlp'];
+ return `<section class="card"><h3>${team?'Mời đồng đội cùng thách đấu':'Thách đấu đối thủ'}</h3>
+ <p class="mute">${team?'Khi cả đội đồng ý, Team sẽ thấy đội hình, lịch và ghi chú. Người lập đội được nhận kèo.':'Chỉ những người có tên trong lời mời thấy đề nghị. Khi tất cả đồng ý, kèo và ghi chú sẽ hiện trong danh sách chính thức của Team.'}</p>
+ <form id="inviteForm32" class="acc22-form">
+ <label>Thể thức<select id="type32">${types.map(t=>'<option value="'+t+'" '+(t===pre?.type?'selected':'')+'>'+esc(BT[t])+'</option>').join('')}</select></label>
+ <label hidden id="sideBox32">Bên của tôi<select id="side32"><option value="solo">Bên 1 người</option><option value="pair">Bên 2 người</option></select></label>
+ <div class="two32"><label>Ngày${date33('date32',pre?.date||today())}</label><label>Buổi<select id="session32">${sesOpts(pre?.session||nowSes())}</select></label></div>
+ <div id="picks32"></div>
+ <label>Số chai mỗi người thua<input id="per32" required type="number" min="1" max="50" step="1" value="${pre?.per||2}"></label>
+ <small class="mute">${Number(j.hub.price).toLocaleString('vi-VN')} đ/chai · Thua trắng tính gấp đôi.<span id="soloRule32" hidden> Với 1 chấp 2, bên đánh một mình chịu hai suất nếu thua.</span></small>
+ <div class="plan33"><label>Giờ hẹn<input type="time" id="time33"></label><label>Sân / địa điểm<input maxlength="70" id="venue33" placeholder="Ví dụ Sân 2"></label></div>
+ <label>${team?'Ghi chú hiển thị cho Team':'Ghi chú hiển thị khi chốt kèo'}<input maxlength="120" id="note32" placeholder="Không bắt buộc" value="${esc(pre?.note||'')}"></label>
+ <button class="b lime" type="submit">${team?'Gửi lời mời đồng đội':'Gửi lời thách đấu'}</button></form></section>`
+}
+function current33(x){
+ return x.date>=today()&&(x.status==='waiting'||x.status==='matched'&&!x.match?.hasResult)
+}
+function panels32(j,pre){
+ const hub=j.hub,me=String(j.member.id),people=hub.people;
+ const name=id=>{const p=people.find(m=>m.id===id);return !p?'Thành viên tạm nghỉ':p.name+(people.some(x=>x.name===p.name&&x.id!==id)?' · '+id:'')};
+ const roster=new Map(people.map(m=>[String(m.id),{...m,name:name(m.id)}]));
+ const mine=hub.mine,need=r=>!r.yes.includes(me),inbox=mine.filter(need);
+ const options=[['host','Đăng ký thi đấu','Để Chủ kèo ráp cặp'],['team','Mời đồng đội','Lập cặp hoặc Team MLP'],['direct','Thách đấu đối thủ','Đã biết người muốn gặp']];
+ const item=r=>{
+  const open=r.status==='open',waiting=[...r.a,...r.b].filter(id=>!r.yes.includes(id));
+  const who=r.kind==='team'?'Mời đồng đội':r.kind==='direct'?'Thách đấu trực tiếp':'Đề nghị nhận kèo';
+  return `<article class="box32 ${need(r)?'urgent32':''}"><div class="line31"><strong>${open?'Đang tìm đối thủ':who}</strong><span class="flag29">${need(r)?'Chờ bạn':r.yes.length+'/'+(r.a.length+r.b.length)+' đồng ý'}</span></div>
+  <p class="mute">${esc(title32(r))} · ${esc(name(r.owner))} khởi tạo</p>${duel33(r,roster)}${terms33(r)}
+  ${waiting.length?'<p class="wait32">Chờ '+esc(waiting.map(name).join(', '))+'</p>':''}
+  ${need(r)?'<p class="mute">'+(r.kind==='team'?'Đồng ý để công khai đội hình và ghi chú trong Team sau khi đủ người. Khi nhận kèo, bạn sẽ xác nhận trận riêng.':'Tất cả đồng ý sẽ tự tạo kèo. Thua trắng tính gấp đôi.'+(r.type==='c12'?' Bên một người thua chịu hai suất.':''))+'</p>':''}
+  <div class="ops-actions">${need(r)?'<button class="b lime" data-yes32="'+esc(r.id)+'">Đồng ý</button>':open?'<button class="b lime" data-view32="board">Tìm đối thủ</button>':''}
+  <button class="b alt" data-no32="${esc(r.id)}">${need(r)?'Từ chối':open?'Rút đội hình':r.owner===me?'Hủy lời mời':'Rút xác nhận'}</button></div></article>`
+ };
+ const old='<details class="box32"><summary>Lời mời đã khép · '+hub.closed.length+'</summary>'+hub.closed.map(x=>'<p>'+esc(title32(x))+' · '+({withdrawn:'Đã rút',declined:'Đã từ chối',closed:'Đã ghép với đội khác',expired:'Hết hạn hoặc thiếu người'}[x.status]||'Đã khép')+'</p>').join('')+'</details>';
+ const host=`<section class="card"><h3>${j.requests.some(current33)?'Đăng ký buổi khác':'Đăng ký thách đấu'}</h3><p class="mute">Chọn buổi muốn thi đấu. Chủ kèo sẽ ráp cặp sau khi đối chiếu điểm trình và thống nhất điều kiện. Mỗi buổi chỉ đăng ký một thể thức. Có thể hủy khi còn chờ ghép.</p><form id="chMemberForm24" class="acc22-form"><label>Thể thức<select id="chType24">${Object.entries(BT).map(([k,v])=>'<option value="'+k+'">'+esc(v)+'</option>').join('')}</select></label><label id="chRoleBox24" style="display:none">Vai trò 1 chấp 2<select id="chRole24"><option value="either">Linh hoạt</option><option value="solo">Bên 1 người</option><option value="pair">Bên 2 người</option></select></label><label>Ngày có thể chơi${date33('chDate24',today())}</label><label>Buổi<select id="chSession24">${sesOpts(nowSes())}</select></label><label>Ghi chú (không bắt buộc)<input maxlength="120" id="chNote24" placeholder="VD: giờ phù hợp, muốn đánh cùng ai"></label><button class="b lime" type="submit">Gửi đăng ký cho Chủ kèo</button></form></section>`;
+ const requestCard33=x=>x.match?match33(x,roster):`<div class="rsvp-row"><div><b>${esc(BT[x.type]||x.type)} · ${esc(CH_LABEL24[x.status]||x.status)}</b><small class="mute" style="display:block">${fmt(x.date)} · ${esc(SES[x.session]?.l||x.session)}</small>${ownProgress28(x)}</div>${x.status==='waiting'?'<button class="b alt" data-chmember24="'+esc(x.id)+'">Hủy đăng ký</button>':''}</div>`;
+ const active33=j.requests.filter(current33).sort((a,b)=>a.date.localeCompare(b.date)||SO[a.session]-SO[b.session]);
+ const archived33=j.requests.filter(x=>!current33(x));
+ const history33=archived33.length?`<details class="past33"><summary>Đăng ký đã khép · ${archived33.length}</summary>${archived33.map(requestCard33).join('')}</details>`:'';
+ const registration=`<section class="card"><h3>Đăng ký của tôi</h3><div id="chMemberList24">${active33.map(requestCard33).join('')||(!archived33.length?'<p class="mute">Chưa có đăng ký.</p>':'')}${history33}</div></section>`;
+ const content=view32==='board'?board33(j,roster):
+ view32==='mine'?`<h3>Lời mời và đội hình của tôi</h3><div class="grid32">${[...inbox,...mine.filter(r=>!need(r))].map(item).join('')||'<p class="mute">Không có lời mời đang chờ.</p>'}</div>${registration}${hub.closed.length?old:''}`:
+ view32==='host'?'<div class="layout25 '+(j.requests.some(current33)?'chActive28':'')+'">'+host+registration+'</div>':form32(j,view32==='team',pre);
+ return `<div id="hub32">
+ <div class="links32">${[['mine','Lời mời & kèo',inbox.length],['board','Tìm đối thủ',hub.board.length]].map(([k,n,c])=>'<button class="'+(k==='mine'&&c?'has33':'')+'" data-view32="'+k+'" aria-pressed="'+(k===view32)+'">'+n+' <b class="'+(c?'':'zero33')+'">'+c+'</b></button>').join('')}</div>
+ <div class="routes32">${options.map(([k,n,sub],i)=>'<button data-view32="'+k+'" aria-pressed="'+(k===view32)+'"><span>0'+(i+1)+'</span><b>'+n+'</b><small>'+sub+'</small></button>').join('')}</div>
+ <div id="feedback32" role="status"></div><div id="update33" aria-live="polite"></div>${content}</div>`
+}
+function bindInvite32(j,submit){
+ const type=$('#type32'),side=$('#side32'),me=String(j.member.id),team=view32==='team';
+ const people=j.hub.people.filter(m=>m.id!==me).sort((a,b)=>a.name.localeCompare(b.name,'vi'));
+ const draw=()=>{
+  const t=type.value,pair=t==='c12'&&side.value==='pair';
+  $('#soloRule32').hidden=t!=='c12';$('#sideBox32').style.display=t==='c12'?'grid':'none';$('#sideBox32').hidden=t!=='c12';
+  const sizes=CH_SIZE24[t],own=pair?2:sizes[0],other=team?0:pair?1:sizes[1];
+  const selectors=(n,key,label)=>Array.from({length:n},(_,i)=>'<label>'+label+(n>1?' '+(i+1):'')+'<select required data-pick32="'+key+'"><option value="">Chọn thành viên</option>'+people.map(m=>'<option value="'+esc(m.id)+'">'+esc(m.name)+(people.some(z=>z.id!==m.id&&z.name===m.name)?' · '+esc(m.id):'')+(t==='mlp'?' · '+(m.g==='M'?'Nam':'Nữ')+(m.alt?' / linh hoạt':''):'')+'</option>').join('')+'</select></label>').join('');
+  $('#picks32').innerHTML='<strong>Bên tôi · '+esc(j.member.name)+'</strong>'+(t==='mlp'?'<small>MLP cần 2 nam và 2 nữ mỗi bên.</small>':'')+selectors(own-1,'a','Đồng đội')+selectors(other,'b','Đối thủ')+'<small>Chỉ hiển thị thành viên có tài khoản dùng được. Mỗi người chỉ đăng ký một kèo trong cùng buổi.</small>';
+  $('#picks32').onchange=()=>{
+   const fields=[...document.querySelectorAll('[data-pick32]')];
+   for(const f of fields)for(const o of f.options)o.disabled=!!o.value&&fields.some(g=>g!==f&&g.value===o.value)
+  }
+ };
+ type.onchange=side.onchange=draw;draw();bindDate33('date32');
+ const note=$('#note32'),plan=()=>plan33($('#time33').value,$('#venue33').value,note.value);
+ const validate=()=>note.setCustomValidity(plan().length>120?'Giờ, sân và ghi chú tối đa 120 ký tự. Vui lòng rút gọn.':'');
+ for(const id of ['time33','venue33','note32'])$('#'+id).oninput=validate;
+ $('#inviteForm32').onsubmit=ev=>{
+  ev.preventDefault();const picks=k=>[...document.querySelectorAll('[data-pick32="'+k+'"]')].map(f=>f.value);
+  const t=type.value,pair=t==='c12'&&side.value==='pair',ours=[me,...picks('a')],theirs=picks('b');
+  return submit({action:'invite32',type:t,kind:team?'team':'direct',date:$('#date32').value,session:$('#session32').value,per:Number($('#per32').value),note:plan(),price:j.hub.price,a:pair?theirs:ours,b:pair?ours:theirs})
+ }
+}
+async function memberChallenge24(msg='',result=null,pre=null){
  accMode22='member';mView25='challenge';const seq=++accRequest22;accShell22('Đăng ký thách đấu','<p class="mute">Đang tải…</p>','challenge');
- try{const j=result||await accAPI22({action:'challengeHome'});if(seq!==accRequest22)return;if(j.mustChange){memberChange22(true,j.memberName);return}
+ try{
+  const j=result||await accAPI22({action:'challengeHome',withBoard32:true});if(seq!==accRequest22)return;
+  if(j.mustChange){memberChange22(true,j.memberName);return}
+  if(!j.hub)throw Error('Cần cập nhật Netlify Functions lên v2.33 để sử dụng lời mời.');
   mName25=j.member.name;
-  accShell22('Đăng ký thách đấu',`<div class="layout25 ${j.requests.some(x=>['matched','waiting'].includes(x.status))?'chActive28':''}"><section class="card"><h3>${j.requests.some(x=>['matched','waiting'].includes(x.status))?'Đăng ký buổi khác':'Đăng ký thách đấu'}</h3><p class="mute">Chọn buổi muốn thi đấu. Chủ kèo sẽ ráp cặp sau khi đối chiếu điểm trình và thống nhất điều kiện. Mỗi buổi chỉ đăng ký một thể thức. Có thể hủy khi còn chờ ghép.</p><form id="chMemberForm24" class="acc22-form"><label>Thể thức<select id="chType24">${Object.entries(BT).map(([k,v])=>'<option value="'+k+'">'+esc(v)+'</option>').join('')}</select></label><label id="chRoleBox24" style="display:none">Vai trò 1 chấp 2<select id="chRole24"><option value="either">Linh hoạt</option><option value="solo">Bên 1 người</option><option value="pair">Bên 2 người</option></select></label><label>Ngày có thể chơi<input id="chDate24" type="date" min="${today()}" value="${today()}" required></label><label>Buổi<select id="chSession24">${sesOpts(nowSes())}</select></label><label>Ghi chú (không bắt buộc)<input maxlength="120" id="chNote24" placeholder="VD: giờ phù hợp, muốn đánh cùng ai"></label><button class="b lime" type="submit">Gửi đăng ký cho Chủ kèo</button></form></section><section class="card"><h3>Đăng ký của tôi</h3><div id="chMemberList24">${j.requests.length?j.requests.map(x=>`<div class="rsvp-row"><div><b>${esc(BT[x.type]||x.type)} · ${esc(CH_LABEL24[x.status]||x.status)}</b><small class="mute" style="display:block">${fmt(x.date)} · ${esc(SES[x.session]?.l||x.session)}</small>${ownProgress28(x)}${x.match?'<small style="display:block">'+esc(x.match.a.join(' & ')+' vs '+x.match.b.join(' & '))+'</small><small style="display:block" class="mute">'+esc((x.match.note||'')+(x.match.per?' · Điều kiện: '+x.match.per+' chai/người thua':'') )+'</small>':''}</div>${x.status==='waiting'?'<button class="b alt" data-chmember24="'+esc(x.id)+'">Hủy đăng ký</button>':''}</div>`).join(''):'<p class="mute">Chưa có đăng ký.</p>'}</div></section></div>`,'challenge');
-  accSetMsg22(msg);$('#chType24').onchange=()=>{$('#chRoleBox24').style.display=$('#chType24').value==='c12'?'grid':'none'};
-  const submit=async b=>{const n=++accRequest22;accBusy22(true);try{const result=await accAPI22(b);if(n===accRequest22)return memberChallenge24(b.action==='challengeRegister'?'Đã gửi đăng ký cho Chủ kèo.':'Đã hủy đăng ký.',result)}catch(e){if(n===accRequest22){if(e.status===401)memberLogin22(e.message);else{accBusy22(false);accSetMsg22(e.message)}}}};
-  $('#chMemberForm24').onsubmit=ev=>{ev.preventDefault();const type=$('#chType24').value;return submit({action:'challengeRegister',type,date:$('#chDate24').value,session:$('#chSession24').value,role:type==='c12'?$('#chRole24').value:'',note:$('#chNote24').value})};
-  $('#chMemberList24').onclick=ev=>{const b=ev.target.closest('[data-chmember24]');if(b)return submit({action:'challengeCancel',requestId:b.dataset.chmember24})}
+  ui.invites32=j.hub.mine.filter(r=>!r.yes.includes(String(j.member.id))).length;
+  ui.open32=j.hub.board.length;
+  if(view32==='auto')view32=j.hub.mine.length||j.requests.some(current33)?'mine':'host';
+  accShell22('Đăng ký thách đấu',panels32(j,pre),'challenge');
+  const tell=t=>{const node=$('#feedback32');node.textContent=t||'';if(t)node.scrollIntoView?.({block:'nearest'})};
+  tell(msg);
+  const submit=async b=>{
+   const n=++accRequest22;accBusy22(true);
+   try{
+    const result=await accAPI22({...b,withBoard32:true});
+    if(n!==accRequest22)return;
+    if(!['challengeRegister','challengeCancel'].includes(b.action))view32='mine';
+    return memberChallenge24(result.message||(b.action==='challengeRegister'?'Đã gửi đăng ký cho Chủ kèo.':'Đã hủy đăng ký.'),result)
+   }catch(e){if(n===accRequest22){if(e.status===401)memberLogin22(e.message);else{accBusy22(false);tell(e.message)}}}
+  };
+  $('#hub32').onclick=ev=>{
+   const btn=ev.target.closest('button');if(!btn||btn.disabled)return;
+   const d=btn.dataset;
+   if(btn.id==='ready33'){
+    const on=btn.getAttribute('aria-pressed')!=='true';
+    btn.setAttribute('aria-pressed',String(on));
+    for(const el of document.querySelectorAll('.board33[data-ready33="false"]'))el.hidden=on;
+    return
+   }
+   if(d.view32){view32=d.view32;return memberChallenge24('',view32==='mine'||view32==='board'?null:j)}
+   if(d.build32){view32='team';return memberChallenge24('Lập đội cùng buổi. Sau khi đồng đội xác nhận, quay lại Tìm đối thủ để nhận kèo.',j,j.hub.board.find(r=>r.id===d.build32))}
+   if(d.take32){
+    const r=j.hub.board.find(x=>x.id===d.take32);
+    if(confirm('Đề nghị gặp '+r.a.map(id=>j.hub.people.find(m=>m.id===id)?.name).join(' & ')+' · '+title32(r)+' · '+r.per+' chai/người thua · '+Number(r.price).toLocaleString('vi-VN')+' đ/chai. Thua trắng gấp đôi.'+(r.note?'\n'+r.note:'')+'\nGửi xác nhận cho hai bên?'))return submit({action:'take32',target:d.take32,source:d.source32})
+   }
+   if(d.yes32)return submit({action:'reply32',id:d.yes32,choice:'yes'});
+   if(d.no32&&confirm('Dừng lời mời hoặc đội hình này cho tất cả người liên quan?'))return submit({action:'reply32',id:d.no32,choice:'no'})
+  };
+  if(['direct','team'].includes(view32))bindInvite32(j,submit);
+  if(view32==='host'){
+   bindDate33('chDate24');
+   $('#chType24').onchange=()=>{$('#chRoleBox24').style.display=$('#chType24').value==='c12'?'grid':'none'};
+     $('#chMemberForm24').onsubmit=ev=>{ev.preventDefault();const type=$('#chType24').value;return submit({action:'challengeRegister',type,date:$('#chDate24').value,session:$('#chSession24').value,role:type==='c12'?$('#chRole24').value:'',note:$('#chNote24').value})};
+  }
+  if(['host','mine'].includes(view32)){
+   $('#chMemberList24').onclick=ev=>{const b=ev.target.closest('[data-chmember24]');if(b)return submit({action:'challengeCancel',requestId:b.dataset.chmember24})}
+  }
  }catch(e){if(seq===accRequest22){if(e.status===401)memberLogin22();else accSetMsg22(e.message)}}
 }
 document.addEventListener('change',ev=>{
@@ -2811,8 +3451,17 @@ function betExisting24(){const M=MM(),can=!RO(),D=ui.bd||(ui.bd=bNew()),ym=ui.mo
  ${ui.err?`<div class="neg mt">${ui.err}</div>`:''}<div class="row mt"><button class="b lime" data-act=bcreate>${ed?'💾 Lưu thay đổi':'Tạo kèo'}</button>${ed?'<button class="b alt" data-act=bcancel>Huỷ</button>':''}</div></div>`:'';
  const st=bStats(ym),R=bRows(st),all=bRows(bStats(null));
 const LU=(S.bets||[]).filter(b=>!b.date).sort((x,y)=>y.id-x.id),TLK=can?L.filter(b=>bRes(b)&&b.paid&&!b.lock&&(!isHost()||mineO(b))):[],cm=curMonth(),FU=ym<=cm?(S.bets||[]).filter(b=>b.date&&String(b.date).slice(0,7)>cm&&String(b.date).slice(0,7)>ym).sort((x,y)=>x.date<y.date?-1:x.date>y.date?1:x.id-y.id):[];
+ const roster33=new Map();
+ if(inTeam26()){
+  const scores=calc();
+  for(const m of S.members)roster33.set(String(m.id),{name:m.name,s:scores[m.id]?.s,d:scores[m.id]?.d})
+ }
  const CARD=b=>{const r=bRes(b);const sd=(ids,w)=>`<div class="sd ${r?(w?'win':'lose'):''}">${r&&w?'<span class=cr>👑</span>':''}${bTm(b,ids)?`<b>${bTm(b,ids)}</b><br><span class=mute style="font-size:12px">${nm(ids)}</span>`:nm(ids)}${r&&!w?`<small>đóng ${bn(r.per)} chai nước${r.solo?' (2 suất)':'/người'}</small>`:''}</div>`;
+ if(inTeam26()&&!r&&b.challengeLinked24&&!(b.type==='mlp'&&b.g?.some(g=>g?.some(v=>!blank(v))))){
+  return '<div class="boxTeam33">'+match33({match:{...b,idsA:b.a,idsB:b.b,a:b.a.map(i=>M[i]?.name),b:b.b.map(i=>M[i]?.name),session:b.challengeSession24,price:b.bottlePrice}},roster33)+'</div>'
+ }
  const cb=can&&(!isHost()||mineO(b)),lk=!!b.lock;return `<div class=vs><div class=vh><b>${BT[b.type]||b.type}</b>${r&&r.sh?'<span class=hot>🔥 SỤP HẦM x2</span>':''}<span class=sp></span>${b.date?`<span>${fmt(b.date)}</span>`:'<span class=und>📅 Chưa xác định ngày</span>'}</div>
+ ${isHost()&&b.memberMatch32&&!b.own&&chCanCancel24(b)?'<button class="b lime" data-act="claim32" data-id="'+esc(b.id)+'">Nhận quản lý kèo</button>':''}
  ${b.challengeLinked24?'<div class="mute">Từ đăng ký thành viên · '+esc(SES[b.challengeSession24]?.l||'')+'</div>':''}${b.type=='mlp'?mlpBanner(b,r):`<div class=vb>${sd(b.a,r&&r.W===b.a)}<div class=sc>${b.type=='mlp'?`<span>${b.sa==null?'?':b.sa} : ${b.sb==null?'?':b.sb}</span>`:cb&&!lk&&b.date?`<input type=number min=0 max=99 data-ch=bsa data-id=${b.id} value="${b.sa==null?'':b.sa}"><span>:</span><input type=number min=0 max=99 data-ch=bsb data-id=${b.id} value="${b.sb==null?'':b.sb}">`:`<span>${b.sa==null?'?':b.sa} : ${b.sb==null?'?':b.sb}</span>`}</div>${sd(b.b,r&&r.W===b.b)}</div>`}${b.type=='mlp'?(cb&&!lk&&b.date?`<details class=mt${ui.bopen&&ui.bopen[b.id]!==undefined?(ui.bopen[b.id]?' open':''):(b.sa==null?' open':'')}><summary class=mute data-act=bopen data-id=${b.id}>Tên Team · tỷ số từng game</summary><div class=row style="margin-top:6px"><input data-ch=bg data-id=${b.id} data-k=na maxlength=30 placeholder="Tên Team A" value="${esc(b.na||'')}" style="flex:1;min-width:110px"><b>VS</b><input data-ch=bg data-id=${b.id} data-k=nb maxlength=30 placeholder="Tên Team B" value="${esc(b.nb||'')}" style="flex:1;min-width:110px"></div>${mlpScores(b,'l',b.id)}</details>`:b.date?`<div class=mute style="font-size:12px;margin-top:4px">${(b.g||[]).map((x,i)=>x&&!blank(x[0])&&!blank(x[1])?MLPN[i]+' '+x[0]+'–'+x[1]:'').filter(Boolean).join(' · ')}${b.db&&!blank(b.db[0])&&!blank(b.db[1])&&b.g&&b.g.length==4&&b.g.filter(x=>+x[0]>+x[1]).length==2?' · Dreambreaker '+b.db[0]+'–'+b.db[1]:''}</div>`:''):''}
  <div class=vf3><span>${r?`<span class=due>🍶 ${bTm(b,r.L)||nm(r.L)} đóng quỹ ${bn(r.total)} chai nước</span>`:(b.date?'<span class=mute>Chưa có kết quả</span>':`<span class=mute>Chờ chốt ngày mới nhập được kết quả</span>${cb?` <label class=mute>📅 Chốt ngày: <input type=date data-ch=bdate data-id=${b.id}></label>`:''}`)}${b.note?` <span class=mute>· ${esc(b.note)}</span>`:''}</span>
  <span class=row style="gap:8px">${lk?'<span class=lockb>🔒 Đã chốt</span>'+(!ui.api||ui.adm?`<button class="b alt" data-act=bunlock data-id=${b.id}>🔓 Mở khoá</button>`:''):''}${cb&&r&&b.paid&&!lk?`<button class="b lime" data-act=block data-id=${b.id}>🔒 Chốt kèo</button>`:''}${r?(cb&&!lk?`<label class=row style="gap:4px"><input type=checkbox data-ch=bpaid data-id=${b.id} ${b.paid?'checked':''}> Đã báo đóng quỹ</label>`:`<span class=mute>${b.paid?'✔ Đã đóng quỹ':'Chưa đóng quỹ'}</span>`):''}${cb&&!r&&!b.challengeLinked24?`<button class="b alt" data-act=bedit data-id=${b.id}>✏️ Sửa kèo</button>`:''}${cb&&b.challengeLinked24&&chCanCancel24(b)?'<button class="b alt" data-act="chCancelMatch24" data-id="'+esc(String(b.id))+'">Hủy ráp</button>':''}${cb&&!lk&&!b.challengeLinked24?`<button class="b ${ui.armed=='b'+b.id?'red':'alt'}" data-act=bdel data-id=${b.id}>${ui.armed=='b'+b.id?'Bấm lần nữa để xoá':'Xoá'}</button>`:''}</span></div></div>`};
@@ -3062,17 +3711,17 @@ function demoLoadAcc22(){if(!accLocal22())return {};try{const raw=localStorage.g
 function demoStoreAcc22(j){demoAcc22=j;try{localStorage.setItem(demoAccKey22,JSON.stringify(j))}catch{}}
 const demoCode22=id=>'THU-'+String(id);
 const demoEligible22=m=>!!m&&isActive(m)&&!m.guest;
-const demoAccount22=m=>({memberId:String(m.id),name:m.name,username:demoCode22(m.id),status:demoEligible22(m)?demoLoadAcc22()[String(m.id)]?.status||'none':'inactive',guest:!!m.guest,inactive:!!m.inactive});
+const demoAccount22=m=>({...demoLoadAcc22()[String(m.id)],issued30:!!demoLoadAcc22()[String(m.id)],memberId:String(m.id),name:m.name,username:demoCode22(m.id),status:demoEligible22(m)?demoLoadAcc22()[String(m.id)]?.status||'none':'inactive',guest:!!m.guest,inactive:!!m.inactive});
 function homeDemo22(id){
  const m=MM()[id],make=e=>{const j=demoView21(e),r=j.record;return {...j.event,registration:r&&(r.common===true||r.entries.some(x=>x.memberId===id)||e.signupFinalized23&&e.players?.some(x=>String(x)===id))?{...demoSummary21(r),capacity:r.capacity,open:r.common===true&&r.effectiveOpen,...demoStatus21(r,id),...(e.signupFinalized23?{finalRoster:e.players.some(i=>String(i)===id)?'included':'excluded'}:{})}:null}};
- return {member:{id,name:m.name,username:demoCode22(id)},teamName:S.team.name,upcoming:S.events.filter(e=>regDemo21(e)&&e.status==='upcoming'&&dayValid20(e.date)&&e.date>=today()).sort((a,b)=>a.date.localeCompare(b.date)).slice(0,60).map(make),selected:S.events.find(e=>String(e.id)===accEvent22)?make(S.events.find(e=>String(e.id)===accEvent22)):null,history:S.events.filter(e=>e.status!=='upcoming'&&[...(e.players||[]),...(e.att||[])].some(i=>String(i)===id)).sort((a,b)=>String(b.date).localeCompare(String(a.date))).slice(0,30).map(e=>({id:String(e.id),name:e.name,date:e.date,kind:e.kind,status:e.status,attended:(e.att||[]).some(i=>String(i)===id)}))}
+ return {member:{id,name:m.name,username:demoCode22(id)},teamName:S.team.name,live29:S.events.filter(e=>regDemo21(e)&&e.status==='live').map(e=>demoView21(e).event),upcoming:S.events.filter(e=>regDemo21(e)&&e.status==='upcoming'&&dayValid20(e.date)&&e.date>=today()).sort((a,b)=>a.date.localeCompare(b.date)).slice(0,60).map(make),selected:S.events.find(e=>String(e.id)===accEvent22)?make(S.events.find(e=>String(e.id)===accEvent22)):null,history:S.events.filter(e=>e.status!=='upcoming'&&[...(e.players||[]),...(e.att||[])].some(i=>String(i)===id)).sort((a,b)=>String(b.date).localeCompare(String(a.date))).slice(0,30).map(e=>({id:String(e.id),name:e.name,date:e.date,kind:e.kind,status:e.status,attended:(e.att||[]).some(i=>String(i)===id)}))}
 }
 async function demoAccAPI22(b,staff){
  if(!accLocal22())throw Error('Chỉ dùng trong file HTML cục bộ.');
  const L=demoLoadAcc22(),m=MM()[b.memberId];
  if(staff){
   if(b.action==='list')return {accounts:S.members.map(demoAccount22)};
-  if(b.action==='issue'){if(!demoEligible22(m))throw Error('Chọn thành viên đang hoạt động.');L[String(m.id)]={status:'pending'};demoStoreAcc22(L);if(demoSession22===String(m.id))demoSession22=null;return {account:demoAccount22(m),temporaryPassword:'DEMO-MATKHAU'}}
+  if(b.action==='issue'){if(!demoEligible22(m))throw Error('Chọn thành viên đang hoạt động.');L[String(m.id)]={status:'pending',issueType30:L[String(m.id)]?'reissue':'first',issuedAt30:Date.now(),issuance30:'demo-'+uniqueId()};demoStoreAcc22(L);if(demoSession22===String(m.id))demoSession22=null;return {account:demoAccount22(m),temporaryPassword:'DEMO-MATKHAU'}}
   if(b.action==='lock'){if(!L[b.memberId])throw Error('Chưa có tài khoản thử.');L[b.memberId].status='locked';demoStoreAcc22(L);if(demoSession22===b.memberId)demoSession22=null;return {account:demoAccount22(m)}}
  }
  if(b.action==='login'){
@@ -3084,8 +3733,12 @@ async function demoAccAPI22(b,staff){
  if(b.action==='logout'){demoSession22=null;return {ok:true}}
  if(b.action==='change'){if(b.current!==(account.status==='pending'?'DEMO-MATKHAU':'DEMO-DA-DOI')||b.password!=='DEMO-DA-DOI')throw Error('Dùng mật khẩu thử được hướng dẫn; không nhập mật khẩu thật.');account.status='active';demoStoreAcc22(L);return {ok:true}}
  if(account.status==='pending')return {mustChange:true,memberName:mem.name};
- if(['challengeHome','challengeRegister','challengeCancel'].includes(b.action))return chDemoMember24(id,b);
- if(b.action==='home')return homeDemo22(id);
+ if(['challengeHome','challengeRegister','challengeCancel','invite32','take32','reply32'].includes(b.action))return chDemoMember24(id,b);
+ if(b.action==='home'){
+  const j=homeDemo22(id);if(b.action==='home'&&mView25==='schedule')j.teamView={state:cp(S),registrations:j.upcoming};
+  if(b.personal29)j.waiting29=chOwnDemo24(id).requests.filter(x=>x.status==='waiting');
+  return j
+ }
  if(b.action==='respond'){const e=S.events.find(x=>String(x.id)===b.eventId),r=e&&demoRecord21(e);if(!r?.common||!r.open||!regDemoCanOpen21(e)||b.memberId!==undefined)throw Error('Chưa mở đăng ký chung thử.');const res=demoApply21(e,{eventId:b.eventId,rev:r.rev,action:'manual',memberId:id,choice:b.choice});ui.regView21={eventId:b.eventId,data:res,msg:demoMessage21()};return homeDemo22(id)}
  throw Error('Thao tác thử không hợp lệ.')
 }
@@ -3096,7 +3749,7 @@ async function accAPI22(b,staff=false){
 }
 const escAttr22=s=>esc(s);
 const accDemoLabel22=()=>accLocal22()?'<div class="demo-rsvp-note"><b>MÔ PHỎNG TÀI KHOẢN CỤC BỘ</b><small>Chỉ dùng mã thử, không nhập mật khẩu thật. Không có tài khoản hay đường dẫn trực tuyến.</small></div>':'';
-function accClose22(){if(accMode22==='member'){closeTeam26();resetMember25()}accRequest22++;accMode22='';accIssued22=null;$('#modal').innerHTML='';if(/^#(?:member22|join22=)/.test(location.hash||'')){try{history.replaceState(null,'',location.pathname+location.search)}catch{}}render();if(!ui.role)fetchPublic26()}
+function accClose22(){clearBatch30();if(accMode22==='member'){closeTeam26();resetMember25()}accRequest22++;accMode22='';accIssued22=null;$('#modal').innerHTML='';if(/^#(?:member22|join22=)/.test(location.hash||'')){try{history.replaceState(null,'',location.pathname+location.search)}catch{}}render();if(!ui.role)fetchPublic26()}
 function accShell22(title,content,mode='auth'){const status='<div class="mute" id="accMsg22" role="status"></div>';
  if(accMode22==='member'){
   if(mode==='challenge'){
@@ -3106,7 +3759,7 @@ function accShell22(title,content,mode='auth'){const status='<div class="mute" i
   }
   const form=content.includes('<!--changeStatus241-->')?content.replace('<!--changeStatus241-->',status):status+content;
   const back=mode==='change'?'Về cá nhân':mode==='required'?'':'Quay lại';
-  portal25(`<section class="card auth25"><div class="bar25"><h2>${esc(title)}</h2>${back?'<button class="b alt" id="accClose22">'+back+'</button>':''}</div>${form}</section>`,true);
+  portal25(`<section class="card auth25"><div class="bar25"><h2>${esc(title)}</h2>${back?'<button class="b alt" id="accClose22">'+back+'</button>':''}</div>${form}</section>`,mode!=='change');
   if(back)$('#accClose22').onclick=mode==='change'?()=>goMember25('profile'):accClose22;
   return
  }
@@ -3114,20 +3767,108 @@ function accShell22(title,content,mode='auth'){const status='<div class="mute" i
 function accSetMsg22(t){const n=$('#accMsg22');if(n)n.textContent=t}
 function accBusy22(flag){const box=accMode22==='member'?$('.portal25'):$('.acc22');if(box)box.querySelectorAll('button,input,select').forEach(x=>{if(x.id!=='accClose22')x.disabled=flag})}
 async function copy22(text){try{await navigator.clipboard.writeText(text);accSetMsg22('Đã sao chép.')}catch{prompt('Sao chép nội dung:',text)}}
+// Temporary credentials are scoped to this open admin panel and never persisted.
+const batch30=new Map(),ttl30=15*60*1000;
+function clearBatch30(){
+ for(const item of batch30.values())clearTimeout(item.timer);
+ batch30.clear();accIssued22=null;
+ const panel=$('.acc22-issued');if(panel?.remove)panel.remove()
+}
+window.addEventListener('pagehide',()=>{if(accMode22==='admin'){accRequest22++;clearBatch30();accMode22='';$('#modal').innerHTML=''}});
+function drop30(id){
+ const item=batch30.get(id);if(item)clearTimeout(item.timer);batch30.delete(id);
+ if(accIssued22?.account.memberId===id)accIssued22=null
+}
+function remember30(r){
+ const a=r.account,id=a.memberId;drop30(id);
+ if(!r.temporaryPassword||!a.issuance30||a.status!=='pending')return;
+ const item={ref:a.issuance30,code:r.temporaryPassword,until:Date.now()+ttl30};
+ item.timer=setTimeout(()=>{
+  if(batch30.get(id)!==item)return;
+  drop30(id);
+  if(accMode22==='admin'&&$('#accExcel30')){
+   if(!accIssued22)$('.acc22-issued')?.remove();
+   const n=$('#batchSize30');if(n)n.textContent=String(accAccounts22.filter(x=>current30(x)).length);
+   accSetMsg22('Đã xóa một mật khẩu tạm khỏi bộ nhớ sau 15 phút.')
+  }
+ },ttl30);
+ batch30.set(id,item)
+}
+function current30(a){
+ const item=batch30.get(a.memberId);
+ return item&&item.ref===a.issuance30&&item.until>Date.now()&&a.status==='pending'&&!a.guest&&!a.inactive?item.code:''
+}
+const labelIssue30=a=>a.issueType30==='first'?'Cấp lần đầu':a.issueType30==='reissue'?'Cấp lại':a.issued30?'Đã cấp trước đây':'Chưa cấp';
+function accountRows30(list,include){
+ const rows=[['Họ tên','Tên đăng nhập','Lần cấp gần nhất','Trạng thái','Thời điểm cấp (VN)','Mật khẩu tạm','Ghi chú']];
+ for(const a of list.filter(x=>!x.guest).sort((a,b)=>a.name.localeCompare(b.name,'vi'))){
+  const code=include?current30(a):'';
+  rows.push([a.name,a.issued30?a.username:'',labelIssue30(a),a.status==='active'?'Đã đổi mật khẩu':ACC22_STATUS[a.status]||a.status,
+   a.issuedAt30?new Date(a.issuedAt30).toLocaleString('vi-VN',{timeZone:'Asia/Ho_Chi_Minh'}):'',code,
+   code?'Chỉ gửi riêng cho người nhận':a.status==='pending'?'Không kèm mật khẩu tạm':''])
+ }
+ return rows
+}
+async function excel30(){
+ if(accMode22!=='admin'||!ui.adm&&!accLocal22())return;
+ const include=$('#withTemp30').checked;
+ if(include&&!confirm('File Excel sẽ chứa mật khẩu tạm vừa cấp. Chỉ lưu trên thiết bị riêng, không gửi file vào nhóm và xóa sau khi bàn giao. Tiếp tục?'))return;
+ const seq=++accRequest22;accBusy22(true);accSetMsg22('Đang đối chiếu trạng thái…');
+ try{
+  const r=await accAPI22({action:'list'},true);
+  if(seq!==accRequest22||accMode22!=='admin'||!ui.adm&&!accLocal22())return;
+  accAccounts22=r.accounts;
+  for(const id of batch30.keys())if(!r.accounts.some(a=>a.memberId===id&&current30(a)))drop30(id);
+  const rows=accountRows30(r.accounts,include),n=rows.slice(1).filter(x=>x[5]).length;
+  dlFile((accLocal22()?'DEMO-':'')+'5AM-tai-khoan-'+today()+'.xlsx',mkXlsx([{name:'Tài khoản',rows}]));
+  accAdminMarkup22();accSetMsg22('Đã tạo file cho '+(rows.length-1)+' thành viên, gồm '+n+' mật khẩu tạm.')
+ }catch(e){if(seq===accRequest22)accSetMsg22(e.message)}finally{if(seq===accRequest22)accBusy22(false)}
+}
+function text30(issue){
+ const a=issue.account;
+ return [S.team?.name||'5 A.M Pickleball Team','Tài khoản của '+a.name,accLocal22()?'DỮ LIỆU THỬ · Không dùng để đăng nhập thật':location.origin+location.pathname+'#member22','Tên đăng nhập: '+a.username,'Mật khẩu tạm: '+issue.temporaryPassword,'Vui lòng đổi mật khẩu ngay khi đăng nhập lần đầu (từ 12 ký tự). Giữ riêng thông tin này.'].join('\n')
+}
+function bindIssued30(issue){
+ const box=$('#msg30'),note=$('#copyNote30');
+ const select=()=>{box.focus();box.select();box.setSelectionRange(0,box.value.length)};
+ box.onclick=select;
+ $('#accHide22').onclick=()=>{accIssued22=null;accAdminMarkup22()};
+ $('#accCopy22').onclick=async()=>{
+  if(!current30(issue.account)){note.textContent='Đã hết thời gian sao chép.';return}
+  try{await navigator.clipboard.writeText(box.value)}
+  catch{select();let ok=false;try{ok=document.execCommand('copy')}catch{}
+   if(!ok){note.textContent='Đã chọn nội dung. Nhấn giữ vùng chữ và chọn Sao chép.';return}}
+  note.textContent='Đã sao chép. Mở Zalo, chọn đúng người rồi nhấn giữ và Dán.'
+ };
+ const share=$('#share30');
+ if(share)share.onclick=async()=>{
+  if(!current30(issue.account))return;
+  try{await navigator.share({text:box.value})}catch(e){if(e.name!=='AbortError')note.textContent='Hãy dùng nút Sao chép để gửi qua Zalo.'}
+ }
+}
+
 function accAdminMarkup22(){
  const L=accAccounts22,filter=search20(accSearch22||''),rows=L.filter(x=>!filter||search20(x.name+' '+x.username).includes(filter)).sort((a,b)=>a.name.localeCompare(b.name,'vi'));
  const active=L.filter(x=>x.status==='active').length,pending=L.filter(x=>x.status==='pending').length;
- const issue=accIssued22;
- accShell22('Tài khoản thành viên',`<p class="mute">Mỗi tài khoản gắn với ID hồ sơ hiện có, kể cả khi đổi tên. Chỉ Admin cấp, khóa hoặc cấp lại.</p><div class="acc22-stats"><div><b>${L.filter(x=>x.status==='none').length}</b>Chưa cấp</div><div><b>${pending}</b>Chờ đổi mật khẩu</div><div><b>${active}</b>Đang hoạt động</div></div>${issue?`<div class="card acc22-issued"><h3>Thông tin cấp cho ${esc(issue.account.name)}</h3><p>Mã đăng nhập: <b>${esc(issue.account.username)}</b></p><p>Mật khẩu tạm: <b class="acc22-secret">${esc(issue.temporaryPassword)}</b></p><small>${accLocal22()?'Mã thử cố định, chỉ dùng tại đây.':'Chỉ hiển thị một lần. Hết hạn sau 7 ngày; yêu cầu đổi mật khẩu lần đầu. Gửi riêng cho đúng người.'}</small><div class="ops-actions"><button class="b" id="accCopy22">Sao chép thông tin</button><button class="b alt" id="accHide22">Đã gửi · ẩn mật khẩu</button></div></div>`:''}<div class="ops-actions"><button class="b alt" id="accRefresh22">Tải lại</button><button class="b alt" id="accTry22">${accLocal22()?'Mô phỏng đăng nhập':'Link đăng nhập chung'}</button></div><label for="accSearch22">Tìm thành viên</label><input id="accSearch22" placeholder="Tên hoặc mã đăng nhập" value="${esc(accSearch22)}"><div class="acc22-roster">${rows.length?rows.map(x=>`<div class="rsvp-row"><div><b>${esc(x.name)}</b><small class="mute" style="display:block">${esc(x.username)} · ${esc(ACC22_STATUS[x.status]||x.status)}</small></div><div class="rsvp-row-actions">${x.status!=='inactive'?'<button class="b alt" data-ac22="issue" data-id="'+esc(x.memberId)+'">'+(x.status==='none'?'Cấp tài khoản':'Cấp lại')+'</button>':''}${!['none','locked','inactive','reissue'].includes(x.status)?'<button class="b alt" data-ac22="lock" data-id="'+esc(x.memberId)+'">Khóa</button>':''}</div></div>`).join(''):'<p class="mute">Không có thành viên phù hợp.</p>'}</div>`);
+ const issue=accIssued22&&current30(accIssued22.account)?accIssued22:null;
+ accShell22('Tài khoản thành viên',`<p class="mute">Mỗi tài khoản gắn với ID hồ sơ hiện có, kể cả khi đổi tên. Chỉ Admin cấp, khóa hoặc cấp lại.</p><div class="acc22-stats"><div><b>${L.filter(x=>x.status==='none').length}</b>Chưa cấp</div><div><b>${pending}</b>Chờ đổi mật khẩu</div><div><b>${active}</b>Đang hoạt động</div></div>${issue?`<div class="card acc22-issued"><h3>${labelIssue30(issue.account)} · ${esc(issue.account.name)}</h3>
+ <small>${accLocal22()?'Mã thử cố định.':'Mật khẩu tạm có hạn 7 ngày. Chỉ gửi riêng cho đúng người.'}</small>
+ <textarea id="msg30" readonly spellcheck="false" aria-label="Tin nhắn tài khoản" rows="7" style="width:100%;font:inherit;font-size:16px;padding:10px;border:1px solid #aab5ce;border-radius:9px;user-select:text;-webkit-user-select:text">${esc(text30(issue))}</textarea>
+ <div class="ops-actions"><button class="b lime" id="accCopy22">Sao chép để gửi Zalo</button>${navigator.share?'<button class="b" id="share30">Chia sẻ…</button>':''}<button class="b alt" id="accHide22">Ẩn tin nhắn</button><small id="copyNote30" role="status"></small></div></div>`:''}<div class="ops-actions"><button class="b alt" id="accRefresh22">Tải lại</button><button class="b alt" id="accTry22">${accLocal22()?'Mô phỏng đăng nhập':'Link đăng nhập chung'}</button></div><label for="accSearch22">Tìm thành viên</label><input id="accSearch22" placeholder="Tên hoặc mã đăng nhập" value="${esc(accSearch22)}"><div class="acc22-roster">${rows.length?rows.map(x=>`<div class="rsvp-row"><div><b>${esc(x.name)}</b><small class="mute" style="display:block">${esc(x.username)} · ${esc(ACC22_STATUS[x.status]||x.status)+(x.issued30?' · '+labelIssue30(x):'')}</small></div><div class="rsvp-row-actions">${x.status!=='inactive'?'<button class="b alt" data-ac22="issue" data-id="'+esc(x.memberId)+'">'+(x.status==='none'?'Cấp tài khoản':'Cấp lại')+'</button>':''}${!['none','locked','inactive','reissue'].includes(x.status)?'<button class="b alt" data-ac22="lock" data-id="'+esc(x.memberId)+'">Khóa</button>':''}</div></div>`).join(''):'<p class="mute">Không có thành viên phù hợp.</p>'}</div>
+ <div class="card mt"><h3>Xuất tài khoản thành viên</h3><p class="mute">Xuất toàn bộ thành viên, trừ khách mời. Mật khẩu tạm chỉ giữ trong cửa sổ này tối đa 15 phút sau khi cấp, kể cả khi ẩn tin nhắn. Đóng cửa sổ sẽ xóa các mã này khỏi bộ nhớ. Không xuất mật khẩu đã tự đổi.</p>
+ <label style="display:block"><input id="withTemp30" style="width:auto" type="checkbox">Kèm mật khẩu tạm vừa cấp (<span id="batchSize30">${L.filter(x=>current30(x)).length}</span>)</label>
+ <div class="ops-actions"><button class="b lime" id="accExcel30">Xuất Excel tài khoản (.xlsx)</button>${batch30.size?'<button class="b alt" id="forget30">Xóa mã khỏi bộ nhớ</button>':''}</div></div>`);
+ $('#accExcel30').onclick=excel30;
+ if($('#forget30'))$('#forget30').onclick=()=>{clearBatch30();accAdminMarkup22()};
  $('#accSearch22').oninput=e=>{const pos=e.target.selectionStart;accSearch22=e.target.value;accAdminMarkup22();const input=$('#accSearch22');input.focus();input.setSelectionRange(pos,pos)};$('#accRefresh22').onclick=()=>accAdmin22();
  $('#accTry22').onclick=()=>{if(accLocal22())memberOpen22();else copy22(location.origin+location.pathname+'#member22')};
- if(issue){$('#accHide22').onclick=()=>{accIssued22=null;accAdminMarkup22()};$('#accCopy22').onclick=()=>copy22('5 A.M Pickleball Team — tài khoản cá nhân của '+issue.account.name+'\nMã đăng nhập: '+issue.account.username+'\nMật khẩu tạm: '+issue.temporaryPassword+(accLocal22()?'\nChỉ là dữ liệu thử.':'\nMở '+location.origin+location.pathname+'#member22\nĐăng nhập bằng mật khẩu tạm, sau đó nhập mật khẩu mới từ 12 ký tự vào cả hai ô. Giữ riêng thông tin đăng nhập.'))}
+ if(issue)bindIssued30(issue);
  $('.acc22-roster').onclick=async ev=>{const b=ev.target.closest('[data-ac22]');if(!b)return;const action=b.dataset.ac22,id=b.dataset.id,x=L.find(y=>y.memberId===id);if(!x||!ui.adm&&!accLocal22())return;if(action==='issue'&&x.status!=='none'&&!confirm('Cấp lại sẽ vô hiệu mật khẩu và phiên cũ. Tiếp tục?'))return;if(action==='lock'&&!confirm('Khóa tài khoản này, đăng xuất tất cả thiết bị?'))return;
-  const seq=++accRequest22;accBusy22(true);accSetMsg22('Đang xử lý…');try{const r=await accAPI22({action,memberId:id},true);if(seq!==accRequest22)return;accAccounts22=L.map(y=>y.memberId===id?r.account:y);accIssued22=r.temporaryPassword?r:null;accAdminMarkup22()}catch(e){if(seq===accRequest22){accBusy22(false);accSetMsg22(e.message)}}};
+  const seq=++accRequest22;accBusy22(true);accSetMsg22('Đang xử lý…');try{const r=await accAPI22({action,memberId:id},true);if(seq!==accRequest22||accMode22!=='admin')return;accAccounts22=L.map(y=>y.memberId===id?r.account:y);remember30(r);accIssued22=r.temporaryPassword?r:null;accAdminMarkup22();$('.acc22-issued')?.scrollIntoView?.({block:'start'})}catch(e){if(seq===accRequest22){accBusy22(false);accSetMsg22(e.message)}}};
 }
 async function accAdmin22(){
- if(!ui.adm&&!accLocal22())return;accMode22='admin';accIssued22=null;const seq=++accRequest22;accShell22('Tài khoản thành viên','<p class="mute">Đang tải danh sách thành viên…</p>');
- try{const r=await accAPI22({action:'list'},true);if(seq!==accRequest22)return;accAccounts22=r.accounts;accAdminMarkup22()}catch(e){if(seq===accRequest22)accSetMsg22(e.message)}
+ if(!ui.adm&&!accLocal22())return;if(accMode22!=='admin')clearBatch30();accMode22='admin';accIssued22=null;const seq=++accRequest22;accShell22('Tài khoản thành viên','<p class="mute">Đang tải danh sách thành viên…</p>');
+ try{const r=await accAPI22({action:'list'},true);if(seq!==accRequest22)return;accAccounts22=r.accounts;for(const id of batch30.keys())if(!r.accounts.some(a=>a.memberId===id&&current30(a)))drop30(id);accAdminMarkup22()}catch(e){if(seq===accRequest22)accSetMsg22(e.message)}
 }
 function memberLogin22(msg=''){if(inTeam26())closeTeam26();mName25='';mTeam25='';
  accMode22='member';accShell22('Đăng nhập thành viên',`<p>Dùng tài khoản riêng do Admin cấp. Tên Zalo không cần trùng tên trong Team.</p><form class="acc22-form" id="memLogin22"><label>Mã đăng nhập<input id="memUser22" required autocomplete="username" placeholder="${accLocal22()?'THU-m1':'TV-…'}"></label><label>Mật khẩu<input type="password" id="memPass22" required autocomplete="current-password" maxlength="128"></label><button type="submit" class="b lime">Đăng nhập</button></form><p class="mute">${accLocal22()?'Tài khoản thử được cấp từ nút Tài khoản thành viên. Mật khẩu tạm thử: DEMO-MATKHAU. Sau đổi: DEMO-DA-DOI.':'Chưa có hoặc quên mật khẩu? Liên hệ Admin cấp lại.'}</p>`);
@@ -3151,7 +3892,327 @@ function memberChange22(required=false,name='',verifiedCurrent=null){
  };
 }
 // v2.26. Member pages only consume member API views, including in the local demo.
-const tabs25={home:'Lịch của tôi',calendar:'Lịch Team',challenge:'Thách đấu',past:'Lịch sử',profile:'Cá nhân'};
+// Personal views consume the same member snapshot as the Team screens.
+const sports29={mini:'Mini Game',giai:'Giải đấu',bet:'Thách đấu'};
+const hasId29=(ids,id)=>(ids||[]).some(i=>String(i)===String(id));
+const label29=k=>sports29[k]||kinds25[k]||'Hoạt động';
+const matchDate29=x=>x.date?fmt(x.date):'Chưa có ngày';
+const stats29=rows=>{const n=rows.length,w=rows.filter(x=>x.win).length;return {n,w,l:n-w,p:pct(w,n)}};
+let focus29='all',span29=0,limit29=12;
+function slot30(e,r,k){
+ const m=r.matches[k],valid=x=>!!x.ct&&Number.isFinite(x.at);
+ if(!valid(m)&&!valid(r))return null;
+ const g=gv(e,r,k),minute=t0Of(e)+g.at;
+ if(!Number.isFinite(minute)||!Number.isFinite(g.du)||g.du<=0)return null;
+ const shift=Math.floor(minute/1440);
+ return {date:shift?addDays20(e.date,shift):e.date,at:minute-shift*1440,duration:g.du,ct:g.ct,start:hmS(minute),end:hmS(minute+g.du)+(Math.floor((minute+g.du)/1440)>shift?' (+1 ngày)':''),fixed:!!e.slock&&!!e.t0}
+}
+// All cutoffs use the scheduled start and duration in Viet Nam, independent of the device timezone.
+let courtNow31=()=>Date.now(),courtTimer31=null,choice31='';
+function plan31(timeline){
+ const entries=timeline.map(x=>{
+  const from=Date.parse(x.date+'T00:00:00+07:00')+x.at*60000;
+  return {...x,from,to:from+x.duration*60000}
+ }).filter(x=>Number.isFinite(x.from)&&x.to>x.from).sort((a,b)=>a.from-b.from);
+ let last=null;
+ const prior=new Map();
+ for(const x of entries){
+  const p=prior.get(x.key);
+  if(p){
+   x.gap=(x.from-p.to)/60000;
+   if(String(x.ct)!==String(p.ct))x.previous=p.ct
+  }
+  prior.set(x.key,x);
+  if(last&&last.to>x.from)x.conflict=last.conflict=true;
+  if(!last||x.to>last.to)last=x
+ }
+ return entries
+}
+function focus31(list,now){
+ const pending=list.filter(x=>!x.score&&x.to>now);
+ return {current:pending.find(x=>x.from<=now),next:pending.find(x=>x.from>now)}
+}
+function until31(ms){
+ const s=Math.max(0,Math.ceil(ms/1000)),pad=x=>String(x).padStart(2,'0');
+ if(s>=86400)return Math.floor(s/86400)+' ngày '+Math.floor(s%86400/3600)+' giờ';
+ if(s>=3600)return Math.floor(s/3600)+' giờ '+pad(Math.floor(s%3600/60))+' phút';
+ return Math.floor(s/60)+' phút '+pad(s%60)+' giây'
+}
+function transfer31(x){
+ const parts=[];
+ if(x.conflict)parts.push('Trùng giờ · Kiểm tra với Chủ kèo');
+ if(x.previous!=null)parts.push('Đổi sân '+x.previous+' → '+x.ct);
+ if(x.gap>=0&&!x.conflict)parts.push(x.gap?'Nghỉ '+x.gap+' phút':'Đánh liền trận');
+ return parts.length?'<div class="transfer31'+(x.conflict?' warn31':'')+'">'+parts.map(p=>'<span>'+esc(p)+'</span>').join('')+'</div>':''
+}
+const eventLink31=x=>'<button class="event31" data-cup31="'+esc(x.id)+'" data-sport31="'+esc(x.kind)+'">'+esc(x.name)+' <span aria-hidden="true">›</span></button>';
+function spotlight31(list,now){
+ const {current,next}=focus31(list,now),x=next||current;
+ if(!x)return '<div class="empty25">'+(list.length?(list.some(x=>!x.score)?'Đã qua giờ thi đấu theo lịch. Bấm Tải lại để xem kết quả.':'Đã có kết quả tất cả các trận trong lịch này.'):'Chưa có trận được xếp giờ và sân cho bạn.')+'</div>';
+ const label=next?'Trận tiếp theo':'Đến giờ thi đấu';
+ const time=next?'Còn '+until31(x.from-now):'Theo lịch';
+ return `<article class="spot31">
+ <div class="line31"><strong>${label}</strong><span class="count31" role="timer">${time}</span></div>
+ <div class="main31"><div class="court31">Sân<b>${esc(x.ct)}</b></div>
+ <div><div class="kick31">${esc(x.start)} <span>– ${esc(x.end)}</span></div>
+ <div class="stage31">${esc(x.round)}</div><div class="stage31">${x.date===today()?'Hôm nay':esc(matchDate29(x))} · ${x.fixed?'Đã chốt lịch':'Dự kiến'}</div></div></div>
+ ${eventLink31(x)}<div class="place31">${esc([x.place,x.format].filter(Boolean).join(' · '))}</div>
+ <div class="sides31">${x.partner?'<div><span>Cùng</span><b>'+esc(x.partner)+'</b></div>':''}${x.rival?'<div><span>Gặp</span><b>'+esc(x.rival)+'</b></div>':esc(x.detail||'Chờ xếp đối thủ')}</div>
+ ${transfer31(x)}
+ ${current&&next?'<div class="live31">Đến giờ theo lịch · Sân '+esc(current.ct)+' · '+esc(current.start)+' – '+esc(current.end)+'</div>':''}
+ </article>`
+}
+function timeRows30(items,now,history=false){
+ const {current,next}=history?{}:focus31(items,now);
+ const groups=new Map();
+ for(const x of items){
+  const k=x.date+'|'+x.key;
+  if(!groups.has(k))groups.set(k,[]);
+  groups.get(k).push(x)
+ }
+ let last='';
+ return [...groups.values()].map(rows=>{
+  const e=rows[0],day=e.date===last?'':'<h3 class="day30">'+(e.date===today()?'Hôm nay · ':'')+esc(matchDate29(e))+'</h3>';
+  last=e.date;
+  const heading=groups.size>1||history||!(next||current)?eventLink31(e):'<b>Lịch theo vòng</b>';
+  const progress=rows.filter(x=>x.score).length;
+  return day+'<section class="group31"><div class="heading31">'+heading+'<small>'+progress+'/'+rows.length+' có kết quả</small></div>'+rows.map(x=>{
+   const tag=x.score|| (history||x.to<=now?'Chờ kết quả':x.from<=now?'Đến giờ':x===next?'Tiếp theo':x.fixed?'Đã chốt':'Dự kiến');
+   return `<article class="slot30 ${x.score?'done31':x===next||x===current?'selected31':''}">
+   <div class="when31"><strong>${esc(x.start)}</strong><small>${esc(x.end)}</small><b>Sân ${esc(x.ct)}</b></div>
+   <div><div class="line31"><strong>${esc(x.round.replace(/^Vòng bảng · Vòng /,'Vòng '))}</strong><span class="tag31">${esc(tag)}</span></div>
+   <div class="detail31">${esc(x.detail||'Chờ xếp đối thủ')}</div>
+   ${!history&&!x.score&&x.to>now?transfer31(x):''}</div></article>`
+  }).join('')+'</section>'
+ }).join('')
+}
+function next30(model){
+ const list=plan31(model.timeline.filter(x=>x.active));
+ return '<section class="section29"><div class="head29"><h3>Lịch thi đấu của tôi</h3><button class="link25" data-move29="schedule">Xem lịch theo sân ›</button></div><div id="spot31">'+spotlight31(list,courtNow31())+'</div></section>'
+}
+function timeline30(model){
+ const active=plan31(model.timeline.filter(x=>x.active)),past=plan31(model.timeline.filter(x=>!x.active)).sort((a,b)=>b.date.localeCompare(a.date)||a.at-b.at);
+ const waiting=model.schedule.filter(x=>x.kind!=='bet'&&!active.some(t=>t.key===x.key));
+ const events=[...new Map(active.map(x=>[x.key,x])).values()];
+ if(!events.some(x=>x.key===choice31)||events.length<2)choice31='';
+ const list=active.filter(x=>!choice31||x.key===choice31),now=courtNow31();
+ return `<section class="section29" id="agenda31">
+ ${events.length>1?'<select id="byEvent30" aria-label="Lọc theo sự kiện"><option value="">Tất cả sự kiện</option>'+events.map(x=>'<option value="'+esc(x.key)+'" '+(x.key===choice31?'selected':'')+'>'+esc(x.name)+' · '+esc(matchDate29(x))+'</option>').join('')+'</select>':''}
+ <div id="spot31">${spotlight31(list,now)}</div><div id="timeline30">${timeRows30(list,now)}</div>
+ <div id="extra31" ${choice31?'hidden':''}>${waiting.length?'<h4>Hoạt động chưa có lịch sân cá nhân</h4><div class="agendaGrid29">'+waiting.map(scheduleCard29).join('')+'</div>':''}
+ ${past.length?'<details class="panel29 mt"><summary>Lịch các sự kiện đã kết thúc ('+past.length+' trận)</summary>'+timeRows30(past,now,true)+'</details>':''}</div></section>`
+}
+function stopCourt31(){clearTimeout(courtTimer31);courtTimer31=null}
+function bindCourt31(model){
+ stopCourt31();
+ const spot=$('#spot31');
+ if(!spot?.isConnected)return;
+ const filter=$('#byEvent30'),grid=$('#timeline30'),extra=$('#extra31');
+ const all=plan31(model.timeline.filter(x=>x.active));
+ let list=all,until=0,lastDay='',seen=0;
+ const tick=()=>{
+  stopCourt31();
+  if(!spot.isConnected)return;
+  const now=courtNow31(),day=vnDate(new Date(now));
+  if(now>=until||lastDay!==day||now<seen){
+   lastDay=day;
+   spot.innerHTML=spotlight31(list,now);
+   if(grid)grid.innerHTML=timeRows30(list,now);
+   until=list.reduce((t,x)=>x.score?t:Math.min(t,x.from>now?x.from:Infinity,x.to>now?x.to:Infinity),Infinity)
+  }
+  seen=now;
+  const timer=spot.querySelector('.count31');
+  const next=list.find(x=>!x.score&&x.from>now);
+  if(timer&&next)timer.textContent='Còn '+until31(next.from-now);
+  if(Number.isFinite(until))courtTimer31=setTimeout(tick,Math.max(40,1000-now%1000))
+ };
+ const update=()=>{
+  list=filter?.value?all.filter(x=>x.key===filter.value):all;
+  if(extra)extra.hidden=!!filter?.value;
+  until=0;tick()
+ };
+ if(filter)filter.onchange=()=>{choice31=filter.value;update()};
+ const root=$('#agenda31')||spot;
+ root.addEventListener('click',ev=>{
+  const link=ev.target.closest('[data-cup31]');
+  if(link)teamJump29(link.dataset.sport31,link.dataset.cup31)
+ });
+ update()
+}
+
+function model29(j){
+ const state=j.teamView?.state,id=String(j.member.id);
+ if(!state?.members?.some(m=>String(m.id)===id))return null;
+ const prior=S;
+ try{
+  S=state;
+  const R=calc(),M=MM(),me=R[id],byRef=new Map(me.h.map(h=>[h.ref,h]));
+  const reg=new Map((j.teamView.registrations||[]).map(x=>[String(x.id),x.registration]));
+  const played=[],schedule=[],timeline=[],day=today(),nameOf=ids=>(ids||[]).filter(Boolean).map(i=>M[i]?.name||'Chưa xác định').join(' & ');
+  const who=(a,b)=>[a.length?'Cùng '+nameOf(a):'',b.length?'gặp '+nameOf(b):''].filter(Boolean).join(' · ').replace(/^gặp/,'Gặp');
+  for(const e of S.events){
+   if(!['giai','mini','tap'].includes(e.kind))continue;
+   const rsvp=reg.get(String(e.id)),live=e.status==='live',up=e.status==='upcoming',rows=[],pending=[];
+   const teamIndex=(e.teams||[]).findIndex(t=>hasId29(t.players,id));
+   const roster=hasId29(e.players,id)||teamIndex>=0||hasId29(e.att,id);
+   const entry={key:'e'+e.id,id:e.id,kind:e.kind,name:e.name,date:e.date,session:e.session,t0:e.t0,t1:e.t1,place:e.place,live};
+   for(const [i,r] of (e.rounds||[]).entries()){
+    if(isDead(e,r))continue;
+    for(const [k,m] of (r.matches||[]).entries()){
+     if(!actM(r,m))continue;
+     const h=byRef.get(m),a=hasId29(m.pairA,id),b=hasId29(m.pairB,id),whole=TG.includes(m.fmt)&&teamIndex>=0&&r.tie?.includes(teamIndex);
+     const round='Vòng '+(r.n||i+1)+(r.matches.length>1?' · Trận '+(k+1):'');
+     const db=m.fmt==='db',left=db?m.oa:m.pairA,right=db?m.ob:m.pairB;
+     const sideA=hasId29(left,id),sideB=hasId29(right,id);
+     const slot=(sideA||sideB||whole)&&e.date?slot30(e,r,k):null;
+     if(slot){
+      const mySide=whole?r.tie[0]===teamIndex:sideA;
+      const detail=whole?r.tie.map(t=>e.teams[t]?.name).join(' gặp '):who((mySide?left:right||[]).filter(x=>x&&String(x)!==id),(mySide?right:left)||[]);
+      const score=mdone(m)?(mySide?m.sa+'–'+m.sb:m.sb+'–'+m.sa):'';
+      const partner=whole?'':nameOf((mySide?left:right||[]).filter(x=>x&&String(x)!==id));
+      const rival=whole?'':nameOf((mySide?right:left)||[]);
+      timeline.push({...entry,...slot,partner,rival,active:live||up&&slot.date>=day,round:(r.stage?(r.stage==='group'&&e.groups>1&&r.grp!=null?'Bảng '+String.fromCharCode(65+r.grp):(STG[stg(r)]||stg(r))+(r.ser?' '+r.ser:''))+' · ':'')+round,detail,format:FM[m.fmt]||'',score})
+     }
+     if(h&&integerScore(+h.a,+h.b)&&!blank(h.a)&&!blank(h.b)){
+      if(e.kind!=='tap')rows.push({...entry,round,format:h.txt?'team':h.dbl?'doi':'don',with:h.with,op:h.op,detail:h.txt||who(h.with,h.op),a:+h.a,b:+h.b,win:+h.a>+h.b,delta:h.d});
+     }else if((live||up)&&(a||b||whole)){
+      const partners=(a?m.pairA:m.pairB||[]).filter(x=>x&&String(x)!==id),opponents=(a?m.pairB:m.pairA||[]).filter(Boolean);
+      let text=whole?FM[m.fmt]+' · '+r.tie.map(t=>e.teams[t]?.name).join(' gặp '):who(partners,opponents);
+      if(slot)text+=' · Sân '+slot.ct+' · '+slot.start
+      pending.push(round+(text?' · '+text:''))
+     }
+    }
+   }
+   if(rows.length){
+    if(e.status==='done'){
+     const final=teamIndex>=0?teamFinal(e)?.find(x=>x.i===teamIndex):null;
+     if(final)entry.rank='Hạng '+final.p+(e.pairMode?' · Cặp/VĐV':' · Đội');
+     else if(!e.teams&&e.players?.length&&e.rounds.every(r=>r.matches.every(mdone))){
+      const ranking=rank(e,R).filter(x=>x.p),pos=ranking.find(x=>x.i===id);
+      if(pos)entry.rank=(ranking.filter(x=>x.w===pos.w&&x.df===pos.df).length>1?'Đồng hạng ':'Hạng cá nhân ')+(1+ranking.findIndex(x=>x.w===pos.w&&x.df===pos.df))+'/'+ranking.length
+     }
+    }
+    rows.forEach(x=>{x.rank=entry.rank;played.push(x)})
+   }
+   const status=rsvp?.finalRoster||rsvp?.status;
+   if((live||up&&e.date>=day)&&(roster||rows.length||pending.length||['confirmed','included'].includes(status)||up&&status==='waiting')&&status!=='excluded'){
+    const stateLabel=roster||pending.length||status==='included'?(e.kind==='tap'?'Có tên trong lịch':'Đã xếp đội hình'):status==='waiting'?'Chờ #'+(rsvp.position||'–'):'Có chỗ';
+    const rec=stats29(rows);
+    schedule.push({...entry,stateLabel,pending,sub:rec.n?rec.w+' thắng · '+rec.l+' thua':live?(e.kind==='tap'?(hasId29(e.att,id)?'Đã điểm danh':'Chưa điểm danh'):stateLabel):'',progress:rec.n})
+   }
+  }
+  for(const b of S.bets||[]){
+   const side=hasId29(b.a,id);
+   if(!side&&!hasId29(b.b,id))continue;
+   const own=(side?b.a:b.b)||[],op=(side?b.b:b.a)||[],withMe=own.filter(x=>String(x)!==id);
+   const entry={key:'b'+b.id,id:b.id,kind:'bet',date:b.date,session:b.challengeSession24,name:BT[b.type]||'Thách đấu',format:b.type,with:withMe,op,detail:who(withMe,op),place:b.note||''};
+   if(bRes(b)){
+    const a=Number(side?b.sa:b.sb),c=Number(side?b.sb:b.sa);
+    played.push({...entry,round:b.type==='mlp'?'Kết quả đội':'Thách đấu',win:a>c,a,b:c})
+   }else if(!b.date||b.date>=day){
+    const live=!!(b.g||[]).some(g=>g?.some(x=>!blank(x)))||!blank(b.sa)||!blank(b.sb);
+    schedule.push({...entry,stateLabel:b.date?'Đã có kèo':'Chờ chốt ngày',live,pending:[entry.detail]})
+   }
+  }
+  for(const req of j.waiting29||[])if(req.status==='waiting'&&req.date>=day){
+   schedule.push({key:'q'+req.id,kind:'bet',request:true,name:BT[req.type],date:req.date,session:req.session,stateLabel:'Chờ ráp cặp',sub:chCount28(req.progress),pending:[]})
+  }
+  schedule.sort((a,b)=>Number(!!b.live)-Number(!!a.live)||Number(!a.date)-Number(!b.date)||chronological20(a,b));
+  played.reverse().sort((a,b)=>String(b.date||'').localeCompare(String(a.date||''))||(SO[b.session]||0)-(SO[a.session]||0));
+  timeline.sort((a,b)=>a.date.localeCompare(b.date)||a.at-b.at||String(a.ct).localeCompare(String(b.ct),'vi',{numeric:true}));
+  return {played,schedule,timeline,me,names:Object.fromEntries(S.members.map(m=>[String(m.id),m.name]))}
+ }finally{S=prior}
+}
+function teamJump29(tab,id=null,month=''){
+ if(accLocal22())return;
+ const key=teamTabs26.some(([k])=>k===tab)?tab:'tong';
+ nextTab26=key;
+ if(inTeam26()){ui.tab=key;ui.ev=null;ui.draft=null;ui.mem=null;ui.err=''}
+ if(id!=null)accEvent22=String(id);else accEvent22=null;
+ if(month&&/^\d{4}-\d{2}$/.test(month))monthJump29=month;
+ mView25='team';memberPath25();return memberHome22()
+}
+let monthJump29='';
+function scheduleCard29(x){
+ const meta=[matchDate29(x),x.session||x.t0?timeLabel20(x):'',x.place].filter(Boolean).join(' · ');
+ const data=x.request?'data-move29="challenge"':x.kind==='bet'?'data-team29="do" data-month29="'+esc(x.date?.slice(0,7))+'"':'data-team29="'+esc(x.kind)+'" data-event29="'+esc(x.id)+'"';
+ return `<article class="agenda29 ${x.live?'now29':''}"><div class="head29"><span class="flag29">${x.live?'Đang diễn ra':esc(x.stateLabel)}</span><small>${esc(label29(x.kind))}</small></div>
+ <button class="title29" ${data}>${esc(x.name)} <span aria-hidden="true">›</span></button><div class="meta29">${esc(meta)}</div>
+ ${x.sub?'<b class="mini29">'+esc(x.sub)+'</b>':''}
+ ${x.pending.length?'<div class="next29">'+(x.kind==='bet'?'':'<small>Trận chưa có kết quả</small>')+esc(x.pending[0])+'</div>':''}
+ ${x.pending.length>1?'<details><summary>Xem '+(x.pending.length-1)+' trận tiếp theo</summary>'+x.pending.slice(1).map(t=>'<p>'+esc(t)+'</p>').join('')+'</details>':''}</article>`
+}
+function agenda29(model){
+ const output=(items,empty)=>items.length?'<div class="agendaGrid29">'+items.slice(0,4).map(scheduleCard29).join('')+'</div>'+(items.length>4?'<details class="extra29"><summary>Xem thêm '+(items.length-4)+' hoạt động</summary><div class="agendaGrid29">'+items.slice(4).map(scheduleCard29).join('')+'</div></details>':''):'<p class="meta29">'+empty+'</p>';
+ const live=model.schedule.filter(x=>x.live),soon=model.schedule.filter(x=>!x.live);
+ return `<section class="section29"><div class="head29"><h3>Lịch thi đấu và tập luyện của tôi</h3><button class="link25" data-move29="calendar">Lịch Team ›</button></div>${live.length?output(live):''}<h4>Sắp tới · ${soon.length}</h4>${output(soon,'Anh/chị chưa có lịch sắp tới. Mở Lịch Team để đăng ký.')}</section>`
+}
+function form29(rows){
+ return rows.length?'<div class="form29" aria-label="Mới nhất trước">'+rows.slice(0,10).map(x=>'<span class="'+(x.win?'won29':'lost29')+'" title="'+esc(x.name+' · '+x.a+'–'+x.b)+'">'+(x.win?'T':'B')+'</span>').join('')+'</div>':''
+}
+function totals29(rows){
+ const s=stats29(rows);
+ return '<div class="numbers29">'+[[s.n,'Trận / kèo'],[s.w,'Thắng'],[s.l,'Thua'],[s.p,'Tỷ lệ thắng']].map(([x,n])=>'<div><strong>'+x+'</strong><small>'+n+'</small></div>').join('')+'</div>'
+}
+function filters29(){
+ const choices=(k,opts,v)=>'<div class="choices29">'+Object.entries(opts).map(([key,name])=>'<button class="b alt" data-'+k+'="'+key+'" aria-pressed="'+(String(v)===key)+'">'+name+'</button>').join('')+'</div>';
+ return '<div class="filters29">'+choices('kind29',{all:'Tất cả',...sports29},focus29)+choices('days29',{'0':'Mọi thời điểm','30':'30 ngày','90':'90 ngày'},span29)+'</div>'
+}
+function results29(rows,short=false){
+ const groups=new Map();
+ for(const x of rows){if(!groups.has(x.key))groups.set(x.key,[]);groups.get(x.key).push(x)}
+ const cap=short?3:limit29;
+ if(!rows.length)return '<div class="empty25">Chưa có kết quả thi đấu trong mục này.</div>';
+ return [...groups.values()].slice(0,cap).map((rr,i)=>{
+  const x=rr[0],s=stats29(rr);
+  const jump=x.kind==='bet'?'data-team29="do" data-month29="'+esc(x.date?.slice(0,7))+'"':'data-team29="'+x.kind+'" data-event29="'+esc(x.id)+'"';
+  return `<details class="result29" ${i===0?'open':''}><summary><div><small>${esc(label29(x.kind))} · ${esc(matchDate29(x))}${x.live?' · Đang diễn ra':''}</small><b>${esc(x.name)}</b>${x.rank?'<span class="rank29">'+esc(x.rank)+'</span>':''}</div><strong>${s.w} thắng · ${s.l} thua</strong></summary>
+  ${rr.map(m=>`<div class="score29"><span class="${m.win?'won29':'lost29'}">${m.win?'Thắng':'Thua'}</span><div><small>${esc(m.round)}</small>${esc(m.detail)}</div><b>${m.a} – ${m.b}</b></div>`).join('')}
+  <button class="link25" ${jump}>${x.kind==='bet'?'Mở Thách đấu':'Xem chi tiết sự kiện'} ›</button></details>`
+ }).join('')+(groups.size>cap&&!short?'<button class="b alt" data-more29="1">Xem thêm kết quả</button>':'')
+}
+function analysis29(rows,model){
+ if(!rows.length)return '<div class="empty25">Chưa có kết quả để phân tích. Thử đổi bộ lọc.</div>';
+ const breakdown=(title,sets)=>'<section class="panel29"><h3>'+title+'</h3>'+sets.filter(([,l])=>l.length).map(([t,l])=>{
+  const s=stats29(l);
+  return '<div class="slice29"><div class="head29"><b>'+esc(t)+'</b><span>'+s.w+' thắng / '+s.n+' · <b>'+s.p+'</b></span></div><div class="track29"><i style="width:'+s.p+'"></i></div></div>'
+ }).join('')+'</section>';
+ const people=(key,title)=>{
+  const g=new Map();
+  for(const r of rows.filter(x=>x.format==='doi'))for(const id of r[key]||[]){
+   const k=String(id);if(!g.has(k))g.set(k,[]);g.get(k).push(r)
+  }
+  return g.size?breakdown(title,[...g].sort((a,b)=>b[1].length-a[1].length).slice(0,5).map(([i,l])=>[model.names[i]||'Thành viên',l])):''
+ };
+ let best=0,streak=0;for(const x of rows){streak=x.win?streak+1:0;best=Math.max(streak,best)}
+ const split=(keys,k)=>Object.entries(keys).map(([key,t])=>[t,rows.filter(x=>x[k]===key)]);
+ return `<section class="panel29"><div class="head29"><h3>Phong độ · ${Math.min(10,rows.length)} kết quả gần nhất</h3><b>Chuỗi thắng dài nhất · ${best}</b></div>${form29(rows)}<small>Mới nhất bên trái · T = thắng, B = thua</small></section>
+ <div class="analytics29">${breakdown('Theo hoạt động',split(sports29,'kind'))}${breakdown('Theo thể thức',split({don:'Đơn',doi:'Đôi',c12:'1 chấp 2',mlp:'Team MLP',team:'Đồng đội'},'format'))}${people('with','Đồng đội đánh đôi thường gặp')}${people('op','Đối thủ đánh đôi thường gặp')}</div>`
+}
+function compare29(played,day){
+ const n=span29||30,start=addDays20(day,1-n),prior=addDays20(start,-n);
+ const recent=stats29(played.filter(x=>x.date>=start&&x.date<=day)),earlier=stats29(played.filter(x=>x.date>=prior&&x.date<start));
+ if(!recent.n&&!earlier.n)return '';
+ const delta=recent.n&&earlier.n?Math.round((recent.w/recent.n-earlier.w/earlier.n)*1000)/10:null;
+ const trend=delta==null?'Chưa đủ kết quả ở cả hai kỳ để so sánh.':delta===0?'Tỷ lệ thắng không đổi khi làm tròn.':(delta>0?'Tăng ':'Giảm ')+Math.abs(delta).toLocaleString('vi-VN')+' điểm phần trăm so với kỳ trước.';
+ return `<section class="panel29 trend29"><h3>So sánh hai kỳ · ${n} ngày mỗi kỳ</h3><div class="pair29">${[[start,day,recent],[prior,addDays20(start,-1),earlier]].map(([a,b,r])=>'<div><small>'+fmt(a)+' – '+fmt(b)+'</small><b>'+(r.n?(r.w*100/r.n).toFixed(1).replace('.',',')+'%':'–')+'</b>'+r.w+' thắng / '+r.n+' trận</div>').join('')}</div><small>${trend}</small></section>`
+}
+function report29(j,model,view){
+ const t=today(),from=span29?addDays20(t,1-span29):'';
+ const rows=model.played.filter(x=>(focus29==='all'||focus29===x.kind)&&(!span29||x.date>=from&&x.date<=t));
+ const past=(j.history||[]).filter(x=>x.status==='done');
+ return filters29()+totals29(rows)+(view==='insights'?analysis29(rows,model)+compare29(model.played.filter(x=>focus29==='all'||focus29===x.kind),t):results29(rows))+
+ '<p class="meta29">Mỗi trận Mini Game và Giải đấu có kết quả hợp lệ được tính một lần. Mỗi kèo Thách đấu đã hoàn tất tính một lần, kể cả MLP. Tỷ số của bạn ở bên trái. Tập luyện và điểm danh được thống kê riêng.</p>'+
+ (view==='past'?'<details class="panel29"><summary>Lịch sử hoạt động gần đây · '+past.filter(x=>x.attended).length+' lần được điểm danh</summary>'+history25(past)+'</details>':'')
+}
+function dashboard29(j,model){
+ const m=model.me;
+ return '<div id="personalNotice33" aria-live="polite">'+notice33(j.invitationCount32,true)+'</div>'+next30(model)+agenda29(model)+`<div class="head29"><h3>Thành tích thi đấu</h3><button class="link25" data-move29="insights">Phong độ ›</button></div>`+
+ totals29(model.played)+`<div class="rating29"><span>Trình đơn <b>${m.s.toFixed(3)}</b></span><span>Trình đôi <b>${m.d.toFixed(3)}</b></span><small>Điểm hiện tại của Team</small></div>
+ <div class="head29"><h3>Kết quả gần nhất</h3><button class="link25" id="memPast25">Xem lịch sử ›</button></div>${results29(model.played,true)}`
+}
+
+const tabs25={home:'Của tôi',schedule:'Lịch thi đấu',calendar:'Lịch Team',challenge:'Kèo của tôi',past:'Thành tích',insights:'Phong độ',profile:'Tài khoản'};
 const kinds25={tap:'Tập luyện',mini:'Mini Game',giai:'Giải đấu'};
 let mView25='team',mFilter25='all',mTeam25='',mName25='';
 function memberPath25(){
@@ -3159,22 +4220,37 @@ function memberPath25(){
  const suffix=accEvent22?'#join22='+encodeURIComponent(accEvent22):'#member22'+(mView25==='team'?'':'/'+mView25);
  try{history.replaceState(null,'',location.pathname+location.search+suffix)}catch{}
 }
-function resetMember25(){
+function resetMember25(){view32='host';stopCourt31();choice31='';
+ monthJump29='';span29=0;focus29='all';limit29=12;
  mView25=accLocal22()?'home':'team';mFilter25='all';mTeam25='';mName25='';accEvent22=null
 }
+function modeLogout29(content){return content.includes('id="memLogout22"')?'':'<button class="b" id="memLogout22">Đăng xuất</button>'}
 function portal25(content,auth=false){
+ stopCourt31();
+ const compact=!auth&&['schedule','challenge'].includes(mView25);
+ const menu=compact?'<button id="menu31" class="b" aria-expanded="false"><svg width="16" height="16" viewBox="0 0 18 18" aria-hidden="true"><path d="M1 4h16M1 9h16M1 14h16" stroke="currentColor" stroke-width="2"/></svg>Menu</button>':'';
  accMode22='member';
  $('#modal').innerHTML='';
- const nav=auth?'':`<nav aria-label="Trang thành viên">${Object.entries(tabs25).map(([k,label])=>`<button id="${k==='challenge'?'chMember24':'mNav25_'+k}" ${mView25===k?'aria-current="page" class="on"':''}>${label}</button>`).join('')}</nav>`;
- $('#app').innerHTML=`<div class="portal25"><header class="hero"><div class="wrap"><div class="top"><img src="${LOGO}" alt=""><div><h1>${esc(mTeam25||'5 A.M Pickleball Team')}</h1><small>${esc(mName25||'Thành viên')}</small></div>${auth?'':(accLocal22()?'':'<button class="b return26" id="returnTeam26">Về Team</button>')+'<button class="b" id="memLogout22">Đăng xuất</button>'}</div>${nav}</div></header><main class="acc22">${accDemoLabel22()}${content}</main></div>`;
+ const full=!auth&&!accLocal22();
+ const teamNav=full?'<nav class="teamNav29" aria-label="Team">'+teamTabs26.map(([key,title])=>'<button id="top29_'+key+'" class="'+(mView25==='challenge'&&key==='do'?'on':'')+'">'+esc(title)+badge33(key)+'</button>').join('')+'</nav>':'';
+ const nav=auth?'':`<div class="sub29" role="group" aria-label="Trang thành viên">${Object.entries(tabs25).map(([k,label])=>`<button id="${k==='challenge'?'chMember24':'mNav25_'+k}" ${mView25===k?'aria-current="page" class="on"':''}>${label}</button>`).join('')}</div>`;
+ $('#app').innerHTML=`<div class="portal25${compact?' compact31':''}"><header class="hero"><div class="wrap"><div class="top"><img src="${LOGO}" alt=""><div><h1>${esc(mTeam25||'5 A.M Pickleball Team')}</h1><small>${esc(mName25||'Thành viên')}</small></div>${auth?'':(accLocal22()?'':'<button class="b return26" id="returnTeam26">Về Team</button>')+modeLogout29(content)}${menu}</div>${teamNav}</div></header><main class="acc22">${nav}${accDemoLabel22()}${content}</main></div>`;
  if(!auth){
-  if(!accLocal22())$('#returnTeam26').onclick=()=>goMember25('team');
-  for(const k of Object.keys(tabs25))$('#'+(k==='challenge'?'chMember24':'mNav25_'+k)).onclick=()=>goMember25(k);
+  if(compact)$('#menu31').onclick=ev=>{
+   const open=$('.portal25').classList.toggle('expanded31');
+   ev.currentTarget.setAttribute('aria-expanded',String(open))
+  };
+  if(full){
+   $('#returnTeam26').onclick=()=>goMember25('team');
+   for(const [k] of teamTabs26)$('#top29_'+k).onclick=()=>teamJump29(k);
+  }
+  for(const k of Object.keys(tabs25))$('#'+(k==='challenge'?'chMember24':'mNav25_'+k)).onclick=()=>{if(k==='challenge')view32='auto';return goMember25(k)};
   $('#memLogout22').onclick=memberLogout22;
  }
  window.scrollTo?.(0,0)
 }
 function goMember25(view,filter='all'){
+ if(['past','insights'].includes(view)&&!['past','insights'].includes(mView25)){focus29='all';span29=0;limit29=12}
  mView25=view;mFilter25=filter;accEvent22=null;memberPath25();
  return view==='challenge'?memberChallenge24():memberHome22()
 }
@@ -3199,8 +4275,9 @@ function history25(rows){
 function memberMarkup22(j,msg=''){
  if(j.mustChange){memberChange22(true,j.memberName);return}
  if(mView25==='team')return mountTeam26(j,msg);
- mName25=j.member.name;mTeam25=j.teamName;
+ mName25=j.member.name;mTeam25=j.teamName;ui.invites32=j.invitationCount32||0;ui.open32=j.openCount32||0;
  if(mView25==='challenge'&&!accEvent22)return memberChallenge24(msg);
+ const model=['home','schedule','past','insights'].includes(mView25)?model29(j):null;
  const list=j.upcoming||[],past=j.history||[],mine=list.filter(hasPlace25),wait=list.filter(wait25);
  const invitation=!!accEvent22;
  if(invitation)mView25='calendar';
@@ -3212,7 +4289,16 @@ function memberMarkup22(j,msg=''){
  let body='';
  if(invitation){
   body=bar('Hoạt động được mời')+cards(j.selected?[j.selected]:[],'Không tìm thấy hoạt động trong lời mời này.')+all;
- }else if(mView25==='home'){
+ }else if(mView25==='schedule'){
+  body=bar('Lịch thi đấu của tôi')+(model?timeline30(model):'<p class="empty25">Chưa tải được dữ liệu lịch sân.</p>')
+ }else if(model&&mView25==='home'){
+  body=bar('Xin chào, '+mName25)+dashboard29(j,model)+
+   '<div class="head29"><h3>Đăng ký hoạt động</h3>'+all+'</div><div class="stats25">'+
+   [[mine.length,'Có chỗ','mine'],[wait.length,'Đang chờ','wait'],[list.length,'Lịch sắp tới','all']].map(([n,t,k])=>'<button id="mCount25_'+k+'"><strong>'+n+'</strong>'+t+'</button>').join('')+'</div>'+
+   '<details class="panel29"><summary>Hoạt động gần đây</summary>'+history25(past.filter(x=>x.status==='done').slice(0,5))+'</details>';
+ }else if(model&&['past','insights'].includes(mView25)){
+  body=bar(mView25==='past'?'Thành tích thi đấu':'Phân tích cá nhân')+report29(j,model,mView25)
+ }else if(mView25==='home'){ 
   const counts=[[mine.length,'Có chỗ','mine'],[wait.length,'Đang chờ','wait'],[list.length,'Lịch sắp tới','all']];
   body=bar('Xin chào, '+mName25,'<span class="mute">Mã thành viên · '+esc(j.member.username)+'</span>')+
    `<div class="stats25">${counts.map(([n,t,k])=>`<button id="mCount25_${k}"><strong>${n}</strong>${t}</button>`).join('')}</div>
@@ -3221,15 +4307,30 @@ function memberMarkup22(j,msg=''){
  }else if(mView25==='calendar'){
   const filters={all:'Tất cả',mine:'Có chỗ',wait:'Đang chờ',...kinds25};
   const shown=mFilter25==='all'?list:mFilter25==='mine'?mine:mFilter25==='wait'?wait:list.filter(x=>x.kind===mFilter25);
-  body=bar('Lịch Team')+`<div class="filters25">${Object.entries(filters).map(([k,t])=>`<button id="mFilter25_${k}" class="b alt" aria-pressed="${k===mFilter25}">${t}</button>`).join('')}</div>`+cards(shown,'Không có hoạt động sắp tới trong mục này.');
- }else if(mView25==='past'){
+  const current=accLocal22()?[]:(j.live29||[]).filter(x=>mFilter25==='all'||mFilter25===x.kind).sort(chronological20);
+  const now=current.length?'<section class="section29"><h3>Đang diễn ra · '+current.length+'</h3><div class="agendaGrid29">'+current.map(e=>scheduleCard29({...e,live:true,pending:[]})).join('')+'</div></section><h3>Sắp diễn ra</h3>':'';
+  body=bar('Lịch Team')+`<div class="filters25">${Object.entries(filters).map(([k,t])=>`<button id="mFilter25_${k}" class="b alt" aria-pressed="${k===mFilter25}">${t}</button>`).join('')}</div>`+now+cards(shown,'Không có hoạt động sắp tới trong mục này.');
+ }else if(['past','insights'].includes(mView25)){
   body=bar('Lịch sử của tôi','<span class="mute">'+past.length+' hoạt động gần nhất · '+past.filter(x=>x.attended).length+' lần được điểm danh</span>')+'<div class="card">'+history25(past)+'</div>';
  }else{
   body=bar('Tài khoản của tôi')+`<section class="card profile25"><h3>${esc(mName25)}</h3><p class="mute">Mã đăng nhập · ${esc(j.member.username)}</p><div class="ops-actions"><button class="b" id="memChangeBtn22">Đổi mật khẩu</button>${historyLink}</div></section>`
  }
  portal25(`<div id="accMsg22" role="status" class="mute"></div>${msg?'<div role="status" class="acc-confirm241">'+esc(msg)+'</div>':''}${body}`);
  const bind=(id,fn)=>{const el=$('#'+id);if(el)el.onclick=fn};
- bind('memChangeBtn22',()=>memberChange22());bind('memRefresh22',()=>memberHome22());
+ if(model||mView25==='calendar'){
+  if(model&&['schedule','home'].includes(mView25))bindCourt31(model);
+  document.querySelectorAll('[data-move29],[data-team29],[data-kind29],[data-days29],[data-more29]').forEach(b=>b.onclick=()=>{
+   const d=b.dataset;
+   if(d.move29)return goMember25(d.move29);
+   if(d.team29)return teamJump29(d.team29,d.event29,d.month29);
+   if(d.kind29)focus29=d.kind29;
+   if(d.days29)span29=Number(d.days29);
+   const y=window.scrollY||0;
+   limit29=d.more29?limit29+12:12;memberMarkup22(j);
+   if(d.more29)window.scrollTo?.(0,y)
+  })
+ }
+ bind('notice32',()=>{view32='mine';goMember25('challenge')});bind('memChangeBtn22',()=>memberChange22());bind('memRefresh22',()=>memberHome22());
  bind('memAll22',()=>goMember25('calendar'));bind('memPast25',()=>goMember25('past'));
  for(const k of ['all','mine','wait',...Object.keys(kinds25)]){
   bind('mCount25_'+k,()=>goMember25('calendar',k));
@@ -3247,14 +4348,14 @@ function memberMarkup22(j,msg=''){
  })
 }
 async function memberLogout22(){const seq=++accRequest22;accBusy22(true);try{await accAPI22({action:'logout'});if(seq===accRequest22){closeTeam26();resetMember25();memberPath25();memberLogin22('Đã đăng xuất.')}}catch(e){if(seq===accRequest22){if(e.status===401)memberLogin22();else{accBusy22(false);if(accMode22==='team'){teamMsg26='Chưa đăng xuất được. Hãy thử lại.';render()}else accSetMsg22(e.message)}}}}
-async function memberHome22(message=''){if(typeof message!=='string')message='';accMode22='member';const seq=++accRequest22;accShell22('Tài khoản thành viên','<p class="mute">Đang tải…</p>');try{const r=await accAPI22({action:'home',...(mView25==='team'?{withTeam:true}:{}),...(accEvent22?{eventId:accEvent22}:{})});if(seq===accRequest22)return memberMarkup22(r,message)}catch(e){if(seq===accRequest22){if(e.status===401)memberLogin22(message?message+' Vui lòng đăng nhập lại.':'');else{accSetMsg22(message?message+' Chưa tải được trang cá nhân: '+e.message:e.message);const box=$('.acc22');const bt=document.createElement('button');bt.className='b alt';bt.textContent='Thử lại';bt.onclick=memberHome22;box.appendChild(bt)}}}}
+async function memberHome22(message=''){if(typeof message!=='string')message='';accMode22='member';const seq=++accRequest22;if(inTeam26()&&mView25!=='team')portal25('<p class="mute" id="accMsg22" role="status">Đang tải…</p>');else accShell22('Tài khoản thành viên','<p class="mute">Đang tải…</p>');try{const r=await accAPI22({action:'home',...(['team','home','schedule','past','insights'].includes(mView25)&&!accLocal22()?{withTeam:true,personal29:mView25!=='team'}:{}),...(accEvent22?{eventId:accEvent22}:{})});if(seq===accRequest22)return memberMarkup22(r,message)}catch(e){if(seq===accRequest22){if(e.status===401)memberLogin22(message?message+' Vui lòng đăng nhập lại.':'');else{accSetMsg22(message?message+' Chưa tải được trang cá nhân: '+e.message:e.message);const box=$('.acc22');const bt=document.createElement('button');bt.className='b alt';bt.textContent='Thử lại';bt.onclick=memberHome22;box.appendChild(bt)}}}}
 function memberOpen22(eventId=null,view='team'){
  if(ui.api&&ui.role&&!inTeam26()){alert('Hãy thoát tài khoản quản lý trước khi chuyển sang tài khoản thành viên.');return}
  if(accLocal22()&&view==='team')view='home';
- accIssued22=null;resetMember25();accEvent22=eventId;mView25=eventId?(accLocal22()?'calendar':'team'):view;memberPath25();return memberHome22()
+ clearBatch30();resetMember25();accEvent22=eventId;mView25=eventId?(accLocal22()?'calendar':'team'):view;memberPath25();return memberHome22()
 }
 function routeMember22(){
- const hash=location.hash||'',inv=/^#join22=([A-Za-z0-9_-]{1,80})$/.exec(hash),route=/^#member22(?:\/(home|calendar|past|challenge|profile))?$/.exec(hash);
+ const hash=location.hash||'',inv=/^#join22=([A-Za-z0-9_-]{1,80})$/.exec(hash),route=/^#member22(?:\/(home|schedule|calendar|past|challenge|profile|insights))?$/.exec(hash);
  if(inv)return memberOpen22(inv[1]);
  if(route)return memberOpen22(null,route[1]||'team');
  if(accMode22==='member')accClose22()
@@ -3291,7 +4392,7 @@ function publicFeed26(){
 function loginGate22(){
  const open=['tong','mini','giai','tap','do'];
  const nav=teamTabs26.map(([k,t])=>`<button data-act="publicTab26" data-v="${k}" class="${publicTab26===k?'on':''}" ${open.includes(k)?'':'title="Đăng nhập thành viên để xem"'}>${t}</button>`).join('');
- $('#app').innerHTML=`<div class="hero"><div class="wrap"><div class="top"><img src="${LOGO}" alt=""><div><h1>${esc(publicData26?.name||'5 A.M Pickleball Team')}</h1><small>Quản lý Team · v2.28</small></div><div class="tools26"><button class="b lime" data-act="publicLogin26">Đăng nhập thành viên</button><button class="b alt" data-act="login">Admin / Thủ quỹ / Chủ kèo</button></div></div><nav>${nav}</nav></div></div><main>${publicError26?'<div class="card mt">Chưa tải được dữ liệu công khai. <button class="b alt" data-act="publicRetry26">Thử lại</button></div>':''}${publicData26?publicFeed26():!publicError26?'<p role="status">Đang tải lịch và kết quả…</p>':''}</main>`
+ $('#app').innerHTML=`<div class="hero"><div class="wrap"><div class="top"><img src="${LOGO}" alt=""><div><h1>${esc(publicData26?.name||'5 A.M Pickleball Team')}</h1><small>Quản lý Team · v2.33</small></div><div class="tools26"><button class="b lime" data-act="publicLogin26">Đăng nhập thành viên</button><button class="b alt" data-act="login">Admin / Thủ quỹ / Chủ kèo</button></div></div><nav>${nav}</nav></div></div><main>${publicError26?'<div class="card mt">Chưa tải được dữ liệu công khai. <button class="b alt" data-act="publicRetry26">Thử lại</button></div>':''}${publicData26?publicFeed26():!publicError26?'<p role="status">Đang tải lịch và kết quả…</p>':''}</main>`
 }
 async function fetchPublic26(){
  if(publicBusy26||ui.role||accMode22==='member'||!/^https?:/.test(location.protocol))return;
@@ -3312,14 +4413,15 @@ function closeTeam26(){
  member26=null;reg26.clear();teamMsg26='';nextTab26='tong';S=cp(SEED);base=null;F=normF(null);fundBase=null;
  ui={api:true,role:'',adm:false,staffReady22:false,tab:'tong',fm:curMonth(),mo:curMonth(),bx:{F:false,M:false},pw:''}
 }
-function mountTeam26(j,msg=''){
- if(!j.teamView?.state?.members){accSetMsg22('Cần cập nhật cả giao diện và máy chủ lên v2.28.');return}
+function mountTeam26(j,msg=''){stopCourt31();
+ if(!j.teamView?.state?.members){accSetMsg22('Cần cập nhật cả giao diện và máy chủ lên v2.33.');return}
  const first=!inTeam26()||member26.id!==j.member.id;
  if(first){
   ui={api:true,role:'member',adm:false,pw:'',staffReady22:true,tab:nextTab26,fm:curMonth(),mo:curMonth(),bx:{F:false,M:false},fd:null,fe:null,fs:'',ferr:'',armed:null};
   nextTab26='tong'
  }
- member26=j.member;mName25=j.member.name;mTeam25=j.teamName;
+ if(monthJump29){ui.mo=monthJump29;monthJump29=''}
+ ui.invites32=j.invitationCount32||0;ui.open32=j.openCount32||0;member26=j.member;mName25=j.member.name;mTeam25=j.teamName;
  S=j.teamView.state;F=normF(j.teamView.fund);base=null;fundBase=null;
  reg26=new Map(j.teamView.registrations.map(x=>[String(x.id),x.registration]));
  if(ui.ev&&!S.events.some(e=>e.id==ui.ev))ui.ev=null;
@@ -3341,7 +4443,7 @@ async function refreshTeam26(silent=false){
   if(seq!==accRequest22||accMode22!=='team')return;
   if(j.mustChange){closeTeam26();accMode22='member';memberChange22(true,j.memberName);return}
   if(j.member.id!==member26.id){closeTeam26();memberLogin22('Tài khoản đã thay đổi. Vui lòng đăng nhập lại.');return}
-  if(silent&&j.teamView?.state?._rev===S._rev&&(j.teamView.fund?.rev||0)===F.rev)return;
+  if(silent&&j.invitationCount32===ui.invites32&&j.openCount32===ui.open32&&j.teamView?.state?._rev===S._rev&&(j.teamView.fund?.rev||0)===F.rev)return;
   mountTeam26(j,silent?'':'Đã tải lại dữ liệu Team.')
  }catch(e){if(seq!==accRequest22)return;if(e.status===401){closeTeam26();memberLogin22('Phiên đã hết hạn. Vui lòng đăng nhập lại.')}else if(!silent){teamMsg26=e.message;render()}}
  finally{loading26=false}
@@ -3373,7 +4475,7 @@ async function respond26(button){
 }
 
 function render(){if(accMode22==='member')return;if(/^https?:/.test(location.protocol||'')&&(!ui.role||!ui.staffReady22)){loginGate22();return}PLR=null;const R=calc(),t=ui.tab,tabs=teamTabs26;
- $('#app').innerHTML=`<div class=hero><div class=wrap><div class=top><img src="${LOGO}" alt="Logo"><div><h1>${esc(S.team.name)}</h1><small>Quản lý thành viên · mini game · giải đấu · chấm trình</small></div>${!ui.api?`<div style="margin-left:auto">${tvBtn()}<button class="b lime" data-act="accadmin22">Tài khoản thành viên (thử)</button><button class="b alt" data-act="member22">Đăng nhập thử</button></div>`:''}${inTeam26()?memberTools26():ui.api?`<div style="margin-left:auto;text-align:right">${ui.role?`${ui.adm?tvBtn()+'<button class="b lime" data-act="accadmin22">Tài khoản thành viên</button>':''}<button class="b lime" data-act=logout>${ui.adm?'Thoát quản trị':ui.role=='host'?'Thoát chủ kèo':'Thoát thủ quỹ'}</button>${ui.adm||isHost()?syncChip():`<div><small>${ui.sync||''}</small></div>`}`:'<button class="b alt" style="color:#fff;border-color:#fff6" data-act=login>Đăng nhập</button>'}</div>`:''}</div><nav>${tabs.map(([k,v])=>`<button class="${t==k?'on':''}" data-act=tab data-v=${k}>${v}</button>`).join('')}</nav></div></div><main>${inTeam26()&&teamMsg26?'<div role="status" class="card mt">'+esc(teamMsg26)+'</div>':''}${regLocal21()?'<div class="demo-app-note"><b>Chế độ cục bộ · mô phỏng đăng ký</b><span>Không đồng bộ Netlify. Mở buổi chơi sắp diễn ra để thử đăng ký và danh sách chờ.</span></div>':''}${ui.off?'<div class="card neg"><b>Chưa kết nối máy chủ dữ liệu.</b> Dữ liệu nhập ở đây chỉ lưu trên trình duyệt máy này, người khác sẽ không thấy. Mở đường dẫn /api/state trên site để kiểm tra hàm lưu dữ liệu (xem HUONG-DAN.md).</div>':''}${ui.nosave?'<div class="card neg">Trình duyệt đang chặn lưu dữ liệu: tải lại trang sẽ mất hết. Hãy xuất JSON ở tab Tổng quan thường xuyên.</div>':''}${t=='tong'?tong(R):t=='tv'?mem(R):t=='tb'?newsTab():t=='do'?betTab():t=='pt'?anaTab(R):t=='qa'?qa():t=='fund'?fund():evs(R,t)}</main><footer class=vf>Phần mềm quản lý team Pickleball · Phiên bản ${APP_VER} · cập nhật ${APP_DATE}<span class=cr>Made by Đỗ Đạt Quang · SĐT liên hệ: <a href="tel:0909351964">0909.351.964</a></span></footer>`;if(RO()){document.querySelectorAll('#app input:not(.fi):not([type=search]):not([data-evfilter20]),#app select:not(.fi):not([data-evfilter20]):not(#mstatus20):not(#msort20):not(#pa-sel)').forEach(x=>x.disabled=true);document.querySelectorAll('#app [data-act]').forEach(x=>{if(!['my26','out26','refresh26','challenge26','calmore20','calcopy20','caldownload20','evmore20','evclear20','bgrp','cvf','rv','attjump20','tab','mem','ev','back','closem','exp','hmore','login','logout','bx','mo','xcsv','xcsv2','xxlsx','ball','ctool','cgo','cpreset','pa','pmin','pk','msort','syncnow','syncpull','evunlock','cvsave','cvrefresh','cvnow','cvcsv','cvview','cvload','cvdel','cvlatest','owecopy','pg','ana','bgu','tpd','tgu','tall'].includes(x.dataset.act)&&!x.dataset.act.startsWith('f_'))x.remove()})}}
+ $('#app').innerHTML=`<div class=hero><div class=wrap><div class=top><img src="${LOGO}" alt="Logo"><div><h1>${esc(S.team.name)}</h1><small>Quản lý thành viên · mini game · giải đấu · chấm trình</small></div>${!ui.api?`<div style="margin-left:auto">${tvBtn()}<button class="b lime" data-act="accadmin22">Tài khoản thành viên (thử)</button><button class="b alt" data-act="member22">Đăng nhập thử</button></div>`:''}${inTeam26()?memberTools26():ui.api?`<div style="margin-left:auto;text-align:right">${ui.role?`${ui.adm?tvBtn()+'<button class="b lime" data-act="accadmin22">Tài khoản thành viên</button>':''}<button class="b lime" data-act=logout>${ui.adm?'Thoát quản trị':ui.role=='host'?'Thoát chủ kèo':'Thoát thủ quỹ'}</button>${ui.adm||isHost()?syncChip():`<div><small>${ui.sync||''}</small></div>`}`:'<button class="b alt" style="color:#fff;border-color:#fff6" data-act=login>Đăng nhập</button>'}</div>`:''}</div><nav>${tabs.map(([k,v])=>`<button class="${t==k?'on':''}" data-act=tab data-v=${k}>${v}${inTeam26()?badge33(k):""}</button>`).join('')}</nav></div></div><main>${inTeam26()&&teamMsg26?'<div role="status" class="card mt">'+esc(teamMsg26)+'</div>':''}${regLocal21()?'<div class="demo-app-note"><b>Chế độ cục bộ · mô phỏng đăng ký</b><span>Không đồng bộ Netlify. Mở buổi chơi sắp diễn ra để thử đăng ký và danh sách chờ.</span></div>':''}${ui.off?'<div class="card neg"><b>Chưa kết nối máy chủ dữ liệu.</b> Dữ liệu nhập ở đây chỉ lưu trên trình duyệt máy này, người khác sẽ không thấy. Mở đường dẫn /api/state trên site để kiểm tra hàm lưu dữ liệu (xem HUONG-DAN.md).</div>':''}${ui.nosave?'<div class="card neg">Trình duyệt đang chặn lưu dữ liệu: tải lại trang sẽ mất hết. Hãy xuất JSON ở tab Tổng quan thường xuyên.</div>':''}${t=='tong'?tong(R):t=='tv'?mem(R):t=='tb'?newsTab():t=='do'?betTab():t=='pt'?anaTab(R):t=='qa'?qa():t=='fund'?fund():evs(R,t)}</main><footer class=vf>Phần mềm quản lý team Pickleball · Phiên bản ${APP_VER} · cập nhật ${APP_DATE}<span class=cr>Made by Đỗ Đạt Quang · SĐT liên hệ: <a href="tel:0909351964">0909.351.964</a></span></footer>`;if(RO()){document.querySelectorAll('#app input:not(.fi):not([type=search]):not([data-evfilter20]),#app select:not(.fi):not([data-evfilter20]):not(#mstatus20):not(#msort20):not(#pa-sel)').forEach(x=>x.disabled=true);document.querySelectorAll('#app [data-act]').forEach(x=>{if(!['my26','out26','refresh26','challenge26','inbox32','board32','calmore20','calcopy20','caldownload20','evmore20','evclear20','bgrp','cvf','rv','attjump20','tab','mem','ev','back','closem','exp','hmore','login','logout','bx','mo','xcsv','xcsv2','xxlsx','ball','ctool','cgo','cpreset','pa','pmin','pk','msort','syncnow','syncpull','evunlock','cvsave','cvrefresh','cvnow','cvcsv','cvview','cvload','cvdel','cvlatest','owecopy','pg','ana','bgu','tpd','tgu','tall'].includes(x.dataset.act)&&!x.dataset.act.startsWith('f_'))x.remove()})}}
 const hhmm=t=>new Intl.DateTimeFormat('en-GB',{timeZone:'Asia/Ho_Chi_Minh',hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).format(new Date(t));
 function syncChip(){const bad=conflictHold||fails>0||(ui.sync=='Lỗi đồng bộ'),wait=dirty||pend||inflight,c=bad?'sr':wait?'sa':'sg',tx=bad?'Chưa lưu được':wait?'Đang lưu…':(lastOk?'Đã lưu '+hhmm(lastOk):(ui.sync||'Đã đồng bộ'));
  return `<div class="sy ${c}"><span>${bad?'⚠':wait?'⏳':'✓'} ${tx}</span><button data-act=syncnow title="Gửi ngay dữ liệu trên máy này lên máy chủ">💾 Lưu ngay</button><button data-act=syncpull title="Tải dữ liệu mới nhất từ máy chủ (do máy khác nhập)">↻ Tải mới nhất</button>${conflictHold?`<button data-act=syncbackup>⬇ Xuất bản nháp</button><button data-act=syncdiscard>⚠ Tải bản máy chủ</button>`:""}</div>`}
@@ -3465,7 +4567,7 @@ document.addEventListener('click',ev=>{const reg=ev.target.closest('[data-ac22]'
  }
  if(a==='my26'){personal26('home');return}
  if(a==='out26'){memberLogout22();return}
- if(a==='challenge26'){personal26('challenge');return}
+ if(['challenge26','inbox32','board32'].includes(a)){view32=a==='board32'?'board':a==='inbox32'?'mine':'host';personal26('challenge');return}
  if(a==='refresh26'){refreshTeam26();return}
  if(inTeam26())teamMsg26='';
  if(a==='chQuickAdd24'){if(regLocal21()){const memberId=$('#chQuickMember24').value,type=$('#chQuickType24').value;try{chDemoMember24(memberId,{action:'challengeRegister',type,date:$('#chQuickDate24').value,session:$('#chQuickSession24').value,role:type==='c12'?'either':'',note:'Ghi thử'});ui.chGroup24=null;ui.chSelection24=null;ui.chMsg24='Đã thêm đăng ký thử.';render()}catch(x){alert(x.message)}}return}
@@ -3474,8 +4576,15 @@ document.addEventListener('click',ev=>{const reg=ev.target.closest('[data-ac22]'
  if(a==='chRefresh24'){chRefresh24();return}
  if(a==='chSuggest24'){if(challengeStaff24()){const {L}=chGroup24(),D=chSelect24(L),rec=suggestChallenge24(L,calc(),L[0]?.type);if(rec){D.a=rec.a;D.b=rec.b;D.agreed=false;ui.chMsg24='Đã gợi ý một kèo cân bằng. Kiểm tra rồi xác nhận.'}else ui.chMsg24='Không tìm được kèo lệch tối đa 0,20 trong nhóm đã xét. Có thể chọn thủ công hoặc chờ thêm người.';render()}return}
  if(a==='chMatch24'){chMatchAction24();return}
+ if(a==='claim32'){
+  if(!isHost()||ui.chBusy24||!regReady21())return;
+  ui.chBusy24=true;
+  chStaffAPI24({action:'claim32',matchId:d.id,rev:chData24().rev,stateRev:S._rev}).then(async()=>{
+   const s=await fetchState();if(!s?.members)throw Error('Hãy tải lại sau khi nhận quản lý.');applyServer(s)
+  }).catch(e=>alert(e.message)).finally(()=>{ui.chBusy24=false;render()});return
+ }
  if(a==='chCancelMatch24'){chCancelAction24(d.id);return}
- if(a==='miniNew23'){newMiniSignupDialog23();return}
+ if(a==='miniNew23'){newMiniSignupDialog23(d.k==='giai'?'giai':'mini');return}
  if(a==='miniFinalize23'){if(e)prepareMiniRoster23(e).catch(x=>alert(x.message));return}
  if(a==='create'&&ui.draft?.fromSignup23&&!confirmMiniRoster23(ui.draft))return;
  if(a==='accadmin22'){accAdmin22();return}
@@ -3531,7 +4640,7 @@ document.addEventListener('click',ev=>{const reg=ev.target.closest('[data-ac22]'
  if(a=='cpreset'){if(CTOK()){const cp=cpGet();cp.ov={};try{localStorage.setItem('5am_cp',JSON.stringify(cp))}catch(e){}render()}return}
  if(a=='tv'){if(RO())return;TVon=!TVon;try{localStorage.setItem('5am_tv',TVon?'1':'0')}catch(e){}render();return}
  if(a=='xcsv'||a=='xcsv2'||a=='xxlsx'){doExport(a);return}
- if(a=='logout'){if(inTeam26()){memberLogout22();return}if(dirty||pend||inflight||conflictHold||fundDirty||fundInFlight){alert('Còn thay đổi chưa lưu. Lưu hoặc xuất bản nháp trước khi thoát.');return}ui.adm=false;ui.role='';ui.pw='';ui.sync='';ui.regView21=null;ui.regForm21=null;ui.staffReady22=false;if(ui.api){S=publicState(S);base=null;cacheState();render()}try{sessionStorage.removeItem(PWK)}catch(e){}pull();fetchPublic26();return}
+ if(a=='logout'){if(inTeam26()){memberLogout22();return}if(dirty||pend||inflight||conflictHold||fundDirty||fundInFlight){alert('Còn thay đổi chưa lưu. Lưu hoặc xuất bản nháp trước khi thoát.');return}if(accMode22==='admin'){accRequest22++;clearBatch30();accMode22='';$('#modal').innerHTML=''}ui.adm=false;ui.role='';ui.pw='';ui.sync='';ui.regView21=null;ui.regForm21=null;ui.staffReady22=false;if(ui.api){S=publicState(S);base=null;cacheState();render()}try{sessionStorage.removeItem(PWK)}catch(e){}pull();fetchPublic26();return}
  if(RO()&&!['tab','mem','ev','back','closem','exp','hmore'].includes(a))return;
  if(a!='delev'&&a!='ndel'&&a!='cscore'&&a!='bdel'&&a!='memsave'&&a!='memdel')ui.armed=null;
  if(a=='hmore'){ui.hm=ui.hm||{};ui.hm[d.v]=!ui.hm[d.v]}
@@ -3689,7 +4798,7 @@ if(c=='etn'){if(e&&e.teams&&metaOk(e)){const i=+t.dataset.t,v=t.value.trim().sli
  else if(c=='gp'){const m=e.rounds[+t.dataset.r].matches[+t.dataset.m],p=t.dataset.side=='a'?m.pairA:m.pairB;if(!t.value||![...m.pairA,...m.pairB].includes(t.value))p[+t.dataset.k]=t.value;if(e.status=='upcoming')e.status='live'}
  else if(c=='sc'){const m=e.rounds[+t.dataset.r].matches[+t.dataset.m];if(m.lk)return;const val=t.value===''?null:+t.value;if(val!==null&&(!Number.isInteger(val)||val<0||val>99)){t.setCustomValidity?.('Tỷ số phải là số nguyên từ 0 đến 99.');t.reportValidity?.();return}t.setCustomValidity?.('');markScore(e,e.rounds[+t.dataset.r],m);m[t.dataset.s]=val;if(e.status!=='live')e.status='live'}
  const sc=[...document.querySelectorAll('.sbx')].map(x=>x.scrollTop);save();render();document.querySelectorAll('.sbx').forEach((x,i)=>{x.scrollTop=sc[i]||0})});
-save();render();if(parseRegLink21(location.hash))regPublic21();else routeMember22();window.addEventListener('hashchange',()=>{if(parseRegLink21(location.hash)){if(accMode22==='member')accClose22();regPublic21()}else routeMember22()});pull().then(()=>pullFund()).then(async()=>{let p='';try{p=sessionStorage.getItem(PWK)||''}catch(e){}if(p&&ui.api&&!ui.role&&accMode22!=='member'){const rl=await chk(p);if(!ui.role&&accMode22!=='member'&&(rl=='admin'||rl=='treasurer'||rl=='host'))await enter(p,rl);else{try{sessionStorage.removeItem(PWK)}catch(e){}}}});fetchPublic26();setInterval(()=>{if(accMode22==='member'||document.hidden)return;if(inTeam26()){if(!/^(INPUT|SELECT|TEXTAREA)$/.test(document.activeElement?.tagName||''))refreshTeam26(true);return}if(ui.api&&!ui.role)fetchPublic26();else softPull()},30000);
+save();render();if(parseRegLink21(location.hash))regPublic21();else routeMember22();window.addEventListener('hashchange',()=>{if(parseRegLink21(location.hash)){if(accMode22==='member')accClose22();regPublic21()}else routeMember22()});pull().then(()=>pullFund()).then(async()=>{let p='';try{p=sessionStorage.getItem(PWK)||''}catch(e){}if(p&&ui.api&&!ui.role&&accMode22!=='member'){const rl=await chk(p);if(!ui.role&&accMode22!=='member'&&(rl=='admin'||rl=='treasurer'||rl=='host'))await enter(p,rl);else{try{sessionStorage.removeItem(PWK)}catch(e){}}}});fetchPublic26();setInterval(()=>{if(document.hidden)return;if(accMode22==='member'){checkInvites33();return}if(inTeam26()){if(!/^(INPUT|SELECT|TEXTAREA)$/.test(document.activeElement?.tagName||''))refreshTeam26(true);return}if(ui.api&&!ui.role)fetchPublic26();else softPull()},30000);
 document.addEventListener('visibilitychange',()=>{if(document.hidden){if(dirty||pend)flushNow()}else softPull()});window.addEventListener('pagehide',()=>{if(dirty||pend){leaving=1;flushNow();leaving=0}});window.addEventListener('beforeunload',e=>{if(dirty||pend||inflight||fundDirty||fundInFlight){e.preventDefault();e.returnValue=''}});
 
 /* Ghi chú trong danh sách chọn người ('đã đánh n game', 'cùng giờ…') chỉ hiện khi mở danh sách, không hiện trên ô đã chọn */

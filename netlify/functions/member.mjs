@@ -1,6 +1,8 @@
+import {ratings26} from '../lib/ratings26.mjs';
 import {teamView} from '../lib/team-view.mjs';
 import {getStore} from '@netlify/blobs';
-import {ownChallenge24,changeMember24} from '../lib/challenge24.mjs';
+import {invites32} from '../lib/invites32.mjs';
+import {ownChallenge24,changeMember24,queue24} from '../lib/challenge24.mjs';
 import {randomBytes,createHash,timingSafeEqual,scrypt as scryptCallback} from 'node:crypto';
 import {promisify} from 'node:util';
 import {readRecord,writeRecord,snapshotBefore} from '../lib/safe-store.mjs';
@@ -28,14 +30,55 @@ const sessionToken=req=>{const v=(req.headers.get('cookie')||'').split(';').map(
 const newSession=a=>{const token=randomBytes(32).toString('base64url'),now=Date.now();a.sessions=(a.sessions||[]).filter(x=>x.exp>now).slice(-4);a.sessions.push({hash:hash(token),exp:now+SESSION});return a.username+'.'+token};
 const hasSession=(a,t)=>a?.sessions?.some(x=>x.exp>Date.now()&&equal(x.hash,hash(t)));
 const acctStatus=(a,s,m)=>!active(m)?'inactive':!a?'none':!eligible(a,s)?'reissue':a.locked?'locked':a.mustChange&&a.tempUntil<=Date.now()?'expired':a.mustChange?'pending':'active';
-const publicAccount=(a,s,m)=>({memberId:String(m.id),name:m.name,username:code(m.id),status:acctStatus(a,s,m),guest:!!m.guest,inactive:!!m.inactive});
+const publicAccount=(a,s,m)=>({memberId:String(m.id),name:m.name,username:code(m.id),issued30:!!a,issuance30:a?.issuance30,issuedAt30:a?.issuedAt30,issueType30:a?.issueType30,status:acctStatus(a,s,m),guest:!!m.guest,inactive:!!m.inactive});
 function home(s,a,eventId){
  const m=findMember(s,a.memberId),events=(s?.events||[]),id=String(m.id);
  const upcoming=events.filter(e=>e.date>=dateVN()&&e.status==='upcoming').sort((a,b)=>String(a.date).localeCompare(String(b.date)));
  const make=e=>{const r=recordOf(s,e.id);return {...publicEvent(e),registration:r&&(r.common===true||r.entries.some(x=>x.memberId===id)||e.signupFinalized23&&e.players?.some(x=>String(x)===id))?{...participantView(e,r,m),open:r.common===true&&effectiveOpen(r,e)}:null}};
  const selected=eventId?events.find(e=>String(e.id)===eventId):null;
  const history=events.filter(e=>e.status!=='upcoming'&&((e.players||[]).some(x=>String(x)===id)||(e.att||[]).some(x=>String(x)===id))).sort((a,b)=>String(b.date).localeCompare(String(a.date))).slice(0,30).map(e=>({...publicEvent(e),attended:(e.att||[]).some(x=>String(x)===id)}));
- return {member:{id,name:m.name,username:a.username},teamName:s.team?.name||'5 A.M Pickleball Team',upcoming:upcoming.slice(0,60).map(make),selected:selected?make(selected):null,history}
+ return {member:{id,name:m.name,username:a.username},teamName:s.team?.name||'5 A.M Pickleball Team',live29:events.filter(e=>e.status==='live'&&['mini','tap','giai'].includes(e.kind)).map(publicEvent),upcoming:upcoming.slice(0,60).map(make),selected:selected?make(selected):null,history}
+}
+async function context32(s,store,auth){
+ const ready=new Set(),list=s.members.filter(active);
+ for(let i=0;i<list.length;i+=20)await Promise.all(list.slice(i,i+20).map(async m=>{
+  const a=await auth.get(code(m.id),{type:'json'});
+  if(eligible(a,s)&&!a.locked&&(!a.mustChange||a.tempUntil>Date.now()))ready.add(String(m.id))
+ }));
+ const price=(await store.get('fund',{type:'json'}))?.bottlePrice;
+ return {ready,price:Number.isSafeInteger(price)&&price>0?price:10000}
+}
+function engine32(s,q,opts){
+ return invites32(s,q,{...opts,day:dateVN(),now:Date.now(),uid:()=>randomBytes(16).toString('hex'),newMatchId:()=>{
+  let n=Date.now()*1000+randomBytes(2).readUInt16BE()%1000;while(s.bets.some(x=>String(x.id)===String(n)))n++;
+  return n
+ }})
+}
+function memberBoard32(s,id,opts,message){
+ const hub=opts&&engine32(s,queue24(s),opts).view(id);
+ if(hub){
+  // Use the same current, per-discipline scores as the Team leaderboard.
+  const scores=ratings26(s).ratings;
+  for(const p of hub.people){
+   const v=scores[p.id];
+   if(Number.isFinite(v?.d))p.d=Number(v.d.toFixed(3));
+   if(Number.isFinite(v?.s))p.s=Number(v.s.toFixed(3))
+  }
+ }
+ return {member:{id,name:findMember(s,id).name},requests:ownChallenge24(s,id),...(hub?{hub}:{}),message}
+}
+async function counts33(s,me,auth){
+ const day=dateVN(),rooms=queue24(s).rooms32||[];
+ const candidates=rooms.filter(r=>r.date>=day&&(r.status==='open'||r.status==='pending'&&[...r.a,...r.b].includes(me)&&!r.yes.includes(me)));
+ const ids=[...new Set(candidates.flatMap(r=>[...r.a,...r.b]))],ready=new Set();
+ // Check only participants in relevant rooms, no account details in this response.
+ for(let i=0;i<ids.length;i+=20)await Promise.all(ids.slice(i,i+20).map(async id=>{
+  if(!active(findMember(s,id)))return;
+  const a=await auth.get(code(id),{type:'json'});
+  if(eligible(a,s)&&!a.locked&&(!a.mustChange||a.tempUntil>Date.now()))ready.add(id)
+ }));
+ const valid=candidates.filter(r=>[...r.a,...r.b].every(id=>ready.has(id)));
+ return {invitationCount32:valid.filter(r=>r.status==='pending').length,openCount32:valid.filter(r=>r.status==='open').length}
 }
 export default async req=>{
  if(req.method!=='POST')return err('Phương thức không được hỗ trợ.',405);
@@ -64,7 +107,7 @@ export default async req=>{
   }
   // Issuing again explicitly resets the old password and all remembered sessions.
   const temporaryPassword=randomBytes(15).toString('base64url'),salt=randomBytes(16).toString('hex');
-  const a={memberId:String(m.id),username,epoch:epoch(s),salt,passwordHash:await pwdHash(temporaryPassword,salt),mustChange:true,tempUntil:Date.now()+TEMP,locked:false,sessions:[],fails:0,lockUntil:0};
+  const a={memberId:String(m.id),username,issuance30:randomBytes(12).toString('hex'),issuedAt30:Date.now(),issueType30:old?'reissue':'first',epoch:epoch(s),salt,passwordHash:await pwdHash(temporaryPassword,salt),mustChange:true,tempUntil:Date.now()+TEMP,locked:false,sessions:[],fails:0,lockUntil:0};
   if(!await writeRecord(auth,username,a,entry.etag))return err('Tài khoản vừa thay đổi. Tải lại.',409);
   return reply({account:publicAccount(a,s,m),temporaryPassword})
  }
@@ -99,8 +142,10 @@ export default async req=>{
   return reply({ok:true,mustChange:false},200,token)
  }
  if(a.mustChange)return reply({mustChange:true,memberName:findMember(s,a.memberId).name});
- if(b.action==='challengeHome')return reply({member:{id:a.memberId,name:findMember(s,a.memberId).name},requests:ownChallenge24(s,a.memberId)});
- if(['challengeRegister','challengeCancel'].includes(b.action)){
+ const invite=['invite32','take32','reply32'].includes(b.action);
+ if(b.action==='challengeHome')return reply(memberBoard32(s,a.memberId,b.withBoard32?await context32(s,store,auth):null));
+ if(invite||['challengeRegister','challengeCancel'].includes(b.action)){
+  const opts=invite||b.withBoard32?await context32(s,store,auth):null;
   // Spread concurrent writes in the same session, then re-read and revalidate before each conditional write.
   const deadline=Date.now()+6000;
   for(let i=0;i<12;i++){
@@ -111,19 +156,25 @@ export default async req=>{
    }
    const rec=await readRecord(store,'state'),next=rec.data?structuredClone(rec.data):null,latest=await auth.get(c.username,{type:'json'});
    if(!eligible(latest,next)||latest.locked||latest.mustChange||!hasSession(latest,c.token))return reply({error:'Phiên đăng nhập hết hiệu lực.'},401,'');
-   const r=changeMember24(next,latest.memberId,b);
+   const q=queue24(next),hub=engine32(next,q,opts);
+   if(b.action==='challengeRegister'&&hub.busy(latest.memberId,{date:b.date,session:b.session}))return err('Bạn đã có đăng ký hoặc kèo trong buổi này.',409);
+   const r=invite?hub.apply(latest.memberId,b):changeMember24(next,latest.memberId,b);
+   if(invite)next.challenge24=q;
    if(r.error)return err(r.error,r.status);
    next._rev=Number(next._rev||0)+1;
    if(JSON.stringify(next).length>4_000_000)return err('Dữ liệu quá lớn.',413);
    await snapshotBefore('state',rec);
-   if(await writeRecord(store,'state',next,rec.etag))return reply({member:{id:latest.memberId,name:findMember(next,latest.memberId).name},requests:ownChallenge24(next,latest.memberId)});
+   if(await writeRecord(store,'state',next,rec.etag))return reply(memberBoard32(next,latest.memberId,opts,r.message));
   }
   return err('Nhiều người đang đăng ký. Bấm Tải lại để kiểm tra trước khi gửi lại.',409);
  }
+ if(b.action==='challengeCounts33')return reply(await counts33(s,String(a.memberId),auth));
  if(b.action==='home'){
   const j=home(s,a,validId(b.eventId)?b.eventId:null);
+  Object.assign(j,await counts33(s,String(a.memberId),auth));
   if(b.withTeam===true){
-   j.teamView=teamView(s,await store.get('fund',{type:'json'}));
+   j.teamView=teamView(s,b.personal29===true?{}:await store.get('fund',{type:'json'}));
+   if(b.personal29===true)j.waiting29=ownChallenge24(s,a.memberId).filter(x=>x.status==='waiting');
    const m=findMember(s,a.memberId);
    j.teamView.registrations=recordsOf(s).flatMap(r=>{
     const e=s.events.find(x=>String(x.id)===r.eventId);

@@ -1,7 +1,7 @@
 import {getStore} from '@netlify/blobs';
 import {createHash,timingSafeEqual} from 'node:crypto';
 import {readRecord,writeRecord,snapshotBefore,conflict} from '../lib/safe-store.mjs';
-import {staffView24,match24,cancelMatch24} from '../lib/challenge24.mjs';
+import {staffView24,match24,cancelMatch24,queue24,canCancel24} from '../lib/challenge24.mjs';
 const headers={'cache-control':'no-store','referrer-policy':'no-referrer'};
 const reply=(d,status=200)=>Response.json(d,{status,headers});
 const same=(a,b)=>timingSafeEqual(createHash('sha256').update(a).digest(),createHash('sha256').update(b).digest());
@@ -19,11 +19,17 @@ export default async req=>{
  const store=getStore({name:'p5am',consistency:'strong'}),entry=await readRecord(store,'state'),s=entry.data?structuredClone(entry.data):null;
  if(!s||!Array.isArray(s.members))return reply({error:'Chưa có dữ liệu Team.'},409);
  if(b.action==='list')return reply(staffView24(s));
- if(!['match','cancelMatch'].includes(b.action))return reply({error:'Thao tác không hợp lệ.'},400);
+ if(!['match','cancelMatch','claim32'].includes(b.action))return reply({error:'Thao tác không hợp lệ.'},400);
  // Require a fresh state revision as well as queue revision: no blind write after roster changes.
  if(!Number.isSafeInteger(b.stateRev)||b.stateRev!==Number(s._rev||0))return conflict();
  const fund=await store.get('fund',{type:'json'}),price=Number.isSafeInteger(fund?.bottlePrice)&&fund.bottlePrice>0?fund.bottlePrice:Number.isSafeInteger(b.bottlePrice)&&b.bottlePrice>0&&b.bottlePrice<=1_000_000_000?b.bottlePrice:10000;
- const result=b.action==='match'?match24(s,b,auth.admin?null:auth.hid,price):cancelMatch24(s,b,auth.hid,auth.admin);
+ function claim(){
+  const bet=(s.bets||[]).find(x=>String(x.id)===b.matchId),q=queue24(s);
+  if(!auth.hid||!bet?.memberMatch32||bet.own||!canCancel24(bet)||q.rev!==b.rev)return {error:'Kèo đã được nhận quản lý hoặc thay đổi. Hãy tải lại.',status:409};
+  bet.own=auth.hid;q.rev++;
+  return {match:bet}
+ }
+ const result=b.action==='claim32'?claim():b.action==='match'?match24(s,b,auth.admin?null:auth.hid,price):cancelMatch24(s,b,auth.hid,auth.admin);
  if(result.error)return reply({error:result.error},result.status);
  s._rev=Number(s._rev||0)+1;
  if(JSON.stringify(s).length>4_000_000)return reply({error:'Dữ liệu quá lớn.'},413);

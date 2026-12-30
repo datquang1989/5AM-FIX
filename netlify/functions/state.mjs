@@ -44,6 +44,7 @@ export default async (req) => {
     const d = await store.get("state", { type: "json" });
     if (!d) return Response.json(null, { headers: NS });
     if(!okPw&&!hid)delete d[CH24]; // Staff pairing data is not visible to treasurers.
+    if(d[CH24])delete d[CH24].rooms32;
     delete d[RSVP_KEY]; // Registration data and invitation credentials are available only through /api/rsvp.
     // Health details are for admin/host only; the public view must not expose them.
     if (!okPw && !hid && Array.isArray(d.members)) {

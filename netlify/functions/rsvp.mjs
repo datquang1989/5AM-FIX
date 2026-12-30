@@ -60,7 +60,7 @@ export default async req=>{
   return err('Có nhiều người đăng ký cùng lúc. Tải lại và thử lại.',409)
  }
  if(!auth.admin&&!auth.hid)return denyAuth(req);
- if(action==='createMini23'){
+ if(action==='createMini23'||action==='createTournament30'){
   const entry=await readRecord(store,'state'),s=entry.data?structuredClone(entry.data):null;
   if(!s||!Array.isArray(s.events)||!Array.isArray(s.members))return err('Chưa có dữ liệu Team.',409);
   if(!Number.isSafeInteger(b.stateRev)||Number(s._rev||0)!==b.stateRev)return conflict();
