@@ -1,3 +1,6 @@
+import {invites32} from '../lib/invites32.mjs';
+import {ready34} from '../lib/ready34.mjs';
+import {dateVN} from '../lib/rsvp.mjs';
 import {getStore} from '@netlify/blobs';
 import {createHash,timingSafeEqual} from 'node:crypto';
 import {readRecord,writeRecord,snapshotBefore,conflict} from '../lib/safe-store.mjs';
@@ -18,6 +21,12 @@ export default async req=>{
  let b;try{const text=await req.text();if(text.length>8000)throw 0;b=JSON.parse(text);if(!b||typeof b!=='object')throw 0}catch{return reply({error:'Yêu cầu không hợp lệ.'},400)}
  const store=getStore({name:'p5am',consistency:'strong'}),entry=await readRecord(store,'state'),s=entry.data?structuredClone(entry.data):null;
  if(!s||!Array.isArray(s.members))return reply({error:'Chưa có dữ liệu Team.'},409);
+ if(b.action==='monitor34'){
+  const q=queue24(s),day=dateVN(),rooms=(q.rooms32||[]).filter(r=>r.date>=day&&['pending','open'].includes(r.status));
+  const ids=new Set(rooms.flatMap(r=>[...r.a,...r.b]));
+  const ready=await ready34(s,getStore({name:'p5am-auth22',consistency:'strong'}),ids);
+  return reply(invites32(s,q,{day,ready}).monitor34())
+ }
  if(b.action==='list')return reply(staffView24(s));
  if(!['match','cancelMatch','claim32'].includes(b.action))return reply({error:'Thao tác không hợp lệ.'},400);
  // Require a fresh state revision as well as queue revision: no blind write after roster changes.

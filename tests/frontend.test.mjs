@@ -206,8 +206,8 @@ test('demo records persist separately through reload, are excluded from full bac
 });
 test('local member-account simulation links existing IDs, with first-login and shared RSVP, without modifying S or backup',async()=>{
  const {run}=env();run("location.protocol='file:';ui.api=false; S.events=[{id:11,kind:'tap',name:'Buổi tập chung',date:'2099-12-31',status:'upcoming',players:[],rounds:[],att:[]}];demoApply21(S.events[0],{eventId:'11',rev:0,action:'config',capacity:1,open:true,common:true});const original22=JSON.stringify(S)");
- const a=await run("demoAccAPI22({action:'issue',memberId:'a'},true)");assert.equal(a.account.username,'THU-a');
- assert.equal((await run("demoAccAPI22({action:'login',username:'THU-a',password:'DEMO-MATKHAU'},false)")).mustChange,true);
+ const a=await run("demoAccAPI22({action:'issue',memberId:'a'},true)");assert.equal(a.account.username,'TV-M01');
+ assert.equal((await run("demoAccAPI22({action:'login',username:'TV-M01',password:'DEMO-MATKHAU'},false)")).mustChange,true);
  assert.equal((await run("demoAccAPI22({action:'home'},false)")).mustChange,true);
  await run("demoAccAPI22({action:'change',current:'DEMO-MATKHAU',password:'DEMO-DA-DOI'},false);");
  await run("demoAccAPI22({action:'respond',eventId:'11',choice:'yes'},false)");
@@ -258,7 +258,7 @@ test('challenge two sections keep existing kèo and signup queue; suggested doub
 });
 test('challenge demo personal account registration/cancel does not affect real data and requires first password change',async()=>{
  const {run}=env();run("location.protocol='file:';ui.api=false;const beforeCh24=JSON.stringify(S)");
- await run("demoAccAPI22({action:'issue',memberId:'a'},true)");await run("demoAccAPI22({action:'login',username:'THU-a',password:'DEMO-MATKHAU'},false)");
+ await run("demoAccAPI22({action:'issue',memberId:'a'},true)");await run("demoAccAPI22({action:'login',username:'TV-M01',password:'DEMO-MATKHAU'},false)");
  assert.equal((await run("demoAccAPI22({action:'challengeHome'},false)")).mustChange,true);
  await run("demoAccAPI22({action:'change',current:'DEMO-MATKHAU',password:'DEMO-DA-DOI'},false)");
  assert.equal((await run("demoAccAPI22({action:'challengeRegister',date:'2099-12-31',session:'sang',type:'don',role:'',note:''},false)")).requests.length,1);
@@ -281,7 +281,7 @@ test('v2.27 open signups on member overview, signup and cancellation in place, n
 test('v2.27 closed demo supports add, cancel and promotion, reusable guest has no account',async()=>{
  const {run}=env();
  run(`location.protocol='file:';ui.api=false;S.events=[{id:1,kind:'mini',date:'2099-12-30',status:'upcoming',type:'psgl',signupDraft23:true,rounds:[],players:[]}];const game=S.events[0];demoApply21(game,{eventId:'1',rev:0,action:'config',capacity:1,open:false});demoApply21(game,{eventId:'1',rev:1,action:'manual',memberId:'a',choice:'yes'});const g=demoGuest27(game,{eventId:'1',rev:2,guest:{name:'Khách A',g:'M',tier:'B-'}}).addedGuest`);
- assert.equal(run("g.init===initOf('M','B-')&&!demoEligible22(g)"),true);
+ assert.equal(run("g.init===initOf('M','B-')&&demoEligible22(g)&&!demoAccount22(g).issued30"),true);
  assert.equal(run('demoStatus21(demoRecord21(game),g.id).position'),1);
  run("demoApply21(game,{eventId:'1',rev:3,action:'manual',memberId:'a',choice:'no'})");
  assert.equal(run('miniConfirmed23(demoView21(game).record).ids[0]===g.id'),true);
@@ -351,7 +351,7 @@ test('v2.30 only pending, matching and unexpired entries can be included in the 
  run("const A30={memberId:'a',name:'A',username:'abc',issued30:true,issuance30:'r',status:'pending'};batch30.set('a',{ref:'r',until:Date.now()+1000,code:'DEMO'})");
  assert.equal(run('accountRows30([A30],true)[1][5]'),'DEMO');assert.equal(run('accountRows30([A30],false)[1][5]'),'');
  for(const patch of ["status:'active'","status:'locked'","status:'expired'","issuance30:'new'","inactive:true"])assert.equal(run('accountRows30([{...A30,'+patch+'}],true)[1][5]'),'');
- assert.equal(run("accountRows30([{...A30,guest:true}],true).length"),1);
+ assert.equal(run("accountRows30([{...A30,guest:true}],true).length"),2);
  assert.equal(run("batch30.get('a').until=0;current30(A30)"),'')
 });
 test('v2.30 personal timeline uses assigned courts, time order, team slots, own score and no imaginary times',()=>{
@@ -425,4 +425,52 @@ test('v2.33 keeps upcoming registrations visible and folds completed and cancell
  const html=run("panels32({member:{id:'a'},requests:[mk33('matched','2099-04-02',true),mk33('matched','2099-05-01'),mk33('cancelled','2099-05-02'),mk33('waiting','2099-04-15')],hub:{mine:[],closed:[],people:[],board:[]}})");
  const [active,past]=html.split('<details class="past33">');assert.ok(active.indexOf('15/04/2099')<active.indexOf('01/05/2099'));
  assert.match(past,/Đăng ký đã khép · 2/);assert.match(past,/Đã thi đấu/);assert.match(past,/Đã hủy/);
+});
+test('v2.35 signup cards describe each format, handle older events, and keep practice unchanged',()=>{
+ const {run}=env();
+ for(const [type,label] of Object.entries({rrT:'truyền thống',rrP:'chia đều',rrQ:'phân trình',pair:'cố định',psgl:'Đánh đơn',team:'đồng đội',tbal:'cân bằng trình',mlp:'Dreambreaker',mlpb:'Dreambreaker'})){
+  assert.ok(run("format35({kind:'mini',type:'"+type+"',signupDraft23:true})").includes(label))
+ }
+ assert.equal(run("format35({kind:'tap',type:'pair'})"),'');
+ assert.match(run("format35({kind:'giai',type:'<bad>'})"),/Chưa cập nhật/);
+ assert.match(run("format35({kind:'giai',type:'pair',cat:'mx',fmt:'rrsf',nc:2})"),/Đôi nam nữ.*Bán kết.*2 sân/);
+ assert.match(run("format35({kind:'mini',type:'rrT',cats:['F','X']})"),/Đôi nữ \/ Đôi nam nữ/);
+ assert.match(run("format35({kind:'mini',type:'rrQ',plan:{g:5},pc:3})"),/5 trận.người · 3 sân/);
+ assert.match(run("F.courts=['Sân A & B'];places35()"),/Sân A &amp; B.*Nhập sân khác/);
+});
+test('v2.35 draft details seed the schedule only for the corresponding type',()=>{
+ const {run}=env();
+ run("const draft35={signupIds23:['a','b','c','d'],originalType35:'pair',spec35:{cat:'mx',fmt:'rrsf'}};seedMiniDraft23(draft35,'pair')");
+ assert.equal(run("draft35.cat+' '+draft35.tf"),'mx rrsf');
+ assert.equal(run("seedMiniDraft23(draft35,'psgl').tf"),'rr');
+ assert.equal(run("seedMiniDraft23({signupIds23:[],originalType35:'rrT',spec35:{cats:['M','X']}},'rrT').rc.X"),1);
+});
+test('v2.36 include every username in Excel, including unissued guests and inactive profiles',()=>{
+ const {run}=env();
+ run("const all36=[{memberId:'1',name:'T',username:'TV-M01',g:'M',status:'none'},{memberId:'2',name:'A',username:'KH-M01',guest:true,g:'M',status:'pending',issuance30:'new',issued30:true,issueType30:'first'},{memberId:'3',name:'B',username:'KM-F01',guest:true,g:'F',status:'none'},{memberId:'4',name:'Y',username:'TV-F01',g:'F',inactive:true,status:'inactive'}];batch30.set('2',{ref:'new',until:Date.now()+1000,code:'DEMO'})");
+ const rows=run('accountRows30(all36,true)');
+ assert.equal(rows.length,5);assert.equal(rows.filter(x=>x[1]).length,5);assert.equal(rows.find(x=>x[1]==='KH-M01')[5],'DEMO');
+ assert.equal(rows.find(x=>x[1]==='KM-F01')[7],'Khách mời');assert.equal(rows.find(x=>x[1]==='TV-F01')[5],'');
+ assert.equal(run('accountRows30(all36,false).slice(1).every(x=>!x[5])'),true)
+});
+test('v2.36 demo supports members, guests and 100+ names with stable numbering',()=>{
+ const {run}=env();
+ const ids=run("assign36(Array.from({length:105},(_,i)=>({id:i,g:'M'})))");
+ assert.equal(ids[0].name,'TV-M01');assert.equal(ids[104].name,'TV-M105');
+ assert.equal(run("assign36([{id:3,guest:true,g:'F'}])[0].name"),'KM-F01')
+});
+test('v2.37 bulk candidates exclude all account records and temporary absence even when incorrectly marked none',()=>{
+ const {run}=env();
+ assert.equal(run("available37({status:'none',issued30:false,guest:true})"),true);
+ for(const data of ["issued30:true","inactive:true","status:'pending'","status:'locked'","status:'active'","status:'expired'","status:'reissue'"])assert.equal(run("available37({status:'none',"+data+"})"),false)
+});
+test('v2.37 demo bulk never overwrites an existing pending account or a locked user',async()=>{
+ const {run}=env();
+ run("location.protocol='file:';ui.api=false;S.members[1].guest=1;S.members[1].g='F'");
+ const api=code=>run("demoAccAPI22("+code+",true)");
+ const req="{action:'first37',memberId:'b',username:'KM-F01',guest:true}";
+ const r=await api(req);assert.equal(r.account.issueType30,'first');
+ assert.equal((await api(req)).skipped,true);
+ await api("{action:'lock',memberId:'b'}");assert.equal((await api(req)).skipped,true);
+ const b=(await api("{action:'list'}")).accounts.find(x=>x.memberId==='b');assert.equal(b.status,'locked');assert.equal(b.issuance30,r.account.issuance30)
 });

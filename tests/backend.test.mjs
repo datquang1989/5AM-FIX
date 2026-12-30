@@ -141,14 +141,14 @@ async function issue22(id){const r=await memberCall('issue',{memberId:id},'a-pas
 async function signIn22(issued){const r=await memberCall('login',{username:issued.account.username,password:issued.temporaryPassword});assert.equal(r.status,200);assert.equal((await r.json()).mustChange,true);const c=getCookie(r);assert.ok(c);assert.match(r.headers.get('set-cookie'),/Secure; HttpOnly; SameSite=Strict/);return c}
 async function activate22(id){const issued=await issue22(id),temp=await signIn22(issued);const r=await memberCall('change',{current:issued.temporaryPassword,password:realPass},'',temp);assert.equal(r.status,200);return {issued,cookie:getCookie(r),temp}}
 async function common22(id,capacity=1){const r=await rsvp(rr(id,'config',{capacity,open:true,common:true,rev:0}));assert.equal(r.status,200)}
-test('member account issuance uses existing IDs, not names; list has no passwords; guest and inactive rejected',async()=>{
- regFixture();const s=get('state');s.members[0].name=s.members[1].name='Same Name';s.members.push({id:'guest',name:'Guest',guest:1,init:2});put('state',s);
+test('member account issuance uses existing IDs, not names; list has no passwords; guests can sign in, inactive rejected',async()=>{
+ regFixture();const s=get('state');s.members[0].name=s.members[1].name='Same Name';s.members.push({id:'guest',name:'Guest',g:'F',guest:1,init:2});put('state',s);
  assert.equal((await memberCall('list')).status,403);assert.equal((await memberCall('issue',{memberId:'a'},'t-password')).status,403);
- assert.equal((await memberCall('issue',{memberId:'d'},'a-password')).status,409);assert.equal((await memberCall('issue',{memberId:'guest'},'a-password')).status,409);
+ assert.equal((await memberCall('issue',{memberId:'d'},'a-password')).status,409);assert.equal((await memberCall('issue',{memberId:'guest'},'a-password')).status,200);
  const a=await issue22('a'),b=await issue22('b');assert.notEqual(a.account.username,b.account.username);assert.notEqual(a.temporaryPassword,b.temporaryPassword);
  assert.deepEqual(get('state'),s);const list=await (await memberCall('list',{},'a-password')).json();
  assert.equal(list.accounts.length,5);assert.equal(list.accounts.find(x=>x.memberId==='a').status,'pending');assert.doesNotMatch(JSON.stringify(list),/temporaryPassword|passwordHash|salt|sessions/);
- const raw=records.get('p5am-auth22/'+a.account.username).data;assert.ok(!raw.includes(a.temporaryPassword));assert.match(raw,/passwordHash/);
+ const raw=[...records.entries()].find(([key,v])=>key.startsWith('p5am-auth22/')&&JSON.parse(v.data).memberId==='a')[1].data;assert.ok(!raw.includes(a.temporaryPassword));assert.match(raw,/passwordHash/);
 });
 test('forced password change, secure cookie, old session revoked, wrong origin rejected, staff API inaccessible',async()=>{
  regFixture();const a=await issue22('a'),c=await signIn22(a);
@@ -306,7 +306,7 @@ function memberScreen241(){
  const html=readFileSync(new URL('../public/index.html',import.meta.url),'utf8');
  const scripts=[...html.matchAll(/<script>([\s\S]*?)<\/script>/g)].map(m=>m[1]);
  let cookie='',nodes={},calls=[],modalHTML='';
- const modal={set innerHTML(s){modalHTML=s;nodes={};for(const m of s.matchAll(/\bid="([^"]+)"/g))nodes[m[1]]={value:'',type:'password',querySelector:()=>null};},get innerHTML(){return modalHTML}};
+ const modal={set innerHTML(s){modalHTML=s;nodes={};for(const m of s.matchAll(/\bid="([^"]+)"/g))nodes[m[1]]={value:'',type:'password',setAttribute(name,value){this[name]=value},querySelector:()=>null};},get innerHTML(){return modalHTML}};
  const box={querySelectorAll:()=>[]};
  const backdrop={innerHTML:''};const document={querySelector:s=>s==='#modal'?backdrop:s==='#app'?modal:s==='.acc22'||s==='.portal25'?box:nodes[s.slice(1)]||null,querySelectorAll:()=>[],addEventListener(){},getElementById:id=>nodes[id]||null};
  const ls={getItem(){return null},setItem(){},removeItem(){}};
@@ -674,4 +674,140 @@ test('v2.33 no phantom invitation badge after another account becomes unavailabl
  await ok32(memberCall('lock',{memberId:'a'},'a-password'));
  assert.equal((await ok32(call('b','home'))).invitationCount32,0);
  assert.equal((await ok32(call('b'))).hub.mine.length,0);
+});
+
+const slot34=(call,who,session='sang')=>ok32(call(who,'slot34',{date:'2099-12-31',session}));
+const staff34=(role='h-password')=>ok32(challengeCall24('monitor34',{},role));
+test('v2.34 full non-guest directory explains the three selectable names, busy slots and account eligibility',async()=>{
+ const call=await group32(4),s=get('state');
+ s.members.push({id:'off',name:'Inactive',inactive:true,g:'M',init:2.2},{id:'guest',name:'Guest',guest:true,g:'M',init:2.2});put('state',s);
+ const d=await slot34(call,'a');assert.equal(d.directory.length,5);
+ assert.deepEqual(d.directory.filter(m=>m.status==='ok').map(m=>m.id),['b','c','d']);
+ assert.equal(d.directory.find(m=>m.id==='none').status,'unavailable');
+ assert.equal(d.directory.find(m=>m.id==='off').status,'inactive');
+ assert.ok(!d.directory.some(m=>['a','guest'].includes(m.id)));
+ assert.equal((await call('a','invite32',create32(['a','none']))).status,400);
+ assert.equal((await staff34()).rows.length,0);
+ await ok32(call('b','challengeRegister',{date:'2099-12-31',session:'sang',type:'don',note:'Hidden note'}));
+ const p=await slot34(call,'a');
+ assert.ok(!JSON.stringify(p).includes('Hidden note'));assert.equal(p.directory.find(x=>x.id==='b').status,'busy');
+ assert.match((await slot34(call,'b')).self,/Chủ kèo/);
+ const conflict=await call('a','invite32',create32(['a','b']));
+ assert.equal(conflict.status,409);assert.match((await conflict.json()).error,/B đã bận/);
+ assert.equal((await staff34()).rows.length,0);
+ assert.equal((await ok32(call('b','home'))).invitationCount32,0);
+ assert.equal((await slot34(call,'a','toi')).directory.find(x=>x.id==='b').status,'ok');
+ const id=await invite32(call,['a','b'],[],{session:'toi',shared34:true});
+ assert.equal((await ok32(call('b','home'))).invitationCount32,1);
+ assert.equal((await ok32(call('b'))).hub.mine[0].id,id);
+ assert.match((await slot34(call,'a','toi')).self,/đã gửi/);
+ await ok32(answer32(call,id,'b','no'));assert.equal((await staff34()).rows.length,0);
+ assert.equal((await slot34(call,'a','toi')).self,'')
+});
+test('v2.34 direct and teammate invitations have a scoped staff summary, no terms or acceptance override',async()=>{
+ const call=await group32(4);
+ const id=await invite32(call,['a'],['b'],{shared34:true,note:'secret court'});
+ for(const role of ['a-password','h-password']){
+  const j=await staff34(role);assert.equal(j.rows.length,1);
+  const r=j.rows[0];assert.equal(r.sender,'A');assert.equal(r.kind,'direct');assert.deepEqual(r.waiting,['B']);
+  assert.ok(!JSON.stringify(j).includes(id));assert.ok(!JSON.stringify(j).includes('secret court'));
+ }
+ assert.equal((await challengeCall24('monitor34',{},'t-password')).status,403);
+ assert.ok(!JSON.stringify(await ok32(call('c'))).includes('secret court'));
+ assert.equal((await call('c','reply32',{id,choice:'yes'})).status,403);
+ await ok32(answer32(call,id,'b'));assert.equal((await staff34()).rows.length,0);
+ assert.equal(get('state').bets.length,1);assert.match((await slot34(call,'a')).self,/chính thức/);
+ const legacy=await invite32(call,['c','d']);assert.ok(!(await staff34()).rows[0].sender);
+ await ok32(answer32(call,legacy,'d','no'));
+ const t=await invite32(call,['c','d'],[],{shared34:true});await ok32(answer32(call,t,'d'));
+ const open=(await staff34()).rows[0];assert.equal(open.status,'open');assert.equal(open.confirmed,2);assert.deepEqual(open.names,['C','D']);
+});
+test('v2.34 changing active member in a second tab prevents an unintended send',async()=>{
+ const call=await group32(2);
+ assert.equal((await call('b','invite32',create32(['b','a'],[],{expected34:'a'}))).status,401);
+ assert.equal((await staff34()).rows.length,0)
+});
+test('v2.35 host format survives registration and member calendar, invalid categories rejected',async()=>{
+ regFixture();const a=await activate22('a');
+ const body=draftMiniBody(78935,1,{action:'createTournament30',type:'pair',cat:'mx',fmt:'rrsf',place:'Sân 3K'});
+ for(const invalid of [{cat:'sf'},{cats:['M']},{fmt:'bad'},{type:'rrP'},{type:'rrT',cat:'',fmt:'',cats:['X','X']}]){
+  assert.equal((await rsvp(req('rsvp','h-password',{...body,...invalid}))).status,400)
+ }
+ const res=await rsvp(req('rsvp','h-password',body));assert.equal(res.status,200);
+ const j=await (await memberCall('home',{eventId:body.eventId},'',a.cookie)).json();
+ for(const x of [j.selected,j.upcoming.find(e=>e.id===body.eventId)]){
+  assert.equal(x.cat,'mx');assert.equal(x.type,'pair');assert.equal(x.fmt,'rrsf');assert.equal(x.place,'Sân 3K');
+  assert.equal(x.own,undefined);assert.equal(x.signupDraft23,true)
+ }
+});
+test('v2.36 short logins survive rename, reordering, adding and removing profiles and simultaneous list reads',async()=>{
+ regFixture();const s=get('state');
+ s.members=[{id:'m4',g:'F'},{id:'random',g:'M'},{id:'g1',g:'M',guest:1},{id:'g2',g:'F',guest:1},{id:'other',g:'F',inactive:1}].map(m=>({...m,name:'Same',init:2.5}));put('state',s);
+ const list=async()=>Object.fromEntries((await (await memberCall('list',{},'a-password')).json()).accounts.map(m=>[m.memberId,m.username]));
+ const [a,b]=await Promise.all([list(),list()]);assert.deepEqual(a,b);
+ assert.deepEqual(a,{m4:'TV-F01',random:'TV-M01',g1:'KH-M01',g2:'KM-F01',other:'TV-F02'});
+ const acct=await activate22('m4');assert.equal(acct.issued.account.username,a.m4);
+ s.members.splice(1,1);s.members.reverse();s.members.push({id:'next',g:'M',name:'New',init:2});s.members[0].name='changed';put('state',s);
+ const later=await list();assert.equal(later.next,'TV-M02');assert.equal(later.g1,a.g1);assert.equal(later.m4,a.m4);
+ assert.equal((await (await memberCall('home',{},'',acct.cookie)).json()).member.username,a.m4)
+});
+test('v2.36 legacy logins, sessions and passwords remain valid, including a female member with a former M code',async()=>{
+ regFixture();const s=get('state');s.members=Array.from({length:14},(_,i)=>({id:'m'+(i+1),g:i===9?'F':'M',name:'A'+i,init:2.4}));
+ s.members.push({id:'long-historical-id',g:'F',name:'Other',init:2.5});put('state',s);
+ const actor=await activate22('m10'),second=await activate22('long-historical-id');
+ const auth=fakeStore('p5am-auth22');await auth.delete('account-names-v36');
+ let original;
+ for(const [key,rec] of records)if(key.startsWith('p5am-auth22/')){
+  const a=JSON.parse(rec.data);delete a.guest36;delete a.legacy36;rec.data=JSON.stringify(a);
+  if(a.memberId==='long-historical-id')original=a.username
+ }
+ const home=await (await memberCall('home',{},'',actor.cookie)).json();assert.equal(home.member.username,'TV-F01');
+ assert.equal((await (await memberCall('home',{},'',second.cookie)).json()).member.username,'TV-F02');
+ const names=(await (await memberCall('list',{},'a-password')).json()).accounts.map(x=>x.username);
+ assert.equal(names.includes('TV-M10'),false);assert.equal(new Set(names).size,15);
+ for(const [username,id] of [['TV-M10','m10'],['tv-f01','m10'],[original,'long-historical-id'],['TV-F02','long-historical-id']]){
+  const r=await memberCall('login',{username,password:realPass});assert.equal(r.status,200);
+  assert.equal((await (await memberCall('home',{},'',getCookie(r))).json()).member.id,id)
+ }
+});
+test('v2.36 guest can register, wait, cancel and see public results only, no internal Team or challenge data',async()=>{
+ regFixture();const s=get('state');s.members.push({id:'g1',guest:true,name:'Guest',init:2.45,g:'F',hn:'PRIVATE'});
+ s.news=[{title:'PRIVATE'}];s.members[0].g='M';s.members[0].aliases=['PRIVATE'];put('state',s);
+ const a=await activate22('g1'),m=await activate22('a');assert.equal(a.issued.account.username,'KM-F01');await common22(1,1);
+ const getGuest=async()=> (await memberCall('home',{withTeam:true,personal29:true},'',a.cookie)).json();
+ const j=await getGuest();assert.ok(j.member.guest);assert.ok(j.guestView36.standings.length);assert.equal(j.teamView,undefined);
+ assert.doesNotMatch(JSON.stringify(j),/PRIVATE|teamView|members|aliases|fund|challenge24|news|passwordHash/);
+ for(const action of ['challengeHome','slot34','challengeCounts33','challengeRegister','invite32'])assert.equal((await memberCall(action,{},'',a.cookie)).status,403);
+ const respondAs=async(who,choice)=> (await memberCall('respond',{eventId:'1',choice},'',who.cookie)).json();
+ await respondAs(m,'yes');const x=await respondAs(a,'yes');assert.equal(x.selected.registration.status,'waiting');assert.equal(x.teamView,undefined);
+ await respondAs(m,'no');assert.equal((await getGuest()).upcoming.find(e=>e.id==='1').registration.status,'confirmed');
+ assert.equal((await respondAs(a,'no')).selected.registration.status,'no');
+ assert.equal((await memberCall('respond',{eventId:'2',choice:'yes'},'',a.cookie)).status,409);
+ await memberCall('lock',{memberId:'g1'},'a-password');assert.equal((await memberCall('home',{},'',a.cookie)).status,401);
+});
+test('v2.37 only Admin can create a previously unissued account, rejects changed profiles and inactive members',async()=>{
+ regFixture();const s=get('state');s.members[0].g='M';s.members.push({id:'guest37',g:'F',name:'Guest',guest:1,init:2.5});put('state',s);
+ const {accounts}=await (await memberCall('list',{},'a-password')).json();
+ const first=(id,pw='a-password',opts={})=>{const {username,guest}=accounts.find(x=>x.memberId===id);return memberCall('first37',{memberId:id,username,guest,...opts},pw)};
+ for(const pw of ['h-password','t-password',''])assert.equal((await first('a',pw)).status,403);
+ assert.equal((await first('d')).status,409);
+ assert.equal((await first('a',undefined,{guest:true})).status,409);
+ assert.equal((await first('guest37',undefined,{username:'TV-M01'})).status,409);
+ const a=await (await first('a')).json(),g=await (await first('guest37')).json();
+ assert.equal(a.account.issueType30,'first');assert.equal(g.account.username,'KM-F01');assert.notEqual(g.temporaryPassword,a.temporaryPassword);
+ assert.deepEqual(await (await first('guest37')).json(),{skipped:true});await signIn22(g);await signIn22(a)
+});
+test('v2.37 overlapping first-only requests return exactly one password and leave previously issued records unchanged',async()=>{
+ regFixture();const user=await activate22('b');await issue22('c');await memberCall('lock',{memberId:'c'},'a-password');
+ const {accounts}=await (await memberCall('list',{},'a-password')).json();
+ const first=async id=>{const {username,guest}=accounts.find(x=>x.memberId===id);return (await memberCall('first37',{memberId:id,username,guest},'a-password')).json()};
+ const [one,two]=await Promise.all([first('a'),first('a')]);assert.equal([one,two].filter(x=>x.skipped).length,1);
+ const issued=one.skipped?two:one;assert.ok(issued.temporaryPassword);
+ const before=structuredClone(records);
+ for(const id of ['a','b','c'])assert.deepEqual(await first(id),{skipped:true});
+ assert.deepEqual(records,before);assert.equal((await memberCall('home',{},'',user.cookie)).status,200);
+ await signIn22(issued);
+ for(const [k,v] of records)if(k.startsWith('p5am-auth22/')&&JSON.parse(v.data).memberId==='a')v.data=JSON.stringify({...JSON.parse(v.data),tempUntil:1});
+ assert.deepEqual(await first('a'),{skipped:true});const s=get('state');s._accountEpoch22='restored';put('state',s);
+ assert.deepEqual(await first('a'),{skipped:true})
 });

@@ -1,3 +1,4 @@
+import {signupSpec35} from './format35.mjs';
 // v2.23: registration-first Mini Game. The event shell and RSVP are created atomically.
 import {validId,validCap,canOpen,recordOf} from './rsvp.mjs';
 export const MINI_TYPES=['rrT','rrP','rrQ','pair','psgl','team','tbal','mlp','mlpb'];
@@ -8,12 +9,13 @@ export function buildMiniSignup(b,owner){
  if(!validId(b.eventId)||!Number.isSafeInteger(id)||id<=0||String(id)!==b.eventId||!name||name.length>80||place.length>60||
  !['sang','chieu','toi'].includes(b.session)||!MINI_TYPES.includes(b.type)||!validCap(b.capacity)||
  typeof b.common!=='boolean'||!timeOk(b.t0)||!timeOk(b.t1)||b.t0&&b.t1&&b.t1<=b.t0)return null;
- const e={id,kind,type:b.type,name,date:b.date,session:b.session,status:'upcoming',players:[],rounds:[],scoreV:2,signupDraft23:true,...(owner?{own:owner}:{}),...(place?{place}:{}),...(b.t0?{t0:b.t0}:{}),...(b.t1?{t1:b.t1}:{})};
+ const spec=signupSpec35(b);if(!spec)return null;
+ const e={id,kind,type:b.type,...spec,name,date:b.date,session:b.session,status:'upcoming',players:[],rounds:[],scoreV:2,signupDraft23:true,...(owner?{own:owner}:{}),...(place?{place}:{}),...(b.t0?{t0:b.t0}:{}),...(b.t1?{t1:b.t1}:{})};
  return canOpen(e)?e:null
 }
 const isDraft=e=>e?.signupDraft23===true;
 const isFinal=e=>e?.signupFinalized23===true;
-export const draftShape=e=>['mini','giai'].includes(e.kind)&&MINI_TYPES.includes(e.type)&&e.status==='upcoming'&&!e.lock&&!e.teams&&!isFinal(e)&&e.players?.length===0&&e.rounds?.length===0;
+export const draftShape=e=>['mini','giai'].includes(e.kind)&&MINI_TYPES.includes(e.type)&&!!signupSpec35(e)&&e.status==='upcoming'&&!e.lock&&!e.teams&&!isFinal(e)&&e.players?.length===0&&e.rounds?.length===0;
 export function guardMini(next,previous,{restore=false}={}){
  const before=new Map((previous?.events||[]).map(e=>[String(e.id),e]));
  for(const e of next.events||[]){

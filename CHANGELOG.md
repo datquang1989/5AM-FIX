@@ -1,3 +1,19 @@
+# v2.37 — 30/12/2026
+
+Quản trị có thể cấp lần đầu hàng loạt cho thành viên và khách mời rồi xuất một file Excel. Máy chủ chỉ tạo tài khoản mới nếu chưa tồn tại. Bảy tab cá nhân có màu, biểu tượng và cách trình bày mới. Xem [hướng dẫn v2.37](HUONG-DAN-NANG-CAP-v2.37.md).
+
+# v2.36 — 30/12/2026
+
+Tên đăng nhập tách theo nhóm thành viên, khách mời và giới tính. Khách có thể xem lịch, kết quả, xếp hạng và đăng ký hoạt động mở. Excel liệt kê đầy đủ tên đăng nhập, kể cả chưa cấp mật khẩu. Xem [hướng dẫn v2.36](HUONG-DAN-NANG-CAP-v2.36.md).
+
+# v2.35 — 30/12/2026
+
+Thẻ đăng ký nhanh của thành viên hiển thị thể thức, nội dung và các vòng thi đấu. Chủ kèo có thể chọn sân quen, nhập sân khác và xem trước nội dung ngay khi mở đăng ký Mini Game hoặc Giải đấu. Xem [hướng dẫn v2.35](HUONG-DAN-NANG-CAP-v2.35.md).
+
+# v2.34 — 30/12/2026
+
+Hiện danh sách thành viên kèm trạng thái mời của từng buổi, kiểm tra trùng lịch, xác nhận gửi, phân biệt lời mời đã gửi và cần trả lời. Chủ kèo và Admin có thể theo dõi tiến độ. Cập nhật đồng bộ máy chủ và giao diện theo [hướng dẫn v2.34](HUONG-DAN-NANG-CAP-v2.34.md).
+
 # v2.33 — 30/12/2026
 
 Thách đấu trên điện thoại có menu thu gọn, số lời mời, điểm và tổng trình, bộ lọc đội có thể nhận kèo, hai đội đối đầu, giờ hẹn và sân. Ngày hiển thị theo ngày/tháng/năm. Xem [hướng dẫn v2.33](HUONG-DAN-NANG-CAP-v2.33.md) trước khi cập nhật giao diện và Netlify Functions.
