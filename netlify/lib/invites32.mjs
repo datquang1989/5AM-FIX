@@ -8,10 +8,13 @@ export function invites32(s,q,ctx){
  const ids=r=>[...r.a,...r.b],find=id=>rooms.find(r=>r.id===id);
  const active=r=>r&&r.date>=day&&['pending','open'].includes(r.status)&&ids(r).every(enabled);
  const published=r=>active(r)&&r.status==='open'&&r.kind==='team';
+ const readyPair=r=>r.b.length===2&&r.b.every(id=>r.yes.includes(id));
+ const allowed=(r,id)=>r.kind!=='join'||r.b.includes(id)||readyPair(r);
+ const waiting=r=>ids(r).filter(id=>allowed(r,id)&&!r.yes.includes(id));
  const reason=(id,r)=>{
   if(q.entries.some(x=>x.memberId===id&&same(x,r)&&x.status==='waiting'))return 'đang chờ Chủ kèo ghép';
   if(s.bets.some(b=>b.date===r.date&&b.challengeSession24===r.session&&[...b.a,...b.b].some(x=>String(x)===id)))return 'đã có kèo chính thức';
-  const room=rooms.find(x=>x.kind!=='offer'&&x.id!==r.id&&same(x,r)&&active(x)&&x.yes.includes(id));
+  const room=rooms.find(x=>x.kind!=='offer'&&(x.kind!=='join'||x.b.includes(id))&&x.id!==r.id&&same(x,r)&&active(x)&&x.yes.includes(id));
   return !room?'':room.status==='open'?'đã có đội tìm đối thủ':room.owner===id?'đã gửi lời mời trong buổi này':'đã xác nhận một lời mời khác'
  };
  const busy=(id,r)=>!!reason(id,r);
@@ -36,7 +39,7 @@ export function invites32(s,q,ctx){
    if(r.date<day||!['pending','open'].includes(r.status))continue;
    const shared=r.shared34===true;
    rows.push({kind:r.kind,type:r.type,date:r.date,session:r.session,status:active(r)?r.status:'unavailable',
-    total:ids(r).length,confirmed:r.yes.length,...(shared?{sender:display(r.owner),waiting:ids(r).filter(i=>!r.yes.includes(i)).map(display),names:ids(r).map(display)}:{})})
+    ...(r.kind==='join'?{stage40:r.b.length===1?'seek':readyPair(r)?'opponents':'named'}:{}),total:r.kind==='join'?4:ids(r).length,confirmed:r.yes.length,...(shared?{sender:display(r.owner),waiting:waiting(r).map(display),names:ids(r).map(display)}:{})})
   }
   return {rows:rows.reverse()}
  }
@@ -53,10 +56,15 @@ export function invites32(s,q,ctx){
  };
  function view(me){
   const people=s.members.filter(m=>enabled(String(m.id))).map(m=>({id:String(m.id),name:m.name,g:m.g,alt:m.alt}));
-  const visible=r=>ids(r).includes(me)&&r.status!=='matched';
+  const visible=r=>allowed(r,me)&&ids(r).includes(me)&&r.status!=='matched';
   const mine=rooms.filter(visible).map(r=>({...r,status:['pending','open'].includes(r.status)&&!active(r)?'expired':r.status})).reverse();
+  const seekers=new Map();
+  for(const x of rooms)if(x.kind==='join'&&x.b.length===1&&active(x)){
+   const id=x.refs[0];if(!seekers.has(id))seekers.set(id,[]);
+   seekers.get(id).push({id:x.id,owner:x.owner})
+  }
   return {people,price,version34:q.rev,mine:mine.filter(r=>['pending','open'].includes(r.status)),closed:mine.filter(r=>!['pending','open'].includes(r.status)).slice(0,10),
-   board:rooms.filter(published).map(({id,type,date,session,owner,a,note,per,price})=>({id,type,date,session,owner,a,note,per,price})).sort((a,b)=>a.date.localeCompare(b.date))};
+   board:rooms.filter(published).map(({id,type,date,session,owner,a,note,per,price})=>({id,type,date,session,owner,a,note,per,price,...(type==='doi'?{seek40:seekers.get(id)||[]}:{} )})).sort((a,b)=>a.date.localeCompare(b.date))};
  }
  function close(r,status){
   r.status=status;
@@ -64,8 +72,8 @@ export function invites32(s,q,ctx){
  }
  function finish(r){
   if(q.entries.length+ids(r).length>5000)return fail('Danh sách đăng ký đã đầy.');
-  if(r.kind==='offer'&&!r.refs.every(k=>published(find(k))))return fail('Đội hình đã thay đổi. Hãy tải lại.');
-  if(ids(r).some(id=>!enabled(id)||busy(id,r)&&r.kind!=='offer'))return fail('Có người đã bận hoặc không còn đủ điều kiện.');
+  if(['offer','join'].includes(r.kind)&&!r.refs.every(k=>published(find(k))))return fail('Đội hình đã thay đổi. Hãy tải lại.');
+  if(ids(r).some(id=>!enabled(id)||r.kind!=='offer'&&busy(id,r.kind==='join'&&r.a.includes(id)?find(r.refs[0]):r)))return fail('Có người đã bận hoặc không còn đủ điều kiện.');
   if(r.kind==='offer'&&r.refs.some(k=>{const t=find(k);return t.a.some(id=>busy(id,t))}))return fail('Có người đã có lịch trong buổi này.');
   const a=sorted(r.a,r.type),b=sorted(r.b,r.type);
   if(!a||!b)return fail('MLP cần 2 nam và 2 nữ mỗi bên.');
@@ -87,16 +95,17 @@ export function invites32(s,q,ctx){
   if(b.action==='reply32'){
    const r=find(b.id);
    if(!r)return fail('Lời mời không còn mở. Bấm Tải lại để xem kèo mới nhất.');
-   if(!ids(r).includes(me))return fail('Bạn không thuộc lời mời này.',403);
+   if(!ids(r).includes(me)||!allowed(r,me))return fail('Bạn không thuộc lời mời này.',403);
    if(!['open','pending'].includes(r.status)||r.date<day)return fail('Lời mời đã khép lại. Hãy tải lại.');
    if(b.choice==='no'){
     close(r,r.yes.includes(me)?'withdrawn':'declined');
     message=r.kind==='offer'?'Đã dừng đề nghị. Hai đội vẫn có thể tìm đối thủ.':'Đã khép lời mời.'
    }else{
     if(b.choice!=='yes'||!active(r)||r.status!=='pending'||r.yes.includes(me))return fail('Lời mời đã thay đổi. Hãy tải lại.');
-    if(r.kind==='offer'&&!r.refs.every(k=>published(find(k))))return fail('Đội hình không còn mở.');
-    if(r.kind!=='offer'&&busy(me,r))return fail('Bạn đã có lịch hoặc đăng ký khác trong buổi này.');
+    if(['offer','join'].includes(r.kind)&&!r.refs.every(k=>published(find(k))))return fail('Đội hình không còn mở.');
+    if(r.kind!=='offer'&&busy(me,r.kind==='join'&&r.a.includes(me)?find(r.refs[0]):r))return fail('Bạn đã có lịch hoặc đăng ký khác trong buổi này.');
     r.yes.push(me);message='Đã đồng ý. Đang chờ các thành viên còn lại.';
+    if(r.kind==='join'&&r.b.includes(me))message='Đã ghép đôi. Đề nghị đã tự gửi đến '+r.a.map(display).join(' & ')+'.';
     if(r.yes.length===ids(r).length){
      if(r.kind==='team'){
       if(!sorted(r.a,r.type))return fail('Đội MLP cần 2 nam và 2 nữ.');
@@ -109,6 +118,29 @@ export function invites32(s,q,ctx){
   }else{
    if(rooms.filter(r=>r.owner===me&&now-r.at<86400000).length>=40)return fail('Đã đạt giới hạn lời mời trong ngày.',429);
    if(rooms.filter(r=>active(r)&&r.owner===me).length>=20)return fail('Đang có quá nhiều lời mời mở.');
+   if(b.action==='join40'||b.action==='pick40'){
+    const target=find(b.target);
+    if(!published(target)||target.type!=='doi'||target.a.length!==2||target.a.includes(me))return fail('Cặp này không còn mở hoặc bạn đang ở trong cặp.');
+    if(target.a.some(id=>busy(id,target)))return fail('Cặp này đã có lịch. Hãy tải lại bảng.');
+    if(b.action==='pick40'){
+     const request=find(b.request);
+     if(!request||request.kind!=='join'||!active(request)||request.refs?.[0]!==target.id||request.b.length!==1||request.owner===me)return fail('Suất này đã có người nhận hoặc đã được rút.');
+     if(busy(request.owner,request)||busy(me,target))return fail('Đã có người bận trong buổi này.');
+     request.b.push(me);request.yes.push(me);
+     message='Đã ghép đôi. Đã gửi đề nghị tới '+target.a.map(display).join(' & ')+'.'
+    }else{
+     if(!['seek','named'].includes(b.mode))return fail('Hãy chọn cách tìm đồng đội.',400);
+     const partner=b.mode==='named'?b.partner:null;
+     if(b.mode==='named'&&(!enabled(partner)||partner===me||target.a.includes(partner)))return fail('Chọn đồng đội khác, có tài khoản hoạt động.',400);
+     const players=partner?[me,partner]:[me];
+     const problem=conflict34(me,players,target);if(problem)return fail(problem);
+     if(rooms.filter(r=>active(r)).length>=1000)return fail('Danh sách đang đầy.');
+     const {date,session,per,price,note}=target;
+     rooms.push({id:uid(),kind:'join',type:'doi',a:[...target.a],b:players,refs:[target.id],yes:[me],owner:me,status:'pending',at:now,
+       date,session,per,price,note,shared34:b.shared34===true&&target.shared34===true});
+     message=partner?'Đã mời '+display(partner)+'. Khi đồng đội đồng ý, đề nghị sẽ tự gửi cho cặp đối thủ.':'Đã đăng tìm đồng đội cho đúng kèo này. Người đủ điều kiện đầu tiên nhận lời sẽ ghép cùng bạn.'
+    }
+   }else{
    let spec;
    if(b.action==='take32'){
     const source=find(b.source),target=find(b.target);
@@ -139,10 +171,20 @@ export function invites32(s,q,ctx){
    if(rooms.filter(r=>active(r)).length>=1000)return fail('Danh sách đang đầy.');
    const shared34=b.shared34===true&&(spec.kind!=='offer'||spec.refs.every(k=>find(k)?.shared34===true));
    rooms.push({...spec,shared34,id:uid(),owner:me,yes:[me],at:now,status:'pending'})
+   }
   }
+  const commitment=b.action==='reply32'?find(b.id):b.action==='pick40'?find(b.request):rooms.at(-1);
+  if(commitment&&active(commitment)&&commitment.kind!=='offer'&&commitment.yes.includes(me))release40(me,commitment);
   q.rooms32=rooms.filter(r=>r.date>=day&&r.status!=='matched'&&(['open','pending'].includes(r.status)||now-r.at<7*86400000));
   q.rev++;
   return {ok:true,message}
  }
- return {view,apply,busy,slot34,monitor34}
+ // Called in the same write as the new commitment. Never cancel a published team.
+ function release40(id,slot){
+  for(const x of rooms){
+   if(x.status!=='pending'||!same(x,slot)||x.yes.includes(id))continue;
+   if(x.kind==='join'&&x.b.includes(id))close(x,'closed')
+  }
+ }
+ return {view,apply,busy,slot34,monitor34,release40}
 }

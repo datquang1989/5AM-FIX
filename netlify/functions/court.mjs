@@ -1,3 +1,4 @@
+import {withStaff42,log42} from '../lib/roles42.mjs';
 import { getStore } from "@netlify/blobs";
 import { readRecord, writeRecord, conflict, snapshotBefore } from "../lib/safe-store.mjs";
 import { createHash, timingSafeEqual } from "node:crypto";
@@ -20,8 +21,8 @@ const roleOf = (req) => {
   return "";
 };
 
-export default async (req) => {
-  const role = roleOf(req);
+export default withStaff42(async (req,actor42)=>{
+  const role = actor42?(actor42.admin||actor42.role==='treasurer'?actor42.role:''):roleOf(req);
   if (!role) { await wait(800); return new Response("forbidden", { status: 403 }); }
   const store = getStore({ name: "p5am", consistency: "strong" });
   const entry=await readRecord(store,"court"),cur=entry.data||{versions:[]};
@@ -48,10 +49,12 @@ export default async (req) => {
     } else return new Response("bad request", { status: 400 });
     cur.rev=Number(cur.rev||0)+1;
     if(JSON.stringify(cur).length>4_000_000)return new Response("court history too large",{status:413});
+    if(b.action==='restore'&&b.check38===true)return Response.json({checked38:true});
     await snapshotBefore("court",entry);
     if(!await writeRecord(store,"court",cur,entry.etag))return conflict();
+    await log42(actor42,'Cập nhật tiền sân');
     return Response.json({ ok: true, versions: cur.versions, rev:cur.rev||0, role });
   }
   return new Response("method not allowed", { status: 405 });
-};
+});
 export const config = { path: "/api/court" };

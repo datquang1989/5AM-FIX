@@ -1,3 +1,4 @@
+import {withStaff42,log42} from '../lib/roles42.mjs';
 import { getStore } from "@netlify/blobs";
 import { createHash, timingSafeEqual, randomBytes } from "node:crypto";
 
@@ -17,7 +18,7 @@ const kind = (b) => {
   return "";
 };
 
-export default async (req) => {
+export default withStaff42(async (req,actor42)=>{
   const store = getStore({ name: "p5am-img", consistency: "strong" });
   const id = new URL(req.url).searchParams.get("id") || "";
   if (req.method === "GET") {
@@ -35,7 +36,7 @@ export default async (req) => {
   if (req.method === "POST" || req.method === "PUT" || req.method === "DELETE") {
     const given = dec(req.headers.get("x-admin")).trim();
     const ap = (Netlify.env.get("ADMIN_PASSWORD") || "").trim();
-    if (!(ap && given.length > 0 && same(given, ap))) { await wait(800); return new Response("forbidden", { status: 403 }); }
+    if (!actor42?.admin&&!(ap && given.length > 0 && same(given, ap))) { await wait(800); return new Response("forbidden", { status: 403 }); }
     if (req.method === "DELETE") {
       if (!ID.test(id)) return new Response("bad request", { status: 400 });
       await store.delete(id);
@@ -61,5 +62,5 @@ export default async (req) => {
     return Response.json({ id: nid });
   }
   return new Response("method not allowed", { status: 405 });
-};
+});
 export const config = { path: "/api/img" };

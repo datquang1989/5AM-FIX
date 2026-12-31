@@ -1,3 +1,57 @@
+# v2.47 · 31/12/2026 · 5AM LAB
+
+Làm mới trang công khai, thanh tab và thẻ đăng ký. Tổng quan thành viên có điểm trình, tỷ lệ thắng và đường dẫn đến lịch trận cá nhân. Ảnh bìa có thể thay bằng công cụ cục bộ trong [bản xem trước](5AM-Xem-truoc-v2.47.html).
+
+Xem [hướng dẫn nâng cấp LAB và đổi ảnh Team](HUONG-DAN-NANG-CAP-v2.47.md).
+
+# v2.46 · 31/12/2026 · 5AM LAB
+
+Thanh 10 mục Team có biểu tượng, cuộn ngang và giữ ở đầu màn hình. Giao diện navy và xanh chanh đổi sáng tối theo thiết bị. Thêm cài đặt PWA, trạng thái kết nối, trang dự phòng và cập nhật có xác nhận.
+
+Xem [hướng dẫn cài đặt và nâng cấp LAB](HUONG-DAN-NANG-CAP-v2.46.md).
+
+# v2.45 · 31/12/2026 · 5AM LAB
+
+Thêm Ví của tôi, nhắc công nợ theo tài khoản và đối chiếu phiếu thu. Quản trị và Thủ quỹ có thể chia tiền sân theo điểm danh, tạo đợt thu quỹ, ghi thu từng phần, kiểm quỹ và xuất Excel 7 trang tính.
+
+Xem [hướng dẫn quản lý công nợ, sao lưu và nâng cấp LAB](HUONG-DAN-NANG-CAP-v2.45.md).
+
+# v2.44 · 31/12/2026 · 5AM LAB
+
+Thêm hồ sơ VĐV trong **Cá nhân → Của tôi**, biểu đồ điểm đơn và đôi trong **Phong độ**, chuỗi kết quả, thống kê đồng đội và đối thủ, thứ hạng giải đã kết thúc. Giữ nguyên công thức điểm Team và cấu trúc dữ liệu v2.43.
+
+Xem [hướng dẫn v2.44 và cách cập nhật LAB](HUONG-DAN-NANG-CAP-v2.44.md).
+
+# v2.43 · 31/12/2026 · 5AM LAB
+
+Thêm chuông thông báo cá nhân, trạng thái đã đọc theo tài khoản, liên kết tới lời mời, kèo và lịch sân. Bổ sung nhắc giờ khi mở app và xuất lịch cá nhân nhiều vòng sang tệp iCalendar.
+
+Xem [cách dùng và cập nhật riêng cho LAB](HUONG-DAN-NANG-CAP-v2.43.md).
+
+# v2.42 · 31/12/2026 · 5AM LAB
+
+Dùng một tài khoản thành viên để đổi giữa các vai được cấp. Phân quyền trực tiếp từ danh sách tài khoản, liên kết với Chủ kèo cũ và xem nhật ký quản lý. Giữ đường đăng nhập quản lý cũ cho Admin gốc và các tài khoản hiện có.
+
+Đọc [hướng dẫn phân quyền v2.42](HUONG-DAN-NANG-CAP-v2.42.md) khi cập nhật LAB. Các hướng dẫn cũ bên dưới chỉ dùng để tham khảo theo phiên bản.
+
+# v2.41 — 31/12/2026
+
+Kiểm tra số liệu ngay trên Tổng quan, so sánh mã trước khôi phục và mở rộng đối chiếu sau khi ghi. Kiểm tra ngày, mã trùng, số tiền trong sổ quỹ. Tách dữ liệu mô phỏng khi thay danh sách hồ sơ. Giãn thời gian thử lại khi nhiều thành viên hoặc người nhận link đăng ký cùng lúc. Chỉnh thang điểm trình ở Hỏi/Đáp trên điện thoại nhỏ.
+
+Đọc [hướng dẫn cập nhật và quay lại](HUONG-DAN-NANG-CAP-v2.41.md) trước khi triển khai. Ưu tiên hướng dẫn phiên bản này khi tài liệu cũ mô tả cách dùng hoặc phân quyền khác.
+
+# v2.40 — 30/12/2026
+
+Thành viên đi một mình có thể đăng tìm đồng đội hoặc mời đích danh ngay trên thẻ của cặp muốn gặp. Khi đủ cặp, app tự gửi đề nghị tới hai đối thủ. Phân biệt đồng ý lập đội với đồng ý thi đấu. Chủ kèo được gợi ý trước đội hình đơn, đôi. Xem [hướng dẫn v2.40](HUONG-DAN-NANG-CAP-v2.40.md).
+
+# v2.39 — 30/12/2026
+
+Đối chiếu giao dịch và kèo trước và sau khi nhập JSON. Chọn tháng có dữ liệu, mở kèo đã chốt và đối chiếu thực thu riêng với phân bổ công nợ. Sửa lỗi nhập lại bản cục bộ có tham chiếu ảnh. Xem [hướng dẫn v2.39](HUONG-DAN-NANG-CAP-v2.39.md).
+
+# v2.38 — 30/12/2026
+
+Đồng bộ 7 tab cá nhân với menu chính. Thêm trang công khai có lịch, kết quả, xếp hạng và phần Khám phá. Quản trị có thể tải một file JSON toàn Team, xem trước và kiểm tra trước khi khôi phục, đồng thời vẫn dùng JSON cơ bản hoặc dán văn bản. Xem [hướng dẫn v2.38](HUONG-DAN-NANG-CAP-v2.38.md).
+
 # v2.37 — 30/12/2026
 
 Quản trị có thể cấp lần đầu hàng loạt cho thành viên và khách mời rồi xuất một file Excel. Máy chủ chỉ tạo tài khoản mới nếu chưa tồn tại. Bảy tab cá nhân có màu, biểu tượng và cách trình bày mới. Xem [hướng dẫn v2.37](HUONG-DAN-NANG-CAP-v2.37.md).

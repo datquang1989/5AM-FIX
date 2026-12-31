@@ -333,7 +333,7 @@ test('first login uses two new-password fields, confirms success, logout and fre
  await screen.change('short');assert.match(screen.el('accMsg22').textContent,/12–128/);
  await screen.change(a.temporaryPassword);assert.deepEqual(screen.calls,['login']);
  await screen.change(realPass);assert.match(screen.html(),/Đổi mật khẩu thành công/);assert.match(screen.html(),/data-act="my26"/);
- assert.deepEqual(screen.calls,['login','change','home']);
+ await screen.run('queue43');assert.deepEqual(screen.calls,['login','change','home','inbox43']);
  await screen.run('memberLogout22()');await screen.login(a.account.username,realPass);
  assert.match(screen.html(),/data-act="my26"/);assert.ok(!screen.el('memChange22'));
  await screen.run("personal26('profile')");screen.el('memChangeBtn22').onclick();assert.ok(screen.el('memCurrent22'));
@@ -810,4 +810,289 @@ test('v2.37 overlapping first-only requests return exactly one password and leav
  for(const [k,v] of records)if(k.startsWith('p5am-auth22/')&&JSON.parse(v.data).memberId==='a')v.data=JSON.stringify({...JSON.parse(v.data),tempUntil:1});
  assert.deepEqual(await first('a'),{skipped:true});const s=get('state');s._accountEpoch22='restored';put('state',s);
  assert.deepEqual(await first('a'),{skipped:true})
+});
+
+test('v2.38 full restore checks roster, keeps only matching local access and closes invitations',async()=>{
+ regFixture();const s=get('state');s.members[0].g='M';s.members[1].g='F';s.members[1].guest=true;
+ s.challenge24={rev:1,entries:[],rooms32:[{id:'r1',kind:'team',owner:'a',date:'2099-12-31',session:'sang',type:'doi',a:['a','c'],b:[],yes:['a'],status:'pending',at:123,per:2,price:10000,note:'test',shared34:true}]};
+ put('state',s);const a=await activate22('a');await common22(1,2);
+ const pw='a-password',snap=await(await state(req('state',pw))).json(),extra=await(await backup(req('backup?extra38=1',pw))).json();
+ const reg=await(await rsvp(req('rsvp?backup=1',pw))).json();
+ assert.equal(extra.rev,snap._rev);assert.equal(extra.names.length,4);assert.equal(extra.rooms.length,1);
+ assert.equal(extra.names.find(r=>r.id==='b').name,'KM-F01');
+ assert.doesNotMatch(JSON.stringify(extra),/pass(word)?|token|cookie|hash|epoch/i);
+ const data={...snap,rsvp21:reg.records,plan38:{keep:true,names:extra.names,rooms:extra.rooms},restore:true};
+ const old=get('state');const probe=d=>state(req('state',pw,{...d,check38:true}));
+ assert.equal((await(await probe(data)).json()).checked38,true);
+ const diff=clone(data);diff.members[0].name='Another';assert.equal((await probe(diff)).status,409);
+ const changed=clone(data);changed.plan38.names.find(r=>r.id==='a').name='TV-M919';assert.equal((await probe(changed)).status,409);
+ const broken=clone(data);broken.plan38.rooms[0].a=null;assert.equal((await probe(broken)).status,400);
+ assert.equal((await state(req('state','h-password',{...data,check38:true}))).status,403);
+ assert.equal((await backup(req('backup?extra38=1','h-password'))).status,403);
+ assert.deepEqual(get('state'),old);
+ assert.equal((await state(req('state',pw,data))).status,200);
+ const restored=get('state');assert.equal(restored.challenge24.rooms32[0].status,'closed');assert.equal(restored.rsvp21[0].open,false);
+ assert.equal((await memberCall('home',{},'',a.cookie)).status,200);
+ reset();records.delete('p5am/state');data.plan38.keep=false;data._rev=0;
+ assert.equal((await probe(data)).status,200);assert(!records.has('p5am-auth22/account-names-v36'));
+ assert.equal((await state(req('state',pw,data))).status,200);
+ assert.deepEqual((await fakeStore('p5am-auth22').get('account-names-v36')).rows,extra.names);
+ assert.deepEqual(get('state').members,snap.members);
+});
+test('v2.38 fund and court preflight never write, stale revisions stop import',async()=>{
+ reset();const pw='a-password',f={full38:true,tx:[tx('t1')],balls:[],rev:1},c={action:'restore',versions:[{id:'v'}],rev:0};
+ const before=clone(records);
+ assert.equal((await(await fund(req('fund',pw,{...f,check38:true}))).json()).checked38,true);
+ assert.equal((await(await court(req('court',pw,{...c,check38:true}))).json()).checked38,true);
+ assert.equal((await court(req('court',pw,{...c,rev:4,check38:true}))).status,409);
+ assert.equal((await fund(req('fund',pw,{...f,rev:4,check38:true}))).status,409);
+ assert.equal((await fund(req('fund','t-password',{...f,check38:true}))).status,403);
+ assert.deepEqual(records,before);
+});
+
+const join40=(call,target,partner,me='c')=>call(me,'join40',{target,mode:partner?'named':'seek',partner,shared34:true});
+test('v2.40 named partner accepts once. Opponents see an invitation only once the second pair exists',async()=>{
+ const call=await group32(),t=await invite32(call,['a','b'],[],{shared34:true,note:'06:15 · Court A',per:4});
+ assert.equal((await ok32(call('c'))).hub.board.length,0);
+ await ok32(answer32(call,t,'b'));
+ const r=(await ok32(join40(call,t,'d'))).hub.mine[0];
+ assert.deepEqual(r.yes,['c']);assert.equal(r.note,'06:15 · Court A');assert.equal(r.per,4);
+ const count=async me=>(await ok32(call(me,'challengeCounts33'))).invitationCount32;
+ assert.equal(await count('d'),1);assert.equal(await count('a'),0);assert.equal(await count('b'),0);
+ assert.equal((await ok32(call('a'))).hub.mine.length,1);assert.equal((await ok32(call('e'))).hub.mine.length,0);
+ assert.equal((await answer32(call,r.id,'a')).status,403);
+ await ok32(answer32(call,r.id,'d'));assert.equal(await count('a'),1);assert.equal(await count('b'),1);
+ assert.equal(await count('c'),0);assert.equal(await count('d'),0);
+ await ok32(answer32(call,r.id,'a'));assert.equal(get('state').bets.length,0);
+ await ok32(answer32(call,r.id,'b'));const s=get('state');
+ assert.equal(s.bets.length,1);assert.deepEqual(s.bets[0].a,['a','b']);assert.deepEqual(s.bets[0].b,['c','d']);
+ assert.equal(s.bets[0].per,4);assert.equal(s.bets[0].note,r.note);assert.equal(s.challenge24.entries.length,4);
+ assert.equal((await answer32(call,r.id,'d')).status,409);
+ assert.equal((await ok32(call('e'))).hub.board.length,0);
+});
+test('v2.40 open seat is scoped to a pair. Simultaneous takers produce a single confirmed pair',async()=>{
+ const call=await group32(),t=await pair32(call,'a','b');
+ const req=(await ok32(join40(call,t))).hub.mine[0];
+ const slot=(await ok32(call('d'))).hub.board[0].seek40[0];assert.deepEqual(slot,{id:req.id,owner:'c'});
+ const pick=me=>call(me,'pick40',{request:slot.id,target:t,shared34:true});
+ assert.equal((await pick('c')).status,409);assert.equal((await pick('a')).status,409);
+ assert.equal((await call('d','pick40',{request:slot.id,target:'other'})).status,409);
+ assert.equal((await join40(call,t,'e')).status,409);
+ lockstep('state');const results=await Promise.all([pick('d'),pick('e')]);barrier=null;
+ assert.deepEqual(results.map(x=>x.status).sort(),[200,409]);
+ const win=results[0].status===200?'d':'e';
+ assert.deepEqual((await ok32(call('f'))).hub.board[0].seek40,[]);
+ const r=(await ok32(call('a'))).hub.mine.find(x=>x.kind==='join');
+ assert.deepEqual(r.yes,['c',win]);assert.deepEqual(r.b,['c',win]);assert.equal(get('state').bets.length,0);
+ await ok32(answer32(call,r.id,'b'));await ok32(answer32(call,r.id,'a'));
+ assert.equal(get('state').bets.length,1);assert.deepEqual(get('state').bets[0].b,['c',win]);
+});
+test('v2.40 cancellation or refusal releases the open seat without dissolving the original pair',async()=>{
+ const call=await group32(),t=await pair32(call,'a','b');
+ assert.equal((await join40(call,t,'a')).status,400);assert.equal((await join40(call,t,'none')).status,400);
+ const r=(await ok32(join40(call,t,'d'))).hub.mine[0];await ok32(answer32(call,r.id,'d','no'));
+ assert.equal((await ok32(call('c'))).hub.board.length,1);
+ const s=(await ok32(join40(call,t))).hub.mine[0];await ok32(answer32(call,s.id,'c','no'));
+ assert.equal((await call('d','pick40',{target:t,request:s.id})).status,409);
+ const again=(await ok32(join40(call,t,'d'))).hub.mine[0];await ok32(answer32(call,again.id,'d'));
+ await ok32(answer32(call,again.id,'a','no'));assert.equal((await ok32(call('d'))).hub.board.length,1);
+ await ok32(join40(call,t));await ok32(answer32(call,t,'b','no'));
+ assert.equal((await ok32(call('c'))).hub.mine.length,0);assert.equal(get('state').bets.length,0);
+});
+test('v2.40 another commitment closes only a pending same-session invitation, C is free to retry',async()=>{
+ const call=await group32(),t=await pair32(call,'a','b'),r=(await ok32(join40(call,t,'d'))).hub.mine[0];
+ const register=session=>call('d','challengeRegister',{type:'doi',date:r.date,session,note:''});
+ await ok32(register('toi'));
+ assert.equal((await ok32(call('c'))).hub.mine[0].id,r.id);
+ await ok32(register(r.session));
+ assert.equal((await ok32(call('c'))).hub.mine.length,0);
+ assert.equal((await ok32(call('d','challengeCounts33'))).invitationCount32,0);
+ assert.equal((await answer32(call,r.id,'d')).status,409);
+ assert.equal((await join40(call,t,'d')).status,409);
+ await ok32(join40(call,t,'e'));
+ assert.equal((await ok32(call('a'))).hub.board.length,1);
+});
+test('v2.40 competing targeted pairs close on first completed match and leave the other players available',async()=>{
+ const call=await group32(),t=await pair32(call,'a','b');
+ const x=(await ok32(join40(call,t,'d'))).hub.mine[0],y=(await ok32(join40(call,t,'f','e'))).hub.mine[0];
+ await ok32(answer32(call,x.id,'d'));await ok32(answer32(call,y.id,'f'));
+ await ok32(answer32(call,x.id,'a'));await ok32(answer32(call,y.id,'a'));
+ lockstep('state');const replies=await Promise.all([answer32(call,x.id,'b'),answer32(call,y.id,'b')]);barrier=null;
+ assert.deepEqual(replies.map(x=>x.status).sort(),[200,409]);assert.equal(get('state').bets.length,1);
+ const free=replies[0].status===200?['e','f']:['c','d'];
+ for(const id of free)assert.equal((await ok32(call(id))).hub.mine.length,0);
+ await pair32(call,...free);
+});
+test('v2.41 24 concurrent Mini Game registrations (12 seats), withdrawals, promotion and double submit', async()=>{
+ regFixture();const s=get('state');
+ const ids=Array.from({length:24},(_,i)=>'mem'+i);
+ s.members=ids.map((id,i)=>({id,name:id,init:2.45,g:i%2?'F':'M',...(i%7===0?{guest:1}:{})}));put('state',s);
+ const users=await chActivate24(ids);
+ await ok32(rsvp(req('rsvp','h-password',draftMiniBody(78923,1,{capacity:12}))));
+ const join=(id,choice='yes')=>memberCall('respond',{eventId:'78923',choice},'',users[id].cookie);
+ const batch=await Promise.all(ids.map(id=>join(id)));
+ console.log('24 sends:',batch.map(x=>x.status).reduce((a,k)=>(a[k]=(a[k]||0)+1,a),{}));
+ assert.ok(batch.every(x=>x.status===200));
+ const order=()=>get('state').rsvp21[0].entries.filter(e=>e.choice==='yes').sort((a,b)=>a.order-b.order).map(e=>e.memberId);
+ const sorted=order();assert.equal(new Set(sorted).size,24);assert.equal(sorted.length,24);
+ const view=async id=>(await ok32(memberCall('home',{eventId:'78923'},'',users[id].cookie))).selected.registration.status;
+ const verify=async q=>assert.deepEqual(await Promise.all(q.map(view)),q.map((_,i)=>i<12?'confirmed':'waiting'));
+ await verify(sorted);
+ await Promise.all(sorted.slice(0,4).map(id=>ok32(join(id,'no'))));await verify(sorted.slice(4));
+ await Promise.all([ok32(join(sorted[0])),ok32(join(sorted[0]))]);assert.deepEqual(order(),sorted.slice(4).concat(sorted[0]));
+ assert.deepEqual(get('state').events.find(e=>e.id===78923).players,[]);
+});
+test('v2.41 invalid calendar dates, empty or duplicate row IDs and fractional balances do not replace a ledger',async()=>{
+ reset();const before=clone(records),ball={id:'q',type:'nhap',qty:3,date:'2026-01-01'};
+ for(const item of [{tx:[tx('x'),tx('x')]},{tx:[tx('')]},{tx:[{...tx('t'),date:'2026-02-29'}]},{open:{ym:'2026-13',amt:12}},{open:{ym:'2026-01',amt:12.2}},{balls:[ball,ball]},{balls:[{...ball,date:'2026-04-31'}]}]){
+  const result=await fund(req('fund','a-password',{rev:1,tx:[],...item}));assert.equal(result.status,400,JSON.stringify(item))
+ }
+ assert.deepEqual(records,before);
+ const leap=await fund(req('fund','t-password',{rev:1,tx:[{...tx('t'),date:'2028-02-29'}]}));assert.equal(leap.status,200)
+});
+
+const staff42=(fn,user,role,body)=>fn(new Request('https://local.test/api/'+(fn===member?'member':'data'),{
+ method:body?'POST':'GET',headers:{cookie:user.cookie,'x-team-role':role,'x-team-member':user.issued.account.memberId,'content-type':'application/json','x-app-version':fn===member?'2.22':fn===challenge?'2.24':'2.21'},body:body&&JSON.stringify(body)}));
+const admins42=()=>ok32(memberCall('list',{},'a-password'));
+function grantBody42(list,id,roles,slot=''){return {action:'grant42',memberId:id,issuance:list.accounts.find(x=>x.memberId===id).issuance30,rev:list.rev42,roles,slot}}
+test('v2.42 one identity, separate roles, host ownership, ledger and revocation',async()=>{
+ regFixture();const a=await activate22('a'),b=await activate22('b');
+ const set=grantBody42(await admins42(),'a',['host','admin','treasurer'],'h1');
+ await ok32(memberCall('grant42',set,'a-password'));
+ assert.equal((await memberCall('grant42',set,'a-password')).status,409);
+ assert.equal((await ok32(memberCall('who42',{},'',a.cookie))).hid,'h1');
+ assert.equal((await ok32(memberCall('home',{},'',a.cookie))).member.roles42.length,3);
+ const data=get('state');data.events[0].name='changed';data.events[1].name='ignored';
+ await ok32(staff42(state,a,'host',data));assert.equal(get('state').events[0].name,'changed');assert.equal(get('state').events[1].name,'Event 2');
+ await ok32(staff42(challenge,a,'host',{action:'monitor34'}));
+ await ok32(staff42(fund,a,'treasurer',{rev:1,tx:[tx('42')],balls:[]}));
+ assert.equal(get('fund').tx.length,1);
+ await ok32(staff42(court,a,'treasurer'));
+ const list=await ok32(staff42(member,a,'admin',{action:'list'}));
+ assert.equal(list.history42.length,1);assert.equal(list.activity42.filter(x=>x.actorId==='a').length,2);assert.equal(list.activity42.length,4);
+ assert.equal((await staff42(member,a,'admin',grantBody42(list,'b',['admin']))).status,409);
+ assert.equal((await staff42(member,a,'admin',grantBody42(list,'b',['host'],'h1'))).status,409);
+ await ok32(staff42(member,a,'admin',grantBody42(list,'b',['host'])));
+ assert.equal((await ok32(memberCall('who42',{},'',b.cookie))).hid.startsWith('u-'),true);
+ await ok32(memberCall('grant42',grantBody42(await admins42(),'a',[]),'a-password'));
+ assert.equal((await staff42(state,a,'admin')).status,403);
+ assert.equal((await ok32(memberCall('who42',{},'',a.cookie))).roles.length,0);
+ await ok32(memberCall('lock',{memberId:'b'},'a-password'));assert.equal((await staff42(state,b,'host')).status,403);
+});
+test('v2.42 guest, pending and reissued identities never inherit staff sessions',async()=>{
+ regFixture();const data=get('state');data.members[1].guest=true;put('state',data);
+ const a=await issue22('a'),cookie=await signIn22(a);await issue22('b');
+ const ls=await admins42();
+ assert.equal((await memberCall('grant42',grantBody42(ls,'b',['admin']),'a-password')).status,409);
+ await ok32(memberCall('grant42',grantBody42(ls,'a',['host']),'a-password'));
+ assert.equal((await staff42(state,{cookie,issued:a},'host')).status,403);
+ const next=await activate22('a');assert.deepEqual((await ok32(memberCall('who42',{},'',next.cookie))).roles,[]);
+});
+test('v2.42 staff change is limited to the selected role and compatible restores',async()=>{
+ regFixture();const a=await activate22('a');
+ await ok32(memberCall('grant42',grantBody42(await admins42(),'a',['host','treasurer','admin']),'a-password'));
+ const s=get('state');
+ assert.equal((await staff42(state,a,'admin',{...s,check38:true,restore:true})).status,403);
+ assert.equal((await staff42(state,a,'treasurer',s)).status,403);
+ assert.equal((await staff42(fund,a,'host',{rev:1,tx:[]})).status,403);
+ assert.equal((await staff42(member,a,'admin',{action:'lock',memberId:'a'})).status,403);
+ assert.equal((await staff42(member,a,'host',{action:'list'})).status,403);
+ await ok32(staff42(backup,a,'admin'));
+ await ok32(staff42(state,a,'admin',s));
+ assert.equal(get('state')._rev,2);
+});
+
+import {build43,slots43} from '../netlify/lib/inbox43.mjs';
+test('v2.43 scoped read state, common registrations, waitlist promotion, settings, reissue and guest isolation',async()=>{
+ regFixture();const g=get('state');g.members[2].guest=true;put('state',g);
+ const u=await chActivate24(['a','b','c']);await common22(3,1);
+ const ask=(id,extra={})=>memberCall('inbox43',{expected34:id,...extra},'',u[id].cookie);
+ const list=(id,extra)=>ok32(ask(id,extra));
+ const a=await list('a');assert.equal(a.rows.length,1);assert.match(a.rows[0].title,/Mở đăng ký/);
+ const read=await list('a',{read:[a.rows[0].key],lead:30});assert.equal(read.rows[0].seen,true);assert.equal((await list('a')).lead,30);
+ assert.equal((await list('b')).rows[0].seen,false);assert.equal((await ask('c')).status,403);
+ assert.equal((await ask('a',{expected34:'b'})).status,401);assert.equal((await ask('a',{lead:-5})).status,409);
+ for(const id of ['a','b'])await ok32(memberCall('respond',{eventId:'3',choice:'yes'},'',u[id].cookie));
+ const wait=await list('b');assert.match(wait.rows[0].title,/Chờ số 1/);
+ await ok32(memberCall('respond',{eventId:'3',choice:'no'},'',u.a.cookie));
+ const moved=await list('b',{read:[wait.rows[0].key]});assert.match(moved.rows[0].change,/danh sách chờ/);assert.equal(moved.rows[0].seen,false);
+ assert.deepEqual((await list('a')).rows,[]);u.a=await activate22('a');assert.equal((await list('a')).lead,15)
+});
+test('v2.43 private invitation only reaches the intended player, then becomes a confirmed challenge',async()=>{
+ const call=await group32(4),id=await invite32(call,['a'],['b'],{note:'05:30 · Sân 1'});
+ const list=me=>ok32(call(me,'inbox43',{expected34:me}));
+ assert.equal((await list('c')).rows.length,0);
+ const b=await list('b');assert.equal(b.rows[0].action,true);assert.equal(b.rows[0].dest.room,id);
+ await ok32(answer32(call,id,'b'));const m=await list('a');
+ assert.equal(m.rows.length,1);assert.equal(m.rows[0].dest.view,'bet');assert.equal(m.rows[0].from,Date.parse('2099-12-31T05:30:00+07:00'));
+ assert.doesNotMatch(JSON.stringify(m),/tokenHash|passwordHash|memberId|issuance30/)
+});
+test('v2.43 court changes make a read notification unread without changing the match or ledger',async()=>{
+ regFixture();const a=await activate22('a');
+ const query=read=>ok32(memberCall('inbox43',{expected34:'a',read},'',a.cookie));
+ const s=get('state');Object.assign(s.events[0],{t0:'07:00',slock:true,players:['a','b'],rounds:[{matches:[{pairA:['a'],pairB:['b'],ct:1,at:20,du:15}]}]});put('state',s);
+ const first=(await query()).rows[0];assert.match(first.detail,/07:20.*Sân 1/);assert.equal((await query([first.key])).rows[0].seen,true);
+ s.events[0].rounds[0].matches[0].ct=3;put('state',s);
+ const row=(await query()).rows[0];assert.match(row.detail,/Sân 3/);assert.match(row.change,/thay đổi/);assert.equal(row.seen,false);
+ assert.deepEqual(get('state'),s);assert.equal(get('fund').rev,1)
+});
+test('v2.43 reminders follow Vietnam time past midnight, exclude played rounds, inactive players and waiting lists',()=>{
+ const s=fixture(),e=s.events[0],now=Date.parse('2030-01-01T23:59:00+07:00');
+ const m={pairA:['a'],pairB:['b'],ct:2,at:20,du:10};
+ Object.assign(e,{t0:'23:50',date:'2030-01-01',rounds:[{n:1,matches:[{...m,at:0,sa:11,sb:4},m,{...m,ct:3,at:35}]}]});
+ const see=(t,lead=15)=>build43(s,'a',new Set(),t,lead).filter(x=>x.alarm);
+ assert.equal(see(now).length,1);assert.match(see(now)[0].detail,/02\/01\/2030.*00:10.*Sân 2/);
+ assert.equal(see(now,5).length,0);assert.equal(see(now,0).length,0);
+ assert.match(see(now+22*60000)[0].detail,/Sân 3/);assert.equal(see(now+40*60000).length,0);
+ assert.equal(slots43(e,'c',()=>'',now).length,0);
+ e.rounds=[];e.t0='23:59';s.rsvp21=[{eventId:'1',entries:[{memberId:'a',choice:'yes',order:2},{memberId:'b',choice:'yes',order:1}],capacity:1}];
+ assert.equal(see(now).length,0)
+});
+test('v2.43 upcoming calendar omits unrelated rounds and time guesses without a start time',()=>{
+ const s=fixture(),e=s.events[0],now=Date.parse('2030-01-01T06:00:00+07:00');
+ Object.assign(e,{date:'2030-01-01',t0:'06:15',rounds:[0,1,2].map(i=>({n:i+1,matches:[{ct:i+1,at:i*30,du:15,pairA:[i===1?'c':'a'],pairB:['b']}]}))});
+ const view=()=>build43(s,'a',new Set(),now,60).filter(r=>r.dest.view==='schedule');
+ const future=view()[0].future;assert.equal(future.length,2);assert.match(future[1].detail,/Vòng 3.*Sân 3/);
+ delete e.t0;assert.equal(view().some(r=>r.alarm),false);assert.deepEqual(view()[0].future,[])
+});
+
+test('v2.45 assigned fees are private, wallet follows session, partial payment renews alert and full payment clears it',async()=>{
+ regFixture();
+ const st=get('state');st.members.push({id:'g',name:'Guest',g:'M',guest:1,init:2.2});put('state',st);
+ const a=await activate22('a'),b=await activate22('b'),g=await activate22('g');
+ const fee={id:'one',title:'Sân A',cat:'san45',ids:['a'],amt:70000,date:'2026-12-02'};
+ const other={...fee,id:'other',ids:['b'],title:'Private B',amt:10000};
+ const data={dues45:[fee,other],rev:1,tx:[]};put('fund',data);
+ const read=async(cookie,extra={})=>(await memberCall('home',{wallet45:true,...extra},'',cookie)).json();
+ const inbox=async(read=[])=>(await (await memberCall('inbox43',{expected34:'a',read},'',a.cookie)).json()).rows.filter(x=>x.group==='wallet');
+ const mine=await read(a.cookie);assert.equal(mine.wallet45.due,70000);assert.doesNotMatch(JSON.stringify(mine),/Private B/);
+ assert.equal((await read(b.cookie)).wallet45.due,10000);
+ assert.equal((await read(g.cookie)).wallet45,undefined);
+ assert.equal((await memberCall('home',{wallet45:true,memberId:'b'},'',a.cookie)).status,403);
+ assert.equal((await memberCall('home',{wallet45:true,expected34:'b'},'',a.cookie)).status,401);
+ const msg=(await inbox())[0];assert.equal(msg.seen,false);assert.equal((await inbox([msg.key]))[0].seen,true);
+ const t={id:'cash',cat:'san45',memberIds:['a'],who:'A',amt:30000,type:'thu',note:'STAFF-ONLY',date:'2026-12-03',due45:'one'};
+ data.tx.push(t);put('fund',data);
+ const updated=(await inbox())[0];assert.notEqual(updated.key,msg.key);assert.equal(updated.seen,false);
+ const active=await read(a.cookie);assert.equal(active.wallet45.due,40000);assert.doesNotMatch(JSON.stringify(active),/STAFF-ONLY|Private B/);
+ const team=await read(a.cookie,{withTeam:true});assert.equal(team.teamView.fund.dues45,undefined);assert.equal(team.teamView.fund.tx[0].due45,undefined);
+ t.amt=70000;put('fund',data);assert.equal((await inbox()).length,0);assert.equal((await read(a.cookie)).wallet45.paid,70000)
+});
+test('v2.45 treasurer persists charges and linked payments, blocks duplicates and old clients, host has no debtor list',async()=>{
+ regFixture();put('fund',{tx:[],rev:1});
+ const post=async(body,pw='t-password')=>{const r=req('fund',pw,body);r.headers.set('x-app-version','2.45');return fund(r)};
+ const cost={id:'c',type:'chi',cat:'san',amt:101,date:'2026-12-01'};
+ const fee={id:'one',title:'Tiền sân',source:'c',cat:'san45',ids:['a','b'],amt:101,date:'2026-12-01'};
+ const cash={id:'r',who:'A',memberIds:['a'],amt:51,type:'thu',cat:'san45',date:cost.date,due45:'one'};
+ const f={rev:1,dues45:[fee],tx:[cost,cash]};
+ assert.equal((await post({...f,check38:true},'a-password')).status,200);assert.equal(get('fund').rev,1);
+ assert.equal((await post(f,'h-password')).status,403);assert.equal((await post(f)).status,200);
+ assert.deepEqual(get('fund').dues45,[fee]);assert.equal(get('fund').tx[1].due45,'one');
+ assert.equal((await post(f)).status,409);
+ const host=await(await fund(req('fund','h-password'))).json();assert.equal(host.dues45,undefined);assert.equal(host.tx[1].due45,undefined);
+ assert.equal((await fund(req('fund','t-password',{rev:2,tx:[]}))).status,426);
+ for(const patch of [{dues45:[fee,{...fee,id:'two'}]},{dues45:[{...fee,ids:['b','b']}]},{tx:[cash]},{tx:[cost,{...cash,amt:52}]},{tx:[cost,{...cash,memberIds:['b']}]},{tx:[cost,cash,{...cash,id:'r2'}]}]){
+  assert.equal((await post({...f,...patch,rev:2})).status,400)
+ }
+ assert.equal(get('fund').rev,2)
 });

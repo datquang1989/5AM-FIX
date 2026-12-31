@@ -10,6 +10,6 @@ export function teamView(s,f){
    bets:(s.bets||[]).map(({own,...b})=>b),
    rc:s.rc,tmDef:s.tmDef,_rev:s._rev||0
   },
-  fund:pick(f,'open tx balls rev courts bottlePrice legacyBottlePrice')
+  fund:{...pick(f,'open balls rev courts bottlePrice legacyBottlePrice'),...(Array.isArray(f?.tx)?{tx:f.tx.map(({due45,...t})=>t)}:{})}
  }
 }

@@ -1,3 +1,5 @@
+import {withStaff42,log42} from '../lib/roles42.mjs';
+import {signupAttempts41} from '../lib/retry41.mjs';
 import {getStore} from '@netlify/blobs';
 import {buildMiniSignup} from '../lib/mini-signup.mjs';
 import {buildGuest27} from '../lib/guests27.mjs';
@@ -26,8 +28,8 @@ async function commit(store,entry,state){
  await snapshotBefore('state',entry);
  return await writeRecord(store,'state',state,entry.etag)?null:conflict();
 }
-export default async req=>{
- const store=getStore({name:'p5am',consistency:'strong'}),url=new URL(req.url),auth=role(req);
+export default withStaff42(async (req,actor42)=>{
+ const store=getStore({name:'p5am',consistency:'strong'}),url=new URL(req.url),auth=actor42||role(req);
  if(req.method==='GET'){
   if(!auth.admin&&!auth.hid)return denyAuth(req);
   const s=await store.get('state',{type:'json'});
@@ -43,7 +45,7 @@ export default async req=>{
  // Participant can only access the entry identified by its unguessable, event-scoped bearer token.
  if(action==='view'||action==='respond'){
   if(!validToken(b.token)||action==='respond'&&!['yes','no'].includes(b.choice))return accessDenied();
-  for(let i=0;i<5;i++){
+  for await(const attempt of signupAttempts41()){
    const entry=await readRecord(store,'state'),s=entry.data?structuredClone(entry.data):null,e=eventOf(s,id),r=recordOf(s,id);
    if(!e||!r||typeof e.date!=='string'||e.date<dateVN())return accessDenied();
    const x=r.entries.find(x=>tokenMatches(x.tokenHash,b.token));const m=x&&memberOf(s,x.memberId);
@@ -70,6 +72,7 @@ export default async req=>{
   const r={eventId:id,capacity:b.capacity,open:true,common:b.common,rev:1,seq:0,entries:[]};
   s.events.push(e);s[RSVP_KEY]=[...recordsOf(s),r];
   const fail=await commit(store,entry,s);
+  if(!fail)await log42(actor42,({createMini23:'Mở Mini Game',createTournament30:'Mở giải đấu',guest27:'Thêm khách',invite:'Tạo lời mời',manual:'Ghi đăng ký',config:'Cập nhật đăng ký',revoke:'Thu hồi lời mời'})[action],e.name||String(id));
   return fail||reply(managerView(s,e,r));
  }
  if(!['config','invite','revoke','manual','guest27'].includes(action))return err('Thao tác không hợp lệ.');
@@ -86,6 +89,7 @@ export default async req=>{
   const x={memberId:guest.id,choice:'none',order:0,at:0};
   s.members.push(guest);r.entries.push(x);responseChange(r,x,'yes');r.rev++;
   const fail=await commit(store,entry,s);
+  if(!fail)await log42(actor42,({createMini23:'Mở Mini Game',createTournament30:'Mở giải đấu',guest27:'Thêm khách',invite:'Tạo lời mời',manual:'Ghi đăng ký',config:'Cập nhật đăng ký',revoke:'Thu hồi lời mời'})[action],e.name||String(id));
   return fail||reply({...managerView(s,e,r),addedGuest:guest})
  }
  if(action==='config'){
@@ -108,6 +112,7 @@ export default async req=>{
    if(action==='invite'){
     const {token,tokenHash}=makeToken();x.tokenHash=tokenHash;r.rev++;
     const fail=await commit(store,entry,s);
+  if(!fail)await log42(actor42,({createMini23:'Mở Mini Game',createTournament30:'Mở giải đấu',guest27:'Thêm khách',invite:'Tạo lời mời',manual:'Ghi đăng ký',config:'Cập nhật đăng ký',revoke:'Thu hồi lời mời'})[action],e.name||String(id));
     return fail||reply({...managerView(s,e,r),token});
    }
    responseChange(r,x,b.choice)
@@ -115,6 +120,7 @@ export default async req=>{
  }
  r.rev++;
  const fail=await commit(store,entry,s);
+  if(!fail)await log42(actor42,({createMini23:'Mở Mini Game',createTournament30:'Mở giải đấu',guest27:'Thêm khách',invite:'Tạo lời mời',manual:'Ghi đăng ký',config:'Cập nhật đăng ký',revoke:'Thu hồi lời mời'})[action],e.name||String(id));
  return fail||reply(managerView(s,e,r))
-};
+});
 export const config={path:'/api/rsvp'};

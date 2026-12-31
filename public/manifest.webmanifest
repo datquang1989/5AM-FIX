@@ -1,0 +1,32 @@
+{
+  "id": "/",
+  "name": "5 A.M Pickleball Team",
+  "short_name": "5 A.M Team",
+  "description": "Lịch thi đấu, đăng ký hoạt động và theo dõi phong độ cùng 5 A.M Pickleball Team.",
+  "lang": "vi",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "theme_color": "#0b1f4b",
+  "background_color": "#0b1f4b",
+  "icons": [
+    {
+      "src": "./icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

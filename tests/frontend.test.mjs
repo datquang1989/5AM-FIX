@@ -474,3 +474,266 @@ test('v2.37 demo bulk never overwrites an existing pending account or a locked u
  await api("{action:'lock',memberId:'b'}");assert.equal((await api(req)).skipped,true);
  const b=(await api("{action:'list'}")).accounts.find(x=>x.memberId==='b');assert.equal(b.status,'locked');assert.equal(b.issuance30,r.account.issuance30)
 });
+
+test('v2.38 file and pasted JSON share validation. Incomplete file, unknown version and missing media are blocked',()=>{
+ const {run}=env();
+ run("const whole38=portable38({...S,_accountEpoch22:'example',rsvp21:[]},{tx:[],courts:['Sân A']},{versions:[]},[],assign36(S.members),[])");
+ assert.equal(run("checkBackup(JSON.parse(JSON.stringify(whole38))).fund.courts[0]"),'Sân A');
+ assert.equal(run("checkBackup(whole38).plan.names.length"),4);
+ assert(!run("JSON.stringify(whole38).includes('_accountEpoch22')"));
+ assert.throws(()=>run("checkBackup({...whole38,format:'unknown'})"),/hỗ trợ/);
+ assert.throws(()=>run("checkBackup({...whole38,names:[]})"),/mã đăng nhập/);
+ assert.throws(()=>run("checkBackup({...whole38,state:{...whole38.state,bets:null}})"),/thiếu/);
+ assert.throws(()=>run("checkBackup({...whole38,state:{...whole38.state,news:[{id:1,imgs:['1234567890abcdef']}]}})"),/thiếu/);
+ assert.equal(run("checkBackup({...S,fund:{tx:[]}}).plan"),null);
+});
+test('v2.38 discovery, sport filters and ranking use only public data',()=>{
+ const {run,el}=env();
+ run("S.members[0].name='Internal only';publicData26={name:'Open',entries:[],standings:[{name:'Player',g:'M',s:3.125,d:3.123,form:[]}]};publicTab26='about';loginGate22()");
+ assert.match(el.innerHTML,/Khám phá Team/);assert.doesNotMatch(el.innerHTML,/Internal only|backupfull/);
+ run("publicTab26='rank';rating38='s';loginGate22()");assert.match(el.innerHTML,/3\.125/);
+ run("publicTab26='mini';loginGate22()");assert.match(el.innerHTML,/Chưa có lịch/);
+});
+test('v2.39 cash receipts show actual posting period and FIFO movements separately',()=>{
+ const {run}=env();run(`S.bets=[{id:11,date:'2026-11-01',a:['a'],b:['b'],sa:11,sb:7,per:2,bottlePrice:10000},{id:12,date:'2026-12-01',a:['a'],b:['b'],sa:11,sb:7,per:2,bottlePrice:10000}];F={tx:[{id:'x',date:'2026-12-02',type:'thu',cat:'keo',amt:25000,who:'B',memberIds:['b']},{id:'z',date:'2026-12-04',type:'chi',cat:'keo',amt:10000}],rev:1};ui.kall=false;ui.fkm='2026-11'`);
+ assert.equal(run('cash39(keoCalc()).total'),0);assert.equal(run('cash39(keoCalc()).inbound'),20000);
+ run("ui.fkm='2026-12'");assert.equal(run('keoCalc().paid'),5000);assert.equal(run('cash39(keoCalc()).total'),25000);assert.equal(run('cash39(keoCalc()).out'),20000);
+ run("ui.kall=true");assert.equal(run('cash39(keoCalc()).total'),25000);assert.equal(run('cash39(keoCalc()).out'),0);
+});
+test('v2.39 local restore clears old filters, retains undated bets and verifies changes even with identical counts',()=>{
+ const {run}=env();run(`ui.chTab24='requests';ui.fl={q:'old'};const b39=checkBackup({...S,bets:[{id:3,date:'2026-10-30',type:'don',a:['a'],b:['b'],sa:11,sb:4},{id:4,date:'',a:['a'],b:['b']}],fund:{tx:[{id:'x',date:'2026-11-30',amt:10000,type:'thu'}]}});writeLocal39(b39);initViews39(b39)`);
+ assert.equal(run('ui.fm'),'2026-11');assert.equal(run('ui.mo'),'2026-10');assert.equal(run('ui.fl'),null);assert.equal(run('ui.chTab24'),'existing');
+ assert.match(run("showAudit39(b39)"),/Chưa chốt ngày/);
+ assert.throws(()=>run("compare39(b39,S,{...F,tx:[{...F.tx[0],amt:20000}]})"),/Thu\/Chi/);
+ assert.throws(()=>run("compare39(b39,{...S,bets:[{...S.bets[0],sb:6},S.bets[1]]},F)"),/Kèo/);
+});
+test('v2.39 failed fund write restores previous local state instead of reporting success',()=>{
+ const {run}=env();run(`localStorage.setItem('p5am2','original');const realSet39=localStorage.setItem;localStorage.setItem=(k,v)=>{if(k==='p5am_fund')throw Error('quota');realSet39(k,v)}`);
+ assert.throws(()=>run("writeLocal39(checkBackup({...S,team:{name:'Imported'},fund:{tx:[]}}))"),/Không lưu được/);
+ assert.equal(run("localStorage.getItem('p5am2')"),'original');assert.equal(run("S.team.name"),'Team Test');
+});
+test('v2.39 local backup retains image references offline, cannot be used for server restore',async()=>{
+ const {run}=env();run("location.protocol='file:';S.news=[{id:1,imgs:['1234567890abcdef']}]");
+ await assert.rejects(run('collectBackup()'),/ảnh/);
+ const data=await run('collectBackup(true)');assert.equal(data.format,'5am-local-2.39');assert.equal(data.state.news[0].imgs.length,1);
+ assert.throws(()=>run('ui.api=true;checkBackup('+JSON.stringify(data)+')'),/cục bộ/);
+});
+test('v2.40 host can refresh a partial group, preview balanced pairs and keep manual changes',()=>{
+ const {run}=env();
+ run("ui.chGroup24='slot40';ui.chSelection24=null;const rat40={a:{d:2.75},b:{d:2.65},c:{d:2.45},d:{d:2.35}};const rows40=Object.keys(rat40).map((memberId,i)=>({memberId,id:'r'+i,at:i,type:'doi'}));chSelect24(rows40.slice(0,3),rat40)");
+ assert.equal(run('ui.chSelection24.a.filter(Boolean).length'),0);
+ assert.equal(run('chSelect24(rows40,rat40).auto40'),true);
+ assert.equal(run('new Set([...ui.chSelection24.a,...ui.chSelection24.b]).size'),4);
+ assert.equal(run('ui.chSelection24.agreed'),false);
+ run("Object.assign(ui.chSelection24,{manual40:true,a:['',''],b:['','']})");
+ assert.equal(run('chSelect24(rows40,rat40).a.filter(Boolean).length'),0)
+});
+test('v2.41 preflight compares IDs before replacing, excludes rows before opening and leaves state unchanged',()=>{
+ const {run}=env();
+ run(`F={tx:[{id:'old',date:'2026-11-22',amt:20,type:'thu'}]};const before41=JSON.stringify([S,F]);
+ const file41=checkBackup({...S, members:S.members.slice(1),fund:{open:{ym:'2026-12',amt:100},tx:[{id:'other',date:'2026-11-22',amt:180,type:'thu'},{id:'in',date:'2026-12-31',amt:140,type:'thu'},{id:'out',date:'2027-01-01',amt:15,type:'chi'}]}})`);
+ assert.equal(run('auditTotals41(file41.state,file41.fund).close'),225);
+ assert.equal(run('auditTotals41(file41.state,file41.fund).prior'),1);
+ assert.equal(run("panel41(file41).split('lost41').length-1"),2);
+ assert.equal(run('JSON.stringify([S,F])===before41'),true)
+});
+test('v2.41 does not silently repair impossible dates, fractional or empty values and duplicate IDs on import',()=>{
+ const {run}=env();
+ run("const row41={date:'2028-02-29',amt:10,type:'chi',id:'x'};const try41=(tx,extra={})=>parseFundJson(JSON.stringify({tx,...extra})).ok");
+ assert.equal(run("try41([row41])"),true);
+ for(const x of ["[{...row41,date:'2026-02-29'}]","[{...row41,amt:''}]","[{...row41,amt:1.5}]","[row41,row41]","[],{open:{ym:'2026-13',amt:1}}","[],{balls:[{date:'2026-04-31',type:'hong',qty:1}]}"])assert.equal(run('try41('+x+')'),false,x)
+});
+test('v2.41 verifying a restore checks roster, results, ball prices and inventory even with unchanged counts',()=>{
+ const {run}=env();
+ run("const b41=checkBackup({...S,bets:[{id:5,a:['a'],b:['b'],bottlePrice:11000}],fund:{tx:[],balls:[{id:'q',date:'2026-01-01',qty:1,type:'nhap'}]}});const st41=b41.state,f41=b41.fund");
+ for(const x of ["{...st41,members:st41.members.map(m=>({...m,init:1}))},f41","{...st41,bets:[{...st41.bets[0],bottlePrice:12000}]},f41","{...st41,events:[{id:7}]},f41","st41,{...f41,balls:[]}"])assert.throws(()=>run('compare39(b41,'+x+')'),/không khớp/);
+});
+test('v2.41 local import of another roster clears isolated simulations and does not mix credentials, RSVP or challenges',()=>{
+ const {run}=env();run(`location.protocol='file:';ui.api=false;demoStoreAcc22({a:{status:'active'}});demoSession22='a';chDemoSave24({rev:1,entries:[{id:'r'}],bets:[]});demoDB21=[{}];writeLocal39(checkBackup({...S,team:{name:'Other'},fund:{tx:[]}}))`);
+ assert.equal(run("Object.keys(demoLoadAcc22()).length+demoRecords21().length+chDemo24().entries.length"),0);assert.equal(run("demoSession22"),null)
+});
+test('v2.41 public and private ratings agree for completed and partial results on mixed doubles, singles and 1v2',async()=>{
+ const {ratings26}=await import('../netlify/lib/ratings26.mjs');const {run}=env();
+ run(`S.events=[{id:1,name:'Open',kind:'mini',status:'live',date:'2026-12-31',scoreV:1,rounds:[{matches:[{pairA:['a','b'],pairB:['c','d'],sa:13,sb:11},{pairA:['a','b'],pairB:['c','d'],sa:4,sb:2}]}]}];S.bets=[{id:2,date:'2026-12-30',type:'don',a:['c'],b:['b'],sa:11,sb:0},{id:3,date:'2026-12-30',type:'c12',a:['a'],b:['c','d'],sa:11,sb:7}]`);
+ const web=JSON.parse(run("JSON.stringify(calc())")),api=ratings26(JSON.parse(run('JSON.stringify(S)'))).ratings;
+ for(const k of Object.keys(web))for(const f of ['s','d','gp','w','sp','dp'])assert.equal(web[k][f],api[k][f]);
+ assert.equal(Object.values(web).reduce((s,m)=>s+m.gp,0),6);assert.equal(Object.values(web).reduce((s,m)=>s+m.w,0),3)
+});
+test('v2.43 a single calendar export includes all upcoming personal rounds, with optional reminders and safe text',()=>{
+ const {run}=env();
+ const cal=run(`calendar43({future:[0,1].map(i=>({from:Date.parse('2030-01-01T06:00:00+07:00')+i*3600000,end:Date.parse('2030-01-01T06:15:00+07:00')+i*3600000,calendar:'Giải đôi, vòng '+(i+1),uid:'match'+i,detail:'A\\nB',place:'Sân '+(i+1)}))},15)`);
+ assert.equal((cal.match(/BEGIN:VEVENT/g)||[]).length,2);assert.match(cal,/DTSTART:20291231T230000Z/);
+ assert.equal((cal.match(/TRIGGER:-PT15M/g)||[]).length,2);assert.ok(cal.includes('A\\nB'));
+ assert.ok(!run("calendar43({from:10000,uid:'a',detail:'D',calendar:'T'},0)").includes('VALARM'))
+});
+
+test('v2.44 every singles and doubles mark agrees with the team calculator, including practice',async()=>{
+ const {run}=env();
+ const {ratings26}=await import('../netlify/lib/ratings26.mjs');
+ run(`const make44=(id,kind,d)=>({id,name:'Cup '+id,kind,type:'rrH',players:['a','b','c','d'],status:'done',scoreV:2,date:'2026-12-'+String(id).padStart(2,'0'),session:'sang',rounds:[{n:1,matches:[{pairA:d?['a','b']:['a'],pairB:d?['c','d']:['c'],sa:11,sb:4}]}]});
+ S.events=Array.from({length:12},(_,i)=>make44(i+1,i===3?'tap':'mini',i%2===1));
+ const json44=JSON.stringify(S),profile=model29({member:{id:'a'},teamView:{state:S}})`);
+ assert.equal(run('JSON.stringify(S)===json44'),true);
+ const data=JSON.parse(run('json44')),points=JSON.parse(run('JSON.stringify(profile.points44)'));
+ assert.equal(points.length,12);assert.equal(run('profile.played.length'),11);
+ for(const [i,pt] of points.entries()){
+  const actual=ratings26({...data,events:data.events.slice(0,i+1)}).ratings.a;
+  for(const k of ['s','d'])assert.equal(pt[k],actual[k]);
+ }
+ assert.equal(run("series44(profile,'d',10).length"),11);
+ assert.equal(run("series44(profile,'d',10)[0].value"),points[1].d);
+ assert.equal(run("series44(profile,'s',0)[0].value"),2.4);
+ assert.equal(run("series44(profile,'s',0).at(-1).value"),run('calc().a.s'));
+});
+test('v2.44 distinct partners by ID, threshold, tie-break, singles opponents and safe names',()=>{
+ const {run}=env();
+ run(`const names44={id:'a',names:{a:'Self',b:'Lan',c:'Lan',d:'<b>D</b>',e:'E'}};
+ const pair44=(id,w)=>({name:'M',format:'doi',with:[id],op:['e','e'],date:'2026-12-01',win:w,a:w?11:3,b:w?3:11});
+ const few44=[pair44('b',true),pair44('c',true),pair44('c',false)];
+ const all44=few44.concat(pair44('c',false),...[true,true,false].map(w=>pair44('d',w)),{format:'don',op:['e'],win:true},{format:'mlp',op:['e'],win:true});`);
+ assert.equal(run("versus44(few44,names44,'with').top"),undefined);
+ assert.match(run("people44(few44,names44,'with')"),/Lan · c/);
+ assert.equal(run("versus44(all44,names44,'with').top.id"),'d');
+ assert.match(run("people44(all44,names44,'with')"),/&lt;b&gt;/);
+ assert.equal(run("versus44(all44,names44,'op').top.n"),8);
+ assert.equal(run("versus44([...all44,pair44('c',true),pair44('c',true),pair44('c',true)],names44,'with').top.id"),'c');
+});
+test('v2.44 current and longest streaks use dated results only, including same-day time order',()=>{
+ const {run}=env();
+ run(`S.bets=[1,2,3,4,5].map((id,i)=>({id,date:'2026-12-01',note:['18:00','05:30','06:30','07:30','19:00'][i]+' · Sân 2',type:'don',a:['a'],b:['b'],sa:i===0||i===4?4:11,sb:i===0||i===4?11:4}));
+ const rows44=model29({member:{id:'a'},teamView:{state:S}}).played`);
+ assert.deepEqual(JSON.parse(run("JSON.stringify(run44([{win:true},...rows44]))")),{best:3,current:2,won:false});
+ assert.equal(run("runLabel44(run44(rows44.slice(2)))"),'3 thắng');
+ assert.equal(run("runLabel44(run44([]))"),'–');
+});
+test('v2.44 tournament cards group results, support tied ranks, exclude unfinished events',()=>{
+ const {run}=env();
+ run(`const member44=()=>model29({member:{id:'a'},teamView:{state:S}});
+ const empty44=member44();
+ S.events=['done','live'].map((status,i)=>({id:i+1,status,name:'Cup '+i,date:'2026-12-01',kind:'giai',type:'rrH',players:['a','b','c','d'],scoreV:2,rounds:[1,2].map(n=>({n,matches:[{pairA:['a','b'],pairB:['c','d'],sa:11,sb:5}]}))}));
+ const cards44=cups44(member44().played)`);
+ assert.match(run("chart44(empty44,'s',30)"),/Chưa có trận/);
+ assert.match(run("cards44"),/Đồng hạng 1\/4/);assert.match(run("cards44"),/2 thắng/);
+ assert.doesNotMatch(run('cards44'),/Cup 1/);
+ assert.equal(run("cards44.split('data-event29').length"),2);
+ run("S.events[0].rounds[0].matches[0].sa=1");
+ assert.equal(run("member44().points44.length"),3);
+});
+test('v2.44 MLP and handicap count once each in form, but only personal MLP games change ratings',()=>{
+ const {run}=env();
+ run(`S.members.push(...['e','f','g','h'].map(id=>({id,name:id,g:'F',init:2.1})));
+ S.bets=[{id:41,date:'2026-01-03',type:'mlp',a:['a','b','e','f'],b:['c','d','g','h'],sa:3,sb:1,g:[[11,3],[7,11],[11,6],[11,8]]},
+ {id:42,date:'2026-01-04',type:'c12',a:['c'],b:['a','b'],sa:11,sb:8}];
+ const team44=model29({member:{id:'a'},teamView:{state:S}})`);
+ assert.equal(run('team44.played.length'),2);
+ assert.equal(run('team44.points44.map(p=>p.a).join()'),'7,11');
+ assert.equal(run("versus44(team44.played,team44,'with').ordered.length"),0);
+ assert.equal(run("versus44(team44.played,team44,'op').ordered.length"),0);
+});
+test('v2.44 round robin and Series B use team placement, not individual games won',()=>{
+ const {run}=env();
+ run(`const cup44={id:4,kind:'giai',type:'team',date:'2026-12-01',status:'done',name:'Cup',fmt:'rr',
+ teams:[{name:'Red',players:['a','b']},{name:'Blue',players:['c','d']}],
+ rounds:[{n:1,tie:[0,1],matches:[{pairA:['a','b'],pairB:['c','d'],sa:11,sb:5}]}]};
+ S.events=[cup44];const rank44=()=>model29({member:{id:'a'},teamView:{state:S}}).played[0].rank`);
+ assert.equal(run('rank44()'),'Hạng 1 · Đội');
+ assert.equal(run("cup44.fmt='rrser';cup44.rounds[0].stage='s2';cup44.rounds[0].ser='B';rank44()"),'Hạng 1 · Đội · Series B');
+});
+
+test('v2.45 court splits conserve VND, separate posted cash from dues, and keep last month as-of totals',()=>{
+ const {run}=env();
+ run(`const court45={id:'s',date:'2026-11-10',amt:100001,cat:'san',type:'chi',who:'Club'};
+ const d45={id:'share',source:'s',ids:['a','b','c'],title:'Court <3',date:court45.date,amt:court45.amt,cat:'san45'};
+ const pay45={id:'t1',type:'thu',cat:'san45',date:'2026-12-01',memberIds:['a'],who:'A',amt:30000,due45:'share'};
+ F=normF({open:{ym:'2026-11',amt:200000},tx:[court45,pay45],dues45:[d45]});
+ const stat45=staffBook45();`);
+ assert.equal(run('stat45.dues.map(x=>x.amt).join()'),'33334,33334,33333');
+ assert.equal(run('stat45.people.get("a").due'),3334);
+ assert.equal(run("fCalc('2026-11').close"),99999);
+ assert.equal(run("fCalc('2026-12').close"),129999);
+ assert.equal(run("sheets45('2026-11')[0].rows[1][6].v"),33334);
+ assert.equal(run("sheets45('2026-12')[0].rows[1][6].v"),3334);
+ assert.match(run("personal45(wallet45(S,F,'a'))"),/Court &lt;3/);
+ assert.equal(run('parseFundJson(JSON.stringify(F)).d.tx[1].due45'),'share');
+ assert.equal(run("parseFundJson(JSON.stringify({...F,dues45:[]})).ok"),false);
+ assert.equal(run("checkBackup({...S,fund:F}).fund.dues45[0].source"),'s');
+ run("location.protocol='file:';ui.api=false;const restore45=checkBackup({...S,fund:F});F=normF(null);writeLocal39(restore45)");
+ assert.equal(run("wallet45(S,F,'a').due"),3334)
+});
+test('v2.45 settled flags without matching cash do not cause a second reminder, targeted payments outrank FIFO',()=>{
+ const {run}=env();
+ run(`S.bets=[1,2,3].map(id=>({date:'2026-11-0'+id,id,type:'don',a:['a'],b:['b'],sa:11,sb:5,per:2,bottlePrice:10000,paid:id===1}));
+ const t45={type:'thu',cat:'keo',amt:20000,date:'2026-11-04',id:'pay',who:'B'};
+ F=normF({tx:[]});`);
+ assert.equal(run("wallet45(S,F,'b').review"),20000);assert.equal(run("wallet45(S,F,'b').due"),40000);
+ run("F.tx=[t45,{...t45,id:'p2',date:'2026-12-01',alloc:[{memberId:'b',betId:'1',amt:20000}]}]");
+ assert.equal(run("wallet45(S,F,'b').due"),20000);
+ assert.equal(run("staffBook45().dues.map(x=>x.paid).join()"),'20000,20000,0');
+ assert.equal(run("ui.kall=true;keoCalc().miss"),20000);
+ run("F.tx=[{...t45,date:'2026-10-01'}]");
+ assert.equal(run("wallet45(S,F,'b').credit"),20000);
+ assert.equal(run("wallet45(S,F,'b').due"),0);
+ assert.equal(run("wallet45(S,F,'b').review"),60000)
+});
+test('v2.45 legacy and stable identities, ambiguous names, shared payments and knockout rules',()=>{
+ const {run}=env();
+ run(`S.members[1].aliases=['Old B'];S.members[2].name='Same';S.members[3].name='Same';
+ S.bets=[{id:1,type:'c12',date:'2026-11-01',a:['b'],b:['a','c'],sa:0,sb:11,per:2,bottlePrice:12000}];
+ F=normF({tx:[{id:'p',type:'thu',cat:'keo',whos:['Old B','Same'],amt:20001,date:'2026-11-03'}]})`);
+ assert.equal(run("staffBook45().dues[0].amt"),96000);
+ assert.equal(run("wallet45(S,F,'b').review"),85999);
+ assert.equal(run("wallet45(S,F,'c').paid"),0);
+ run("F.tx[0].memberIds=['b','c']");
+ assert.equal(run("wallet45(S,F,'b').due"),85999);
+ assert.equal(run("wallet45(S,F,'c').credit"),10000);
+ assert.equal(run("wallet45(S,F,'d').paid"),0)
+});
+test('v2.45 concurrent partial receipts for the same fee require manual reconciliation',()=>{
+ const {run}=env();
+ run(`const f45=normF({dues45:[{id:'q',date:'2026-12-01',ids:['b'],title:'Q',cat:'quy',amt:30000}]});
+ const edit45=id=>({...f45,tx:[{id,who:'B',memberIds:['b'],date:'2026-12-01',type:'thu',cat:'quy',amt:10000,due45:'q'}]})`);
+ assert.throws(()=>run("fundMerge(f45,edit45('first'),edit45('second'))"),/hai phiếu/);
+ assert.equal(run("fundMerge(f45,edit45('first'),f45).tx.length"),1)
+});
+
+test('v2.47 next court reflects the current player and time, skips scored and expired matches',()=>{
+ const {run}=env();
+ run(`
+ const self47={id:'a',name:'Test'};
+ const match47=(a,b,ct,at,sa=null,sb=null)=>({pairA:[a],pairB:[b],sa,sb,ct,at,du:12});
+ S.events=[{id:10,kind:'giai',name:'Cup <Test>',type:'rrH',date:'2099-02-02',slock:true,t0:'06:00',status:'upcoming',players:['a','b','c','d'],rounds:[
+ {n:1,matches:[match47('a','b',1,0,11,6)]},{n:2,matches:[match47('c','d',9,12)]},
+ {n:3,matches:[match47('a','c',2,20)]},{n:4,matches:[match47('d','a',3,40)]}]}];
+ const me47=model29({member:self47,teamView:{state:S}},calc());
+ const at47=t=>next47(me47,Date.parse('2099-02-02T06:'+t+':00+07:00'),'2099-02-02');
+ `);
+ assert.match(run("at47('08').when"),/06:20.*Sân 2/);
+ assert.match(run("at47('20').detail"),/Vòng 3 · Đã chốt lịch/);
+ assert.equal(run("at47('22').title"),'Đến giờ thi đấu');
+ assert.match(run("at47('32').when"),/06:40.*Sân 3/);
+ assert.equal(run("at47('57').tab"),'calendar');
+ assert.match(run("fixture47(me47)"),/Cup &lt;Test&gt;/);
+ assert.equal(run("next47(model29({member:self47,teamView:{state:S,registrations:[{id:10,registration:{finalRoster:'excluded'}}]}},calc()),0,'2099-02-02').tab"),'calendar')
+});
+test('v2.47 avoid claiming a spot while waiting, respect membership and escape public headings',()=>{
+ const {run}=env();
+ run(`S.events=['waiting','confirmed'].map((status,i)=>({id:i+1,kind:'mini',type:'rrH',date:'2099-01-01',t0:'05:30',name:'Game '+i,status:'upcoming',players:[],rounds:[]}));
+ const data47={member:{id:'a'},teamView:{state:S,registrations:['waiting','confirmed'].map((status,i)=>({id:i+1,registration:{status,position:1}}))}};
+ const events47=model29(data47,calc())`);
+ assert.equal(run("next47(events47,0,'2098-12-31').name"),'Game 1');
+ assert.doesNotMatch(run("fixture47(events47)"),/Game 0/);
+ assert.equal(run("next47({timeline:[],schedule:[]},0,'2098-12-31').tab"),'calendar');
+ assert.equal(run("ui.role='admin';dash47(calc())"),'');
+ assert.equal(run("ui.role='member';member26={id:'a',guest:true};dash47(calc())"),'');
+ assert.match(run("banner47(false,{kind:'giai',name:'<b>Cúp</b>',date:'2099-02-02',place:'<img>'},true)"),/&lt;b&gt;Cúp&lt;\/b&gt;/)
+});
+test('v2.47 overlaps identify both courts and back-to-back slots are not conflicts',()=>{
+ const {run}=env();
+ run(`const overlap47=(minute)=>{
+ const slot=(at,ct)=>({kind:'giai',active:true,name:'Cup',round:'Vòng 1',date:'2099-12-31',at,ct,duration:15,key:'e'+ct});
+ return next47({timeline:[slot(390,1),slot(minute,2)],schedule:[]},Date.parse('2099-12-31T06:30:00+07:00'),'2099-12-31')
+ }`);
+ assert.match(run('overlap47(400).detail'),/Trùng giờ/);
+ assert.doesNotMatch(run('overlap47(405).detail'),/Trùng giờ/);
+ assert.match(run('overlap47(405).detail'),/Dự kiến/)
+});

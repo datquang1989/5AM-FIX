@@ -1,3 +1,4 @@
+import {withStaff42,log42} from '../lib/roles42.mjs';
 import {invites32} from '../lib/invites32.mjs';
 import {ready34} from '../lib/ready34.mjs';
 import {dateVN} from '../lib/rsvp.mjs';
@@ -14,8 +15,8 @@ function role(req){
  const hosts=(Netlify.env.get('HOST_PASSWORD')||'').split(',').map(x=>x.trim()).filter(Boolean),i=!admin&&p?hosts.findIndex(x=>same(x,p)):-1;
  return {admin,hid:i>=0?'h'+(i+1):null}
 }
-export default async req=>{
- const auth=role(req);if(!auth.admin&&!auth.hid){await new Promise(r=>setTimeout(r,350));return reply({error:'Chỉ Admin hoặc Chủ kèo được ráp cặp.'},403)}
+export default withStaff42(async (req,actor42)=>{
+ const auth=actor42||role(req);if(!auth.admin&&!auth.hid){await new Promise(r=>setTimeout(r,350));return reply({error:'Chỉ Admin hoặc Chủ kèo được ráp cặp.'},403)}
  if(req.method!=='POST'||req.headers.get('x-app-version')!=='2.24')return reply({error:'Tải lại app v2.24.'},426);
  const origin=req.headers.get('origin');if(origin&&origin!==new URL(req.url).origin)return reply({error:'Yêu cầu không hợp lệ.'},403);
  let b;try{const text=await req.text();if(text.length>8000)throw 0;b=JSON.parse(text);if(!b||typeof b!=='object')throw 0}catch{return reply({error:'Yêu cầu không hợp lệ.'},400)}
@@ -44,6 +45,7 @@ export default async req=>{
  if(JSON.stringify(s).length>4_000_000)return reply({error:'Dữ liệu quá lớn.'},413);
  await snapshotBefore('state',entry);
  if(!await writeRecord(store,'state',s,entry.etag))return conflict();
+    await log42(actor42,'Xử lý thách đấu');
  return reply({...staffView24(s),...(result.match?{match:result.match}:{})})
-};
+});
 export const config={path:'/api/challenge'};

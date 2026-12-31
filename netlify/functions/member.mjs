@@ -1,3 +1,8 @@
+import {wallet45} from '../lib/wallet45.mjs';
+import {inbox43} from '../lib/inbox43.mjs';
+import {COOKIE,sessionToken,eligible,hasSession,findMember,epoch,identity42,map42,grants42,setRoles42,hostCount42,actions42} from '../lib/roles42.mjs';
+import {withStaff42,log42} from '../lib/roles42.mjs';
+import {signupAttempts41} from '../lib/retry41.mjs';
 import {directory36,loginKey36} from '../lib/account-directory36.mjs';
 import {publicView} from './public-team.mjs';
 import {memberSpec35} from '../lib/format35.mjs';
@@ -16,22 +21,17 @@ const pwdHash=async(p,salt)=>(await scrypt(p,salt,64)).toString('hex');
 import {code,ready34} from '../lib/ready34.mjs';
 const cleanCode=x=>typeof x==='string'?x.trim().toUpperCase():'';
 const CODE=/^(?:TV-(?:M[0-9]{1,7}|[A-F0-9]{12})|(?:TV-[MFU]|KH-M|KM-[FU])[0-9]{2,9})$/;
-const COOKIE='p5am_member22', SESSION=14*86400_000, TEMP=7*86400_000, LIMIT=5, LOCK=15*60_000;
-const cookie=(value,max)=>COOKIE+'='+value+'; Path=/api/member; Secure; HttpOnly; SameSite=Strict; Max-Age='+max;
+const SESSION=14*86400_000, TEMP=7*86400_000, LIMIT=5, LOCK=15*60_000;
+const cookie=(value,max)=>COOKIE+'='+value+'; Path=/api; Secure; HttpOnly; SameSite=Strict; Max-Age='+max;
 const headers={'cache-control':'no-store','referrer-policy':'no-referrer','x-content-type-options':'nosniff'};
 const reply=(data,status=200,token)=>Response.json(data,{status,headers:{...headers,...(token!==undefined?{'set-cookie':cookie(token,token?Math.floor(SESSION/1000):0)}:{})}});
 const err=(msg,status=400)=>reply({error:msg},status);
 const denied=()=>err('Tài khoản hoặc mật khẩu không hợp lệ; kiểm tra lại hoặc liên hệ Admin.',401);
 const wait=ms=>new Promise(r=>setTimeout(r,ms));
 const active=m=>!!m&&!m.inactive;
-const findMember=(s,id)=>(s?.members||[]).find(m=>String(m.id)===String(id));
-const epoch=s=>String(s?._accountEpoch22||'initial');
-const eligible=(a,s)=>!!a&&a.epoch===epoch(s)&&active(findMember(s,a.memberId))&&!!a.guest36===!!findMember(s,a.memberId).guest&&a.username===code(a.memberId);
 const admin=req=>{let g='';try{g=decodeURIComponent(req.headers.get('x-admin')||'').trim()}catch{}const p=(Netlify.env.get('ADMIN_PASSWORD')||'').trim();return !!p&&!!g&&equal(p,g)};
 const passwordValid=p=>typeof p==='string'&&p.length>=12&&p.length<=128&&p.trim()===p;
-const sessionToken=req=>{const v=(req.headers.get('cookie')||'').split(';').map(x=>x.trim()).find(x=>x.startsWith(COOKIE+'='))?.slice(COOKIE.length+1)||'';const m=/^(TV-(?:M[0-9]{1,7}|[A-F0-9]{12}))\.([A-Za-z0-9_-]{43})$/.exec(v);return m?{username:m[1],token:m[2]}:null};
 const newSession=a=>{const token=randomBytes(32).toString('base64url'),now=Date.now();a.sessions=(a.sessions||[]).filter(x=>x.exp>now).slice(-4);a.sessions.push({hash:hash(token),exp:now+SESSION});return a.username+'.'+token};
-const hasSession=(a,t)=>a?.sessions?.some(x=>x.exp>Date.now()&&equal(x.hash,hash(t)));
 const acctStatus=(a,s,m)=>!active(m)?'inactive':!a?'none':!eligible(a,s)?'reissue':a.locked?'locked':a.mustChange&&a.tempUntil<=Date.now()?'expired':a.mustChange?'pending':'active';
 const publicAccount=(a,s,m,names)=>({memberId:String(m.id),name:m.name,username:names.get(String(m.id)),g:m.g==='F'?'F':m.g==='M'?'M':'U',issued30:!!a,issuance30:a?.issuance30,issuedAt30:a?.issuedAt30,issueType30:a?.issueType30,status:acctStatus(a,s,m),guest:!!m.guest,inactive:!!m.inactive});
 async function home(s,a,eventId,auth){
@@ -73,13 +73,13 @@ function memberBoard32(s,id,opts,message){
 }
 async function counts33(s,me,auth){
  const day=dateVN(),rooms=queue24(s).rooms32||[];
- const candidates=rooms.filter(r=>r.date>=day&&(r.status==='open'||r.status==='pending'&&[...r.a,...r.b].includes(me)&&!r.yes.includes(me)));
+ const candidates=rooms.filter(r=>r.date>=day&&(r.status==='open'||r.status==='pending'&&(r.kind!=='join'||r.b.includes(me)||r.b.length===2&&r.b.every(id=>r.yes.includes(id)))&&[...r.a,...r.b].includes(me)&&!r.yes.includes(me)));
  const ids=new Set(candidates.flatMap(r=>[...r.a,...r.b]));
  const ready=await ready34(s,auth,ids);
  const valid=candidates.filter(r=>[...r.a,...r.b].every(id=>ready.has(id)));
  return {invitationCount32:valid.filter(r=>r.status==='pending').length,openCount32:valid.filter(r=>r.status==='open').length}
 }
-export default async req=>{
+export default withStaff42(async (req,actor42)=>{
  if(req.method!=='POST')return err('Phương thức không được hỗ trợ.',405);
  if(req.headers.get('x-app-version')!=='2.22')return err('Tải lại app v2.22.',426);
  const origin=req.headers.get('origin');if(origin&&origin!==new URL(req.url).origin)return err('Yêu cầu không hợp lệ.',403);
@@ -87,18 +87,24 @@ export default async req=>{
  let b;try{const raw=await req.text();if(raw.length>6000)return err('Yêu cầu quá dài.',413);b=JSON.parse(raw);if(!b||typeof b!=='object')throw 0}catch{return err('Yêu cầu không hợp lệ.')}
  const store=getStore({name:'p5am',consistency:'strong'}),auth=getStore({name:'p5am-auth22',consistency:'strong'}),s=await store.get('state',{type:'json'});
  if(!s)return err('Chưa có dữ liệu Team. Admin cần hoàn tất khôi phục dữ liệu.',409);
- if(['list','issue','first37','lock'].includes(b.action)){
-  if(!admin(req)){await wait(350);return err('Chỉ Admin được quản lý tài khoản.',403)}
+ if(['list','issue','first37','lock','grant42'].includes(b.action)){
+  if(!actor42?.admin&&!admin(req)){await wait(350);return err('Chỉ Admin được quản lý tài khoản.',403)}
   const names=await directory36(s,auth);
   if(b.action==='list'){
    const ms=(s.members||[]).filter(m=>m?.id!=null);
    // Limit concurrent requests for larger clubs.
-   const accounts=[];for(let i=0;i<ms.length;i+=20){accounts.push(...await Promise.all(ms.slice(i,i+20).map(async m=>publicAccount(await auth.get(code(m.id),{type:'json'}),s,m,names))))}
-   return reply({accounts})
+   const {data:map}=await map42(auth,s);const accounts=[];for(let i=0;i<ms.length;i+=20){accounts.push(...await Promise.all(ms.slice(i,i+20).map(async m=>{const a=await auth.get(code(m.id),{type:'json'});return {...publicAccount(a,s,m,names),...grants42(map,a,s)}})))}
+   return reply({accounts,rev42:map.rev,hostCount42:hostCount42(),history42:map.history,activity42:await actions42(auth,s),root42:!actor42,me42:actor42?.id||''})
   }
   const m=findMember(s,b.memberId);if(!m||b.action!=='lock'&&!active(m))return err('Chỉ cấp tài khoản cho thành viên hoặc khách mời đang hoạt động.',409);
   const username=code(m.id),entry=await readRecord(auth,username),old=entry.data;
   if(old&&String(old.memberId)!==String(m.id))return err('Mã tài khoản trùng; liên hệ quản trị kỹ thuật.',409);
+  if(b.action==='grant42'){
+   const result=await setRoles42(auth,s,old,m,b,actor42);
+   return result.error?err(result.error,409):reply(result)
+  }
+  if(actor42&&(actor42.id===String(m.id)||grants42((await map42(auth,s)).data,old,s).roles.includes('admin')))return err('Chỉ Admin gốc được quản lý tài khoản này.',403);
+  const operator=actor42||{name:'Admin gốc',id:'',role:'admin',epoch:epoch(s)};
   // Creation only. The existing account is never written, including after a lost race.
   const first=b.action==='first37';
   if(first){
@@ -109,7 +115,7 @@ export default async req=>{
    if(!old)return err('Chưa cấp tài khoản.',409);
    const a={...old,locked:true,sessions:[],fails:0,lockUntil:0};
    if(!await writeRecord(auth,username,a,entry.etag))return err('Tài khoản vừa thay đổi. Tải lại.',409);
-   return reply({account:publicAccount(a,s,m,names)})
+   await log42(operator,'Khóa tài khoản',m.name);return reply({account:publicAccount(a,s,m,names)})
   }
   // Issuing again explicitly resets the old password and all remembered sessions.
   const temporaryPassword=randomBytes(15).toString('base64url'),salt=randomBytes(16).toString('hex');
@@ -117,7 +123,7 @@ export default async req=>{
   if(first){
    if(!await writeRecord(auth,username,a,null))return reply({skipped:true})
   }else if(!await writeRecord(auth,username,a,entry.etag))return err('Tài khoản vừa thay đổi. Tải lại.',409);
-  return reply({account:publicAccount(a,s,m,names),temporaryPassword})
+  await log42(operator,old?'Cấp lại tài khoản':'Cấp tài khoản',m.name);return reply({account:publicAccount(a,s,m,names),temporaryPassword})
  }
  if(b.action==='login'){
   const input=cleanCode(b.username),p=b.password;
@@ -140,6 +146,7 @@ export default async req=>{
  const entry=await readRecord(auth,c.username),a=entry.data;
  if(!eligible(a,s)||a.locked||a.mustChange&&a.tempUntil<=Date.now()||!hasSession(a,c.token))return reply({error:'Phiên đăng nhập hết hiệu lực. Đăng nhập lại.'},401,'');
  if(b.action==='logout'){
+  if(b.expected34!==undefined&&b.expected34!==String(a.memberId))return err('Tài khoản đã thay đổi.',401);
   a.sessions=a.sessions.filter(x=>!equal(x.hash,hash(c.token)));
   if(!await writeRecord(auth,c.username,a,entry.etag))return err('Tài khoản vừa thay đổi, thử lại.',409);
   return reply({ok:true},200,'')
@@ -156,7 +163,15 @@ export default async req=>{
  if(b.expected34!==undefined&&b.expected34!==String(a.memberId))return err('Tài khoản đã thay đổi. Đăng nhập lại trước khi gửi.',401);
  const guest=!!findMember(s,a.memberId).guest;
  if(guest&&!['home','respond'].includes(b.action))return err('Tài khoản khách chỉ xem lịch, kết quả, bảng xếp hạng và đăng ký hoạt động mở.',403);
- const invite=['invite32','take32','reply32'].includes(b.action);
+ if(b.action==='inbox43'){
+  try{
+   const wallet=wallet45(s,await store.get('fund',{type:'json'}),a.memberId);
+   const out=await inbox43(auth,s,a,b,Date.now(),wallet);
+   return out.error?err(out.error,409):reply(out)
+  }catch{return err('Chưa tải được thông báo. Vui lòng thử lại.',503)}
+ }
+ if(b.action==='who42')return reply(await identity42(auth,s,a));
+ const invite=['invite32','take32','reply32','join40','pick40'].includes(b.action);
  if(b.action==='slot34'){
   if(typeof b.date!=='string'||!/^\d{4}-\d\d-\d\d$/.test(b.date)||b.date<dateVN()||!Number.isFinite(Date.parse(b.date))||new Date(b.date).toISOString().slice(0,10)!==b.date||!['sang','chieu','toi'].includes(b.session))return err('Chọn lại ngày và buổi.');
   const hub=engine32(s,queue24(s),{ready:await ready34(s,auth)});
@@ -181,6 +196,7 @@ export default async req=>{
    if(b.action==='challengeRegister'&&hub.busy(latest.memberId,{date:b.date,session:b.session}))return err('Bạn đã có đăng ký hoặc kèo trong buổi này.',409);
    const r=invite?hub.apply(latest.memberId,b):changeMember24(next,latest.memberId,b);
    if(invite)next.challenge24=q;
+   if(!r.error&&b.action==='challengeRegister')hub.release40(latest.memberId,b);
    if(r.error)return err(r.error,r.status);
    next._rev=Number(next._rev||0)+1;
    if(JSON.stringify(next).length>4_000_000)return err('Dữ liệu quá lớn.',413);
@@ -193,6 +209,11 @@ export default async req=>{
  if(b.action==='home'){
   const j=await home(s,a,validId(b.eventId)?b.eventId:null,auth);
   if(guest)return reply(j);
+  if(b.wallet45===true){
+   if(b.memberId!=null)return err('Ví chỉ dành cho chủ tài khoản.',403);
+   j.wallet45=wallet45(s,await store.get('fund',{type:'json'}),a.memberId)
+  }
+  const who=await identity42(auth,s,a);if(who.roles.length)j.member.roles42=who.roles;
   Object.assign(j,await counts33(s,String(a.memberId),auth));
   if(b.withTeam===true){
    j.teamView=teamView(s,b.personal29===true?{}:await store.get('fund',{type:'json'}));
@@ -208,7 +229,7 @@ export default async req=>{
  }
  if(b.action!=='respond'||!validId(b.eventId)||!['yes','no'].includes(b.choice)||b.memberId!==undefined)return err('Thao tác không hợp lệ.');
  // Shared registration uses server-authenticated memberId only and shares the original RSVP queue.
- for(let i=0;i<5;i++){
+ for await(const attempt of signupAttempts41()){
   const rec=await readRecord(store,'state'),next=rec.data?structuredClone(rec.data):null;
   const latest=await auth.get(c.username,{type:'json'});
   if(!eligible(latest,next)||latest.locked||latest.mustChange||!hasSession(latest,c.token))return reply({error:'Phiên đăng nhập hết hiệu lực.'},401,'');
@@ -224,5 +245,5 @@ export default async req=>{
   if(await writeRecord(store,'state',next,rec.etag))return reply(await home(next,latest,b.eventId,auth))
  }
  return err('Có nhiều người đăng ký cùng lúc. Thử lại.',409)
-};
+});
 export const config={path:'/api/member'};
