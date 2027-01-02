@@ -78,7 +78,7 @@ export default withStaff42(async (req,actor42)=>{
     const out = { dues45, ...(bottlePrice?{bottlePrice}:{}),...(legacyBottlePrice?{legacyBottlePrice}:{}), ...(courts ? { courts } : {}), open: b.open ? { ym: b.open.ym, amt: Math.round(b.open.amt) } : null, tx, balls, rev: curRev + 1, upd: Date.now() };
     if(ok&&b.check38===true)return Response.json({checked38:true});
     await snapshotBefore("fund",entry);
-    if(!await writeRecord(store,"fund",out,entry.etag))return conflict();
+    if(!await writeRecord(store,"fund",out,entry.etag,(full38?'Phục hồi quỹ':'Thu/Chi')+' · '+(actor42?.name||(ap&&same(given,ap)?'Quản trị':'Thủ quỹ')),entry))return conflict();
     await log42(actor42,'Cập nhật Thu/Chi');
     return Response.json({ ok: true, rev: out.rev });
   }

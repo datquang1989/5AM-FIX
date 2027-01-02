@@ -1,3 +1,6 @@
+import {command63,guard63} from '../lib/control63.mjs';
+import {manage61,retain61} from '../lib/referee61.mjs';
+import {integrity60,guard60} from '../lib/integrity60.mjs';
 import {withStaff42,log42} from '../lib/roles42.mjs';
 import {cleanRooms38,validNames38,sameRoster38} from '../lib/archive38.mjs';
 import { getStore } from "@netlify/blobs";
@@ -45,13 +48,15 @@ export default withStaff42(async (req,actor42)=>{
     if (!okPw && !hid && !okT) return Response.json({error:"Đăng nhập để xem dữ liệu Team."},{status:401,headers:NS});
     const d = await store.get("state", { type: "json" });
     if (!d) return Response.json(null, { headers: NS });
+    if(Number.isSafeInteger(d._rev)&&(req.headers.get('x-state-69')??url.searchParams.get('since69'))===String(d._rev))return new Response(null,{status:204,headers:NS});
     if(!okPw&&!hid)delete d[CH24]; // Staff pairing data is not visible to treasurers.
     if(d[CH24])delete d[CH24].rooms32;
-    delete d[RSVP_KEY]; // Registration data and invitation credentials are available only through /api/rsvp.
+    delete d._ref61;delete d[RSVP_KEY]; // Registration data and invitation credentials are available only through /api/rsvp.
     // Health details are for admin/host only; the public view must not expose them.
     if (!okPw && !hid && Array.isArray(d.members)) {
       d.members = d.members.map(({hl,hn,hd,...m}) => m);
     }
+    if(!okPw&&Array.isArray(d.events))for(const e of d.events)if(!hid||e.own!==hid){delete e.trail60;delete e.refLog61;delete e.ops63}
     return Response.json(d, { headers: NS });
   }
 
@@ -62,6 +67,31 @@ export default withStaff42(async (req,actor42)=>{
     }
     if(req.headers.get("x-app-version")!=="2.21")return Response.json({error:"Vui lòng tải lại app để dùng v2.21 trước khi lưu."},{status:426});
     const b = await req.json().catch(() => null);
+    // A correction and its consequences share one revision and one conditional write.
+    if(b?.command63)return command63(store,b,okPw,hid,actor42);
+    if(b?.duty61)return manage61(store,getStore({name:'p5am-auth22',consistency:'strong'}),b,okPw,hid,actor42);
+    if(b?.amend60){
+      const op=b.amend60,fail=(error,status=400)=>Response.json({error},{status,headers:NS});
+      if(typeof op.reason!=='string'||!op.reason.trim()||op.reason.length>240||op.confirmed!==true)return fail('Cần ghi lý do và xác nhận thay đổi.');
+      const entry=await readRecord(store,'state'),cur=entry.data;
+      if(!cur||b._rev!==cur._rev)return fail('Dữ liệu đã thay đổi. Tải lại trước khi sửa.',409);
+      const i=cur.events.findIndex(e=>String(e.id)===String(op.eventId)),e=cur.events[i];
+      if(!e||(!okPw&&(!hid||e.own!==hid||!['mini','giai'].includes(e.kind))))return fail('Không có quyền điều chỉnh trận.',403);
+      if(e.paused63)return fail('Giải đang tạm dừng.',409);
+      const who=okPw?'Quản trị':'Chủ kèo '+hid;
+      const actor=actor42?who+' · '+actor42.name+' ('+actor42.id+')':who;
+      const plan=integrity60.amend(e,op,actor,Date.now());
+      if(plan.error)return fail(plan.error);
+      if(JSON.stringify(plan.changes)!==JSON.stringify(op.changes))return fail('Nhánh đấu đã thay đổi. Xem lại trước khi xác nhận.',409);
+      const next={...cur,events:cur.events.slice(),_rev:cur._rev+1};next.events[i]=plan.e;
+      const scoreIssue=prepareScores(next,cur);if(scoreIssue)return fail(scoreIssue);
+      if(JSON.stringify(next).length>4000000)return fail('Dữ liệu vượt giới hạn lưu.',413);
+      await snapshotBefore('state',entry);
+      if(!await writeRecord(store,'state',next,entry.etag,actor,entry))return conflict();
+      await log42(actor42,'Hiệu chỉnh kết quả',String(e.id)+' · '+plan.row.label);
+      return Response.json({ok:true,rev:next._rev,event:plan.e},{headers:NS})
+    }
+
     if(!b || !idsOk(b.events) || !b.events.every(eventOk) || !betsOk(b.bets) || JSON.stringify(b).length>4_000_000) return new Response("bad request or too large",{status:400});
     // Read once, compare revision for every writer, then compare ETag at the actual commit.
     const entry = await readRecord(store,"state"),cur=entry.data,curRev=cur?Number(cur._rev||0):0;
@@ -95,10 +125,11 @@ export default withStaff42(async (req,actor42)=>{
       const next = { ...cur, events: merge(cur.events, b.events, del.e, evOk), bets: merge(cur.bets, b.bets, del.b, (n, old) => !(old && old.lock)), _rev: ((cur && cur._rev) || 0) + 1 };
       const chIssue=guardChallenge24(next,cur);if(chIssue)return Response.json({error:chIssue},{status:400});
       const miniIssue=guardMini(next,cur);if(miniIssue)return Response.json({error:miniIssue},{status:400});
-      const issue=prepareScores(next,cur);if(issue)return Response.json({error:issue},{status:400});
+      retain61(next,cur);
+      const issue=guard63(next,cur)||guard60(next,cur)||prepareScores(next,cur);if(issue)return Response.json({error:issue},{status:400});
       if (JSON.stringify(next).length > 4_000_000) return new Response("too large", { status: 413 });
       await snapshotBefore("state",entry);
-      if(!await writeRecord(store,"state",next,entry.etag))return conflict();
+      if(!await writeRecord(store,"state",next,entry.etag,'Chủ kèo · '+(actor42?.name||hid),entry))return conflict();
     await log42(actor42,'Lưu sự kiện và kèo', "Lần lưu #"+next._rev);
       return Response.json({ ok: true, rev: next._rev });
     }
@@ -139,11 +170,12 @@ export default withStaff42(async (req,actor42)=>{
       rest.events = [...rest.events, ...keep(cur.events, rest.events, dl.e)];
       rest.bets = [...(Array.isArray(rest.bets) ? rest.bets : []), ...keep(cur.bets, rest.bets, dl.b)];
     }
+    retain61(rest,cur,restore);
     const miniIssue=guardMini(rest,cur,{restore:!!restore});if(miniIssue)return Response.json({error:miniIssue},{status:400});
     if(!restore){
       const chIssue=guardChallenge24(rest,cur);if(chIssue)return Response.json({error:chIssue},{status:400});
       if(cur?.events?.some(e=>e.lock&&!rest.events.some(x=>String(x.id)===String(e.id))))return Response.json({error:"Không xóa sự kiện đã chốt."},{status:400});
-      const issue=prepareScores(rest,cur);if(issue)return Response.json({error:issue},{status:400});
+      const issue=guard63(rest,cur)||guard60(rest,cur)||prepareScores(rest,cur);if(issue)return Response.json({error:issue},{status:400});
     }
     // Reject accidental hard deletion of historical member rows. Archival keeps references valid.
     if(!restore && cur?.members?.some(m=>!rest.members.some(x=>String(x.id)===String(m.id))))return Response.json({error:"Không được xóa vĩnh viễn thành viên. Hãy chuyển trạng thái tạm nghỉ."},{status:400});
@@ -151,7 +183,7 @@ export default withStaff42(async (req,actor42)=>{
     if(check38===true&&restore===true)return Response.json({checked38:true,keep38});
     await snapshotBefore("state",entry);
     if(seed38&&!await writeRecord(seed38.auth,'account-names-v36',{rows:seed38.rows},seed38.etag))return conflict();
-    if(!await writeRecord(store,"state",rest,entry.etag))return conflict();
+    if(!await writeRecord(store,"state",rest,entry.etag,(restore?'Phục hồi':'Cập nhật Team')+' · '+(actor42?.name||'Quản trị'),entry))return conflict();
     await log42(actor42,restore?'Khôi phục Team':'Lưu dữ liệu Team', "Lần lưu #"+rest._rev);
     return Response.json({ ok: true, rev: rest._rev });
   }

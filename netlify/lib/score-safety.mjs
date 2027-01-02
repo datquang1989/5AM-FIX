@@ -17,6 +17,7 @@ const resultKey=e=>JSON.stringify((e.rounds||[]).map(r=>[roundKey(r),(r.matches|
 export function prepareScores(next,previous){
   const old=new Map((previous?.events||[]).map(e=>[String(e.id),e]));
   for(const e of next.events||[]){
+    const liveError=checkCourts58(e);if(liveError)return liveError;
     const prior=old.get(String(e.id));
     if(prior?.lock&&resultKey(prior)!==resultKey(e))return "Sự kiện đã chốt: mở khóa trước khi sửa kết quả.";
     if(!prior)e.scoreV=V;else if(prior.scoreV)e.scoreV=prior.scoreV;
@@ -40,4 +41,30 @@ export function prepareScores(next,previous){
     }
   }
   return "";
+}
+
+// Guard concurrent court calls after optimistic merging and before the conditional write.
+export function checkCourts58(event){
+ const players=new Set(),courts=new Set();
+ for(const r of event?.rounds||[])for(const m of r.matches||[]){
+  const v=m.live58;
+  if(v==null)continue;
+  if(event.lock||event.status!=='live'||event.type==='att'||m.lk||event.signupDraft23)return 'Không thể giữ sân cho trận đã khóa hoặc ngoài giờ thi đấu.';
+  if(typeof v!=='object'||!Number.isSafeInteger(v.at)||v.at<1||!Number.isInteger(v.a)||!Number.isInteger(v.b)||Math.min(v.a,v.b)<0||Math.max(v.a,v.b)>99||
+    typeof v.ct!=='string'||!(/^[1-9]\d?$/.test(v.ct)))return 'Thông tin sân hoặc điểm tạm không hợp lệ.';
+  if((m.ct||r.ct)&&String(m.ct||r.ct)!==v.ct)return 'Dừng trận đang đánh trước khi đổi sân.';
+  if(m.sa!=null&&m.sb!=null&&m.sa!==m.sb&&((!m.scoreV&&!event.scoreV)||legalScore(m.sa,m.sb,m.scoreTo??event.rule?.to??11,m.scoreBy??event.rule?.by??2)))return 'Trận đã có kết quả không thể tiếp tục giữ sân.';
+  if(courts.has(v.ct))return 'Đã có trận trên sân '+v.ct+'.';
+  courts.add(v.ct);
+  const all=['noi','wc'].includes(m.fmt),db=m.fmt==='db';
+  const side=i=>all?event.teams?.[r.tie?.[i]]?.players:db?(i?m.ob:m.oa):(i?m.pairB:m.pairA);
+  const a=side(0),b=side(1);
+  if(!Array.isArray(a)||!Array.isArray(b)||!a.length||!b.length||(!all&&a.length!==b.length)||(db&&a.length!==4)||[...a,...b].some(i=>!i))return 'Trận đang đánh chưa đủ đội hình.';
+  if(!db&&new Set([...a,...b].map(String)).size!==a.length+b.length)return 'VĐV trùng trong đội hình.';
+  for(const side of [a,b])for(const k of new Set(side.map(String))){
+   if(players.has(k))return 'Một VĐV đang được gọi vào hai trận. Hãy kiểm tra lại sân.';
+   players.add(k)
+  }
+ }
+ return ''
 }

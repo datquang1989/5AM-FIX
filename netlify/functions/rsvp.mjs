@@ -26,7 +26,7 @@ async function commit(store,entry,state){
  if(JSON.stringify(state).length>4_000_000)return err('Dữ liệu quá lớn, liên hệ quản trị.',413);
  state._rev=Number(entry.data._rev||0)+1;
  await snapshotBefore('state',entry);
- return await writeRecord(store,'state',state,entry.etag)?null:conflict();
+ return await writeRecord(store,'state',state,entry.etag,'Đăng ký hoạt động',entry)?null:conflict();
 }
 export default withStaff42(async (req,actor42)=>{
  const store=getStore({name:'p5am',consistency:'strong'}),url=new URL(req.url),auth=actor42||role(req);
@@ -34,6 +34,17 @@ export default withStaff42(async (req,actor42)=>{
   if(!auth.admin&&!auth.hid)return denyAuth(req);
   const s=await store.get('state',{type:'json'});
   if(url.searchParams.has('backup'))return auth.admin?reply({rev:Number(s?._rev||0),records:backupRecords(s)}):accessDenied();
+  // Aggregate only those events that the calling staff member can manage.
+  if(url.searchParams.get('overview56')==='1'){
+   const events=new Map((s?.events||[]).map(e=>[String(e.id),e])),rows=[],day=dateVN();
+   for(const r of recordsOf(s)){
+    const e=events.get(String(r.eventId));
+    if(!canManage(auth.admin,auth.hid,e)||e.status!=='upcoming'||e.signupFinalized23||e.lock)continue;
+    const {confirmed,waiting}=summary(r);
+    rows.push({id:String(e.id),confirmed,waiting,capacity:r.capacity,open:effectiveOpen(r,e,day)})
+   }
+   return reply({rows})
+  }
   const eventId=url.searchParams.get('event')||'',e=eventOf(s,eventId);
   if(!validId(eventId)||!canManage(auth.admin,auth.hid,e))return accessDenied();
   return reply(managerView(s,e,recordOf(s,eventId)))

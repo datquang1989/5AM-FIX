@@ -1,3 +1,8 @@
+import {ops67} from '../lib/ops67.mjs';
+import {pushAction65,detach65} from '../lib/push65.mjs';
+import {deskKey62,duties61,ref61} from '../lib/referee61.mjs';
+import {avatar53} from '../lib/avatar53.mjs';
+import {review52,versus52} from '../lib/result52.mjs';
 import {wallet45} from '../lib/wallet45.mjs';
 import {inbox43} from '../lib/inbox43.mjs';
 import {COOKIE,sessionToken,eligible,hasSession,findMember,epoch,identity42,map42,grants42,setRoles42,hostCount42,actions42} from '../lib/roles42.mjs';
@@ -63,6 +68,7 @@ function memberBoard32(s,id,opts,message){
  if(hub){
   // Use the same current, per-discipline scores as the Team leaderboard.
   const scores=ratings26(s).ratings;
+  versus52(s,hub,String(id));
   for(const p of hub.people){
    const v=scores[p.id];
    if(Number.isFinite(v?.d))p.d=Number(v.d.toFixed(3));
@@ -84,9 +90,13 @@ export default withStaff42(async (req,actor42)=>{
  if(req.headers.get('x-app-version')!=='2.22')return err('Tải lại app v2.22.',426);
  const origin=req.headers.get('origin');if(origin&&origin!==new URL(req.url).origin)return err('Yêu cầu không hợp lệ.',403);
  if(!String(req.headers.get('content-type')||'').startsWith('application/json'))return err('Yêu cầu không hợp lệ.',415);
- let b;try{const raw=await req.text();if(raw.length>6000)return err('Yêu cầu quá dài.',413);b=JSON.parse(raw);if(!b||typeof b!=='object')throw 0}catch{return err('Yêu cầu không hợp lệ.')}
+ let b;try{const raw=await req.text();if(raw.length>42000)return err('Yêu cầu quá dài.',413);b=JSON.parse(raw);if(raw.length>6000&&b?.action!=='photo53')return err('Yêu cầu quá dài.',413);if(!b||typeof b!=='object')throw 0}catch{return err('Yêu cầu không hợp lệ.')}
  const store=getStore({name:'p5am',consistency:'strong'}),auth=getStore({name:'p5am-auth22',consistency:'strong'}),s=await store.get('state',{type:'json'});
  if(!s)return err('Chưa có dữ liệu Team. Admin cần hoàn tất khôi phục dữ liệu.',409);
+ if(b.action==='ops67'){
+  if(!actor42?.admin&&!admin(req)){await wait(350);return err('Chỉ Quản trị được xem Trung tâm điều hành.',403)}
+  return reply(await ops67(s,auth,acctStatus))
+ }
  if(['list','issue','first37','lock','grant42'].includes(b.action)){
   if(!actor42?.admin&&!admin(req)){await wait(350);return err('Chỉ Admin được quản lý tài khoản.',403)}
   const names=await directory36(s,auth);
@@ -140,6 +150,8 @@ export default withStaff42(async (req,actor42)=>{
   if(!reserved.data||reserved.data.salt!==a.salt||reserved.data.locked||reserved.data.fails!==a.fails||!equal(await pwdHash(p,a.salt),a.passwordHash)){await wait(350);return denied()}
   a.sessions=reserved.data.sessions||[];a.fails=0;a.lockUntil=0;const token=newSession(a);
   if(!await writeRecord(auth,username,a,reserved.etag))return err('Tài khoản vừa thay đổi, thử lại.',409);
+  const prior=sessionToken(req);
+  if(prior)try{await detach65(auth,prior)}catch{return err('Chưa ngắt thông báo phiên cũ. Thử đăng nhập lại.',503)}
   return reply({mustChange:a.mustChange,memberName:findMember(s,a.memberId).name},200,token)
  }
  const c=sessionToken(req);if(!c)return denied();
@@ -163,6 +175,15 @@ export default withStaff42(async (req,actor42)=>{
  if(b.expected34!==undefined&&b.expected34!==String(a.memberId))return err('Tài khoản đã thay đổi. Đăng nhập lại trước khi gửi.',401);
  const guest=!!findMember(s,a.memberId).guest;
  if(guest&&!['home','respond'].includes(b.action))return err('Tài khoản khách chỉ xem lịch, kết quả, bảng xếp hạng và đăng ký hoạt động mở.',403);
+ if(b.action==='push65'){
+  try{
+   const out=await pushAction65(s,auth,a,c,b,new URL(req.url).origin);
+   return out.error?err(out.error,out.status):reply(out)
+  }catch{return err('Chưa kết nối được dịch vụ thông báo. Hãy thử lại.',503)}
+ }
+ if(b.action==='ref61')return ref61(store,auth,c,b);
+ if(['faces53','photo53'].includes(b.action))return avatar53(s,b,String(a.memberId));
+ if(['check52','confirm52','summary52'].includes(b.action))return review52(s,b,{id:String(a.memberId)});
  if(b.action==='inbox43'){
   try{
    const wallet=wallet45(s,await store.get('fund',{type:'json'}),a.memberId);
@@ -201,26 +222,34 @@ export default withStaff42(async (req,actor42)=>{
    next._rev=Number(next._rev||0)+1;
    if(JSON.stringify(next).length>4_000_000)return err('Dữ liệu quá lớn.',413);
    await snapshotBefore('state',rec);
-   if(await writeRecord(store,'state',next,rec.etag))return reply(memberBoard32(next,latest.memberId,opts,r.message));
+   if(await writeRecord(store,'state',next,rec.etag,'Thách đấu · '+latest.memberId,rec))return reply(memberBoard32(next,latest.memberId,opts,r.message));
   }
   return err('Nhiều người đang đăng ký. Bấm Tải lại để kiểm tra trước khi gửi lại.',409);
  }
  if(b.action==='challengeCounts33')return reply({...await counts33(s,String(a.memberId),auth),...(b.track34?{version34:queue24(s).rev}:{})});
  if(b.action==='home'){
-  const j=await home(s,a,validId(b.eventId)?b.eventId:null,auth);
-  if(guest)return reply(j);
+  // Session, lock, guest and password checks always precede the lightweight refresh.
+  if(guest)return reply(await home(s,a,validId(b.eventId)?b.eventId:null,auth));
+  const withFund=b.wallet45===true||b.withTeam===true&&b.personal29!==true;
+  if(b.wallet45===true&&b.memberId!=null)return err('Ví chỉ dành cho chủ tài khoản.',403);
+  const [fund,who,counts]=await Promise.all([withFund?store.get('fund',{type:'json'}):null,identity42(auth,s,a),counts33(s,String(a.memberId),auth)]);
+  const since=b.since69,unchanged=since&&b.withTeam===true&&!b.personal29&&!b.wallet45&&!b.eventId&&since.member===String(a.memberId)&&Number.isSafeInteger(s._rev)&&since.state===s._rev&&since.fund===(fund?.rev||0);
+  const j=unchanged?{unchanged69:true,member:{id:String(a.memberId),name:who.name}}:await home(s,a,validId(b.eventId)?b.eventId:null,auth);
+  j.member.desk62=deskKey62(s,a);
+  const tasks=duties61(s,a);if(tasks.length)j.member.duties61=tasks;
   if(b.wallet45===true){
-   if(b.memberId!=null)return err('Ví chỉ dành cho chủ tài khoản.',403);
-   j.wallet45=wallet45(s,await store.get('fund',{type:'json'}),a.memberId)
+   j.wallet45=wallet45(s,fund,a.memberId)
   }
-  const who=await identity42(auth,s,a);if(who.roles.length)j.member.roles42=who.roles;
-  Object.assign(j,await counts33(s,String(a.memberId),auth));
+  if(who.roles.length)j.member.roles42=who.roles;
+  Object.assign(j,counts);
+  if(unchanged)return reply(j);
   if(b.withTeam===true){
-   j.teamView=teamView(s,b.personal29===true?{}:await store.get('fund',{type:'json'}));
+   j.teamView=teamView(s,b.personal29===true?{}:fund);
    if(b.personal29===true)j.waiting29=ownChallenge24(s,a.memberId).filter(x=>x.status==='waiting');
    const m=findMember(s,a.memberId);
+   const byEvent69=new Map(s.events.map(e=>[String(e.id),e]));
    j.teamView.registrations=recordsOf(s).flatMap(r=>{
-    const e=s.events.find(x=>String(x.id)===r.eventId);
+    const e=byEvent69.get(r.eventId);
     if(!e||e.status!=='upcoming'||!(r.common||r.entries.some(x=>x.memberId===a.memberId)||e.signupFinalized23&&e.players?.some(i=>String(i)===a.memberId)))return [];
     return [{id:r.eventId,registration:{...participantView(e,r,m),open:r.common===true&&effectiveOpen(r,e),...(e.signupFinalized23?{finalRoster:e.players.some(i=>String(i)===a.memberId)?'included':'excluded'}:{})}}];
    })
@@ -242,7 +271,7 @@ export default withStaff42(async (req,actor42)=>{
   r.rev++;next._rev=Number(next._rev||0)+1;
   if(JSON.stringify(next).length>4_000_000)return err('Dữ liệu quá lớn.',413);
   await snapshotBefore('state',rec);
-  if(await writeRecord(store,'state',next,rec.etag))return reply(await home(next,latest,b.eventId,auth))
+  if(await writeRecord(store,'state',next,rec.etag,'Đăng ký · '+latest.memberId,rec))return reply(await home(next,latest,b.eventId,auth))
  }
  return err('Có nhiều người đăng ký cùng lúc. Thử lại.',409)
 });

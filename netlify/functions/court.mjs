@@ -51,7 +51,7 @@ export default withStaff42(async (req,actor42)=>{
     if(JSON.stringify(cur).length>4_000_000)return new Response("court history too large",{status:413});
     if(b.action==='restore'&&b.check38===true)return Response.json({checked38:true});
     await snapshotBefore("court",entry);
-    if(!await writeRecord(store,"court",cur,entry.etag))return conflict();
+    if(!await writeRecord(store,"court",cur,entry.etag,(b.action==='restore'?'Phục hồi sân':'Phương án sân')+' · '+(actor42?.name||(role==='admin'?'Quản trị':'Thủ quỹ')),entry))return conflict();
     await log42(actor42,'Cập nhật tiền sân');
     return Response.json({ ok: true, versions: cur.versions, rev:cur.rev||0, role });
   }

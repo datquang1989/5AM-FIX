@@ -139,7 +139,7 @@ export function build43(s,id,ready,now,lead,wallet){
   }
  }
  for(const n of (s.news||[]).filter(n=>n.title).reverse().sort((a,b)=>String(b.date||'').localeCompare(String(a.date||''))).slice(0,5)){
-  add('news:'+n.id,'team',n.title,join('Thông báo Team',n.date?short(String(n.date)):''),{view:'news',id:String(n.id)},7,{version:digest([n.body,n.upd,n.link])})
+  add('news:'+n.id,'team',n.title,join('Thông báo Team',n.date?short(String(n.date)):''),{view:'news',id:String(n.id)},7,{version:digest([n.body,n.upd,n.link,...(n.topic55||n.event55?[n.topic55,n.event55]:[])])})
  }
  return rows
 }

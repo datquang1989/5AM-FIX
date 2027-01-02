@@ -3,5 +3,27 @@
 <meta name="theme-color" content="#0b1f4b"><title>5 A.M Team · Chưa kết nối</title>
 <style>
 *{box-sizing:border-box}body{margin:0;display:grid;place-items:center;min-height:100vh;min-height:100dvh;background:radial-gradient(circle at 85% 0,#21458c,transparent 65%),#091a40;color:#fff;font:16px/1.55 system-ui,sans-serif}main{max-width:450px;padding:30px}img{width:84px;border-radius:24px}strong{display:block;margin-top:16px;color:#d2ef38;font-size:14px;letter-spacing:.09em}h1{line-height:1.14;font-size:30px}p{color:#d2def2}button{padding:14px 26px;border:0;background:#c8e21f;color:#0b1f4b;font:700 17px system-ui;border-radius:12px;cursor:pointer}
-</style></head><body><main><img src="/icon-192.png" alt=""><strong>5 A.M PICKLEBALL TEAM</strong><h1>Chưa kết nối được với Team</h1><p id="status" role="status">Kiểm tra kết nối Internet. Lịch, đăng ký và số dư cần dữ liệu mới từ máy chủ.</p><button onclick="location.reload()">Thử kết nối lại</button></main>
-<script>window.addEventListener('online',()=>{document.getElementById('status').textContent='Đã có mạng. Đang kết nối lại…';location.reload()},{once:true})</script></body></html>
+</style></head><body><main><img src="/icon-192.png" alt=""><strong>5 A.M PICKLEBALL TEAM</strong><h1>Chưa kết nối được với Team</h1><p id="status" role="status">Thử kết nối lại và vào đúng tài khoản để đối chiếu điểm đã lưu trên máy trong Tổng quan → Sân tôi phụ trách. Điểm chưa được xác nhận chưa chắc đã lên bảng sân. Không xóa dữ liệu trình duyệt khi còn bản nháp.</p><button id="retry69">Thử kết nối lại</button></main>
+<script>
+let checking69=false;
+async function reconnect69(){
+ if(checking69||!navigator.onLine)return;
+ checking69=true;
+ const label=document.getElementById('status');
+ label.textContent='Đang kiểm tra kết nối với Team…';
+ for(const ms of [0,500,1300,2600]){
+  if(ms)await new Promise(done=>setTimeout(done,ms));
+  if(!navigator.onLine)break;
+  const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),2800);
+  try{
+   const r=await fetch('/',{method:'HEAD',cache:'no-store',credentials:'omit',signal:controller.signal});
+   if(r.ok){location.reload();return}
+  }catch{}finally{clearTimeout(timer)}
+ }
+ checking69=false;
+ label.textContent='Chưa kết nối được với Team. Hãy thử lại khi mạng ổn định. Giữ nguyên các bản nháp trên máy.'
+}
+document.getElementById('retry69').addEventListener('click',()=>location.reload());
+window.addEventListener('online',reconnect69);
+if(navigator.onLine)reconnect69()
+</script></body></html>

@@ -74,8 +74,21 @@ export async function log42(actor,action,target=''){
  }catch{console.warn('Activity log unavailable')}
 }
 const blocked=()=>Response.json({error:'Phiên hoặc quyền đã thay đổi. Quay lại Thành viên để kiểm tra.'},{status:403,headers:{'cache-control':'no-store'}});
-export function withStaff42(run){
+export function withStaff42(handler){
+ const run=async(req,actor)=>{
+  const response=await handler(req,actor);
+  if(response instanceof Response){
+   response.headers.set('x-content-type-options','nosniff');
+   response.headers.set('referrer-policy','no-referrer');
+   if(!response.headers.get('content-type')?.startsWith('image/'))response.headers.set('cache-control','no-store')
+  }
+  return response
+ };
  return async req=>{
+  if(!['GET','HEAD'].includes(req.method)){
+   const source=req.headers.get('origin');
+   if(source&&source!==new URL(req.url).origin||req.headers.get('sec-fetch-site')==='cross-site')return blocked()
+  }
   if(!req.headers.has('x-team-role'))return run(req,null);
   const role=req.headers.get('x-team-role'),origin=req.headers.get('origin'),c=sessionToken(req);
   if(!c||!ROLES.includes(role)||req.headers.get('x-admin')||origin&&origin!==new URL(req.url).origin)return blocked();

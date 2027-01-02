@@ -1,3 +1,5 @@
+import {avatar53} from '../lib/avatar53.mjs';
+import {review52} from '../lib/result52.mjs';
 import {withStaff42,log42} from '../lib/roles42.mjs';
 import {invites32} from '../lib/invites32.mjs';
 import {ready34} from '../lib/ready34.mjs';
@@ -22,6 +24,8 @@ export default withStaff42(async (req,actor42)=>{
  let b;try{const text=await req.text();if(text.length>8000)throw 0;b=JSON.parse(text);if(!b||typeof b!=='object')throw 0}catch{return reply({error:'Yêu cầu không hợp lệ.'},400)}
  const store=getStore({name:'p5am',consistency:'strong'}),entry=await readRecord(store,'state'),s=entry.data?structuredClone(entry.data):null;
  if(!s||!Array.isArray(s.members))return reply({error:'Chưa có dữ liệu Team.'},409);
+ if(b.action==='faces53')return avatar53(s,b);
+ if(['check52','summary52'].includes(b.action))return review52(s,b,{staff:auth});
  if(b.action==='monitor34'){
   const q=queue24(s),day=dateVN(),rooms=(q.rooms32||[]).filter(r=>r.date>=day&&['pending','open'].includes(r.status));
   const ids=new Set(rooms.flatMap(r=>[...r.a,...r.b]));
@@ -44,7 +48,7 @@ export default withStaff42(async (req,actor42)=>{
  s._rev=Number(s._rev||0)+1;
  if(JSON.stringify(s).length>4_000_000)return reply({error:'Dữ liệu quá lớn.'},413);
  await snapshotBefore('state',entry);
- if(!await writeRecord(store,'state',s,entry.etag))return conflict();
+ if(!await writeRecord(store,'state',s,entry.etag,'Thách đấu · '+(actor42?.name||auth.hid||'Quản trị'),entry))return conflict();
     await log42(actor42,'Xử lý thách đấu');
  return reply({...staffView24(s),...(result.match?{match:result.match}:{})})
 });
